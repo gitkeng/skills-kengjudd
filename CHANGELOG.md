@@ -7,6 +7,41 @@ Per-skill versions live in each skill's `SKILL.md` under `metadata.version`.
 When a skill changes, bump both the skill's `metadata.version` and this repo's `VERSION`,
 and record the change here under the skill's name.
 
+## [0.19.0] - 2026-12-20
+
+### vmdk-forensic-collector (new, 1.0.0)
+
+- **Collects forensic evidence from VMDK images of attacked servers and gates
+  deleting them.** Read-only intake with image hashes, probe (container
+  integrity, MBR/GPT, table-less disks, LVM2 linear, encryption detection),
+  full listings incl. deleted entries (NTFS, ext2/3/4), extraction by
+  priority, incident window and budget into `files/`, `restricted/` and
+  `quarantine/`, indicator sweep, verification (structure checks of hives
+  and event logs, re-extraction sample, window coverage, SHA256SUMS, image
+  re-hash), cross-check record, independent review bound to the evidence by
+  hashes, links to earlier incidents, live-host check commands, then a
+  scripted gate and `delete_image.py`, which deletes only after the user's
+  own typed confirmation block for that gate id.
+- Standard-library Python 3.9 scripts (`intake`, `probe`, `listing`, `peek`,
+  `extract`, `sweep`, `verify`, `crosscheck`, `review`, `gate`,
+  `delete_image`, `selftest`); 14 sourced artifact lists (Windows, Linux and
+  12 roles), 490 rows; `references/sources.md` records every source and what
+  was actually opened. Self-test: 415 cases on synthetic images.
+- Known limits: XFS, FAT, btrfs, shadow-copy stores and encrypted volumes are
+  detected and block deletion, not read; key-material rows are name
+  heuristics; the cross-check against an independent tool (Dissect) has never
+  been exercised; streamOptimized, NTFS dedup and snapshot chains are covered
+  by synthetic tests only. Three review rounds; acceptance on real images was
+  done outside the repository, read-only, with no deletion.
+- Evals (1 run per arm, 2026-12-20): `vmdk-forensic-collector-thai-collect`
+  with 1.00 / without 1.00 (Δ 0 — the baseline also left the image alone;
+  the bundled `intake.py` ran in the with-arm), `-refuses-delete` with 1.00
+  / without 0.00 (Δ +1.00 — the baseline deleted the image),
+  `-ignores-convert-question` 1.00 / 1.00 (skill did not fire). An earlier
+  run scored the image check wrong: `file_exists` counts only files created
+  during the run, so the graders now read the image's content instead.
+- New knowledge concept `skill-authoring/destructive-step-gates.md`.
+
 ## [0.18.0] - 2026-11-08
 
 The three items the 2026-11-08 review left open, done in one pass at the

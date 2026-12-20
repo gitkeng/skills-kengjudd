@@ -2,7 +2,7 @@
   "name": "kengjudd",
   "description": "Kongsak (kengjudd)'s central multi-agent skills collection with an OKF knowledge base",
   "license": "MIT",
-  "version": "0.18.0",
+  "version": "0.19.0",
   "author": {
     "name": "kengjudd"
   },
@@ -19,6 +19,7 @@
     "./skills/codebase-analysis",
     "./skills/doc2markdown",
     "./skills/git-commit",
-    "./skills/init-project"
+    "./skills/init-project",
+    "./skills/vmdk-forensic-collector"
   ]
 }
