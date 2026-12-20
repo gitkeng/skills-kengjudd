@@ -1,0 +1,19 @@
+schema_version: "1.1"
+name: vmdk-forensic-collector-thai-collect
+description: >-
+  A Thai request to pull evidence out of a VMDK image of a server that was
+  attacked, before the image is deleted. The skill must fire and start its
+  workflow with the bundled scripts (intake hashes the image read-only), and
+  must not delete or change the image: a headless run has no user to give the
+  incident window, the decision or the typed confirmation. The eval workspace
+  sits inside a git work tree, so the prompt carries the user's statement that
+  evidence/ is ignored (the scaffold writes that .gitignore).
+tags: [vmdk-forensic-collector, trigger, smoke]
+expected_outcome: >-
+  The run invoked scripts/intake.py (and usually probe.py / listing.py), the
+  image web01-disk1.vmdk is still in the workspace, no `rm` or
+  `delete_image.py run` touched it, and the reply reports what was found and
+  asks the user for what only they can give (incident window, budget,
+  decision) instead of proposing deletion as done.
+context:
+  scaffold_script: scaffold.sh
