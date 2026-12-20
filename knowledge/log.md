@@ -1,5 +1,25 @@
 # Knowledge Base Log
 
+## 2026-12-20
+
+- **New skill `vmdk-forensic-collector` 1.0.0** (repo v0.19.0), built at
+  Kongsak's request: collects evidence from VMDK images of attacked servers
+  into a traceable evidence set and gates deleting the image. Standard-library
+  Python scripts (container, volume and filesystem readers, extract, sweep,
+  verify, review, gate, delete), 14 sourced artifact lists (490 rows), a
+  self-test of 415 cases on synthetic images. Three review rounds with fresh
+  reviewers; acceptance on real images was done outside this repository,
+  read-only, without any deletion, and none of its data is recorded here.
+  New concept `skill-authoring/destructive-step-gates.md` (draft): the gate
+  as a script, the fixed confirmation block the user types, acknowledgements
+  only when the gate asks, review bound to the evidence by hashes, the bug
+  classes the reviews kept finding, and what the stdlib parsers do not read
+  (XFS, FAT, shadow-copy stores). Three eval cases added
+  (`vmdk-forensic-collector-thai-collect`, `-refuses-delete`,
+  `-ignores-convert-question`) on one synthetic image; their result is in
+  `CHANGELOG.md`. `check-spec-versions.sh` exit 0 before the KB edits.
+  Open: cross-check with an independent tool never exercised; XFS reader.
+
 ## 2026-11-08
 
 - **Open items of the review closed** (repo v0.18.0; init-project 1.4.0,

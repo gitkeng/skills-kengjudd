@@ -32,6 +32,7 @@ Project knowledge bundle in OKF format. Canonical spec:
 * [Context budgets](skill-authoring/context-budgets.md) - what each agent loads from a skill and when: description caps (Claude Code 1,536, ZCode 250, Kimi 240), listing budgets, the 5,000-token post-compaction re-attach, and the authoring rules that follow
 * [Parallel phase skills](skill-authoring/parallel-phase-skills.md) - letting a phase-based skill's phases run as concurrent subagents without breaking stable aliases: canonical keys + {{alias:…}} placeholders + one deterministic resolver at synthesis
 * [init-project scenarios](skill-authoring/init-project-scenarios.md) - the five end-to-end scenarios (empty dir, existing codebase, re-run, 1.0.0 output, headless) and the `validate_output.py --self` gate a release must pass
+* [Destructive-step gates](skill-authoring/destructive-step-gates.md) - a skill whose last step destroys its input (vmdk-forensic-collector): the gate as a script, a fixed confirmation block the user types, acknowledgements only when asked, review bound by hashes, what three review rounds kept finding, stdlib-only parsers and what they do not read
 
 # Decisions
 
