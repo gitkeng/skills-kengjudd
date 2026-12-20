@@ -1,0 +1,22 @@
+# case: insensitive
+row	priority	pattern	kind	category	question	attack	secret	handling	max_size	sources
+R-FT-01	P0	/Program Files (x86)/FileZilla Server/Logs/**	file	transfer-logs	FTP logins, commands, files retrieved, client addresses.	Exfiltration	no	normal		KAPE
+R-FT-02	P0	/Users/*/AppData/Roaming/FileZilla Server/*.xml*	file	transfer-config	Server configuration and accounts; holds a saved password field.	Exfiltration	yes	normal		KAPE
+R-FT-03	P0	/var/log/{xferlog,vsftpd,proftpd}*	file	transfer-logs	Transfer logs of common Linux FTP daemons. Names are a pattern guess; the files fall under the sourced /var/log collection.	Exfiltration	no	normal		HEURISTIC,UAC
+R-FT-04	P0	/opt/*/{log,logs}/**	file	transfer-logs	Session and transfer logs of a product installed under /opt. Pattern guess from the layout seen in earlier rounds.	Exfiltration	no	normal		HEURISTIC,LOCAL-EXPERIENCE
+R-FT-05	P0	/opt/*/{users,accounts,conf,config,etc}/**	file	transfer-config	Account stores and configuration of a product installed under /opt. Pattern guess.	Persistence	yes	normal		HEURISTIC,LOCAL-EXPERIENCE
+R-FT-06	P0	/opt/*/{jobs,tasks,schedules}/**	file	transfer-config	Jobs scheduled inside the transfer product: persistence that no OS list covers. Pattern guess.	Persistence	yes	normal		HEURISTIC,LOCAL-EXPERIENCE
+R-FT-07	P0	/opt/*/*.{xml,properties,conf,cfg,ini,json,yml,yaml,out,log}	file	transfer-config	Top-level configuration and console output of a product installed under /opt. Pattern guess.	Persistence	yes	normal		HEURISTIC,LOCAL-EXPERIENCE
+R-FT-08	P1	/opt/*/{backup,backups}/**	file	transfer-config	Configuration backups kept by the product: before and after comparison. Pattern guess.		yes	normal	1073741824	HEURISTIC,LOCAL-EXPERIENCE
+R-FT-09	P0	/*/{log,logs}/**	file	transfer-logs	Logs of a product installed at the volume root. Pattern guess.	Exfiltration	no	normal		HEURISTIC,LOCAL-EXPERIENCE
+R-FT-10	P0	/*/{users,accounts,conf,config,jobs}/**	file	transfer-config	Account stores, configuration and jobs of a product installed at the volume root. Pattern guess.	Persistence	yes	normal		HEURISTIC,LOCAL-EXPERIENCE
+R-FT-11	P0	/*/*.{xml,properties,conf,cfg,ini,json,yml,yaml}	file	transfer-config	Top-level configuration of a product installed at the volume root. Pattern guess.	Persistence	yes	normal		HEURISTIC,LOCAL-EXPERIENCE
+R-FT-12	P1	/*/{backup,backups}/**	file	transfer-config	Configuration backups of a product installed at the volume root. Pattern guess.		yes	normal	1073741824	HEURISTIC,LOCAL-EXPERIENCE
+R-FT-13	P0	/Program Files*/*/{log,logs}/**	file	transfer-logs	Logs of a product installed under Program Files. Pattern guess.	Exfiltration	no	normal		HEURISTIC
+R-FT-14	P0	/Program Files*/*/*.{xml,properties,conf,cfg,ini,json}	file	transfer-config	Configuration of a product installed under Program Files. Pattern guess.	Persistence	yes	normal		HEURISTIC
+R-FT-15	P0	/ProgramData/*/{log,logs}/**	file	transfer-logs	Logs of a product keeping data under ProgramData. Pattern guess.	Exfiltration	no	normal		HEURISTIC
+R-FT-16	P0	/ProgramData/*/*.{xml,properties,conf,cfg,ini,json}	file	transfer-config	Configuration of a product keeping data under ProgramData. Pattern guess.	Persistence	yes	normal		HEURISTIC
+R-FT-17	P0	/Program Files*/*/{*,*/*}/{log,logs}/**	file	transfer-logs	Logs two or three levels below a product folder under Program Files. Pattern guess.	Exfiltration	no	normal		HEURISTIC
+R-FT-18	P0	/ProgramData/*/{*,*/*}/{log,logs}/**	file	transfer-logs	Logs two or three levels below a product folder under ProgramData. Pattern guess.	Exfiltration	no	normal		HEURISTIC
+R-FT-19	P0	/ProgramData/filezilla-server/**	file	transfer-config	FileZilla Server 1.x: configuration, accounts and logs. Pattern guess.	Exfiltration	yes	normal		HEURISTIC
+R-FT-20	P0	/**/MOVEit*/**/*.{log,config,aspx,ashx,asmx,cshtml}	file	transfer-config	MOVEit installation: logs, configuration and web pages, including planted ones. Pattern guess.	T1505.003	yes	normal		HEURISTIC

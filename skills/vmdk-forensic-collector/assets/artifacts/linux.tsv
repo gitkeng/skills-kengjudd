@@ -1,0 +1,154 @@
+row	priority	pattern	kind	category	question	attack	secret	handling	max_size	sources
+L-AUTH-01	P0	/var/log/wtmp*	file	auth	Who logged in, from where, when; boots and shutdowns. Rotated copies included.	T1078	no	normal		FA-LINUX,VR-LINUX,MAN-UTMP
+L-AUTH-02	P0	/var/log/btmp*	file	auth	Failed login attempts.	T1110	no	normal		FA-LINUX,MAN-UTMP
+L-AUTH-03	P1	/var/run/utmp*	file	auth	Sessions open at capture time; usually on tmpfs and absent in a dead image.	T1078	no	normal		UAC,FA-LINUX,MAN-UTMP
+L-AUTH-04	P0	/var/log/lastlog	file	auth	Last login per UID. Sparse: apparent size can be far larger than real size.	T1078	no	sparse		FA-LINUX,MAN-LASTLOG,LOCAL-EXPERIENCE
+L-AUTH-05	P0	/var/lib/wtmpdb/**	file	auth	Login records on newer distributions that replaced wtmp (SQLite, with rotated copies).	T1078	no	normal		VR-LINUX
+L-AUTH-06	P0	/var/log/secure*	file	auth	SSH and sudo authentication events (RHEL family).	T1078, T1110	no	normal		FA-LINUX,VR-LINUX,RH9-LOGS
+L-AUTH-07	P0	/var/log/auth*	file	auth	SSH and sudo authentication events (Debian family).	T1078, T1110	no	normal		FA-LINUX,VR-LINUX
+L-AUTH-08	P0	/etc/pam.conf	file	auth	Was authentication reconfigured or backdoored.	T1556.003	no	normal		FA-LINUX,UAC
+L-AUTH-09	P0	/etc/pam.d/**	file	auth	Per-service PAM stacks.	T1556.003	no	normal		FA-LINUX,UAC
+L-AUTH-10	P1	/**/.k5login	file	auth	Kerberos login trust per account.	T1556.003	no	normal		FA-LINUX
+L-AUTH-11	P0	/var/lib/lastlog/**	file	auth	lastlog2 database: last login per account on distributions that replaced /var/log/lastlog.	T1078	no	normal		MAN-LASTLOG2
+L-LOG-01	P0	/var/log/messages*	file	logs	General system events (RHEL family), rotated and compressed copies.	T1685.006	no	normal		FA-LINUX,RH9-LOGS,ATTACK-T1685-006
+L-LOG-02	P0	/var/log/syslog*	file	logs	General system events (Debian family).	T1685.006	no	normal		FA-LINUX
+L-LOG-03	P0	/var/log/{cron,maillog,boot.log}*	file	logs	Scheduled-job execution, mail activity, boot messages.	T1053.003	no	normal		RH9-LOGS,ATTACK-T1685-006
+L-LOG-04	P0	/var/log/journal/**	file	logs	Persistent systemd journal (*.journal and *.journal~).	T1685.006	no	normal		UAC,FA-LINUX,VR-LINUX,MAN-JOURNALD
+L-LOG-05	P2	/run/log/journal/**	file	logs	Volatile journal; not expected in a dead image.		no	normal		UAC,VR-LINUX,MAN-JOURNALD
+L-LOG-06	P0	/var/log/**	file	logs	Everything else that logs under /var/log, files and links, all rotations.	T1685.006	no	sparse		UAC,ACQUIRE
+L-LOG-07	P1	/**/*.log	file	logs	Application logs outside /var/log.		no	normal	1073741824	UAC
+L-LOG-08	P1	/**/*.log.*	file	logs	Rotated application logs outside /var/log.		no	normal	1073741824	UAC
+L-LOG-09	P1	/**/{log,logs}/**	file	logs	Contents of any directory named log or logs.		no	normal	1073741824	UAC
+L-LOG-10	P0	/var/lib/logrotate{.status,/**}	file	logs	logrotate state: when each log was last rotated. Tells rotation from deletion.	T1685.006	no	normal		MAN-LOGROTATE,HEURISTIC
+L-AUD-01	P0	/var/log/audit/**	file	audit	Syscall-level record of who ran what, file access, logins; rotated files stay in the same directory.	T1685.006	no	normal		FA-LINUX,RH9-AUDIT,RH6-AUDIT
+L-AUD-02	P0	/etc/audit/**	file	audit	What was audited; were rules or retention weakened.	T1685.006	no	normal		RH9-AUDIT
+L-AUD-03	P2	/var/audit/**	file	audit	Audit trail on non-Linux Unix.		no	normal	1073741824	ACQUIRE
+L-AUD-04	P0	/var/account/**	file	audit	Process accounting (pacct), if enabled: every command executed, with user and time. Path is a pattern guess; the Debian location is under /var/log.	T1059	no	normal		HEURISTIC
+L-HIST-01	P0	/**/.bash_history*	file	shell	Commands typed by each account, wherever the home directory is.	T1552.003, T1070.003	yes	normal		UAC,VR-LINUX
+L-HIST-02	P0	/**/.*_history*	file	shell	Histories of other shells and clients: mysql, mariadb, psql, sqlite, python, nano and more.	T1552.003	yes	normal		VR-LINUX,UAC,FA-LINUX
+L-HIST-03	P0	/**/.{bashrc,profile,bash_login,bash_profile,bash_logout,bash_aliases,inputrc}	file	shell	Persistence through shell start-up files; also where a non-default HISTFILE is set.	T1546.004	no	normal		UAC
+L-HIST-04	P0	/**/.viminfo	file	shell	Files edited, searches and command lines in vim.		yes	normal		UAC,FA-LINUX,ACQUIRE
+L-HIST-05	P1	/**/{.lesshst,lesshst,.lesshist}	file	shell	Search strings in less (three spellings and locations exist across sources).		no	normal		UAC,FA-LINUX,ACQUIRE
+L-HIST-06	P1	/**/.nanorc	file	shell	nano configuration.		no	normal		UAC
+L-HIST-07	P1	/**/.wget-hsts	file	shell	Hosts contacted with wget.	T1105	no	normal		UAC,FA-LINUX,ACQUIRE
+L-HIST-08	P1	/**/.*.sw?	file	shell	Vim swap files: content of files being edited. Seen next to attacker-modified scripts in an earlier round.		yes	normal	104857600	LOCAL-EXPERIENCE
+L-HIST-09	P0	/**/{.history,.zhistory,fish_history,.dbshell,mongosh_repl_history}	file	shell	Histories whose names the other history rows do not match: csh and tcsh, zsh, fish, the mongo shells. Pattern guess.	T1552.003	yes	normal		HEURISTIC
+L-HIST-10	P0	/**/{.zshrc,.zshenv,.zprofile,.zlogin,.zlogout,.cshrc,.tcshrc,.kshrc,.login,.logout,.config/fish/config.fish}	file	shell	Start-up and logout files of other shells: persistence and a relocated history. Pattern guess.	T1546.004	no	normal		HEURISTIC
+L-CRON-01	P0	/etc/crontab	file	scheduled	System crontab.	T1053.003	no	normal		FA-LINUX,VR-LINUX,UAC
+L-CRON-02	P0	/etc/cron.d/**	file	scheduled	Drop-in cron jobs.	T1053.003	no	normal		FA-LINUX,VR-LINUX,UAC
+L-CRON-03	P0	/etc/cron.{hourly,daily,weekly,monthly}/**	file	scheduled	Periodic scripts.	T1053.003	no	normal		FA-LINUX,VR-LINUX,UAC
+L-CRON-04	P0	/etc/{anacrontab,cron.allow,cron.deny,at.allow,at.deny}	file	scheduled	anacron table and who may schedule jobs.	T1053.003	no	normal		FA-LINUX
+L-CRON-05	P0	/var/spool/cron/**	file	scheduled	User crontabs (including crontabs/ and atspool/ on Debian) and leftover temporary crontab files.	T1053.003	no	normal		FA-LINUX,VR-LINUX,UAC,LOCAL-EXPERIENCE
+L-CRON-06	P0	/var/spool/anacron/**	file	scheduled	anacron last-run stamps.	T1053.003	no	normal		FA-LINUX,UAC,LOCAL-EXPERIENCE
+L-CRON-07	P0	/var/spool/at/**	file	scheduled	One-off scheduled jobs and their output.	T1053.002	no	normal		UAC,FA-LINUX,ACQUIRE,LOCAL-EXPERIENCE
+L-INIT-01	P0	/etc/{rc.local,inittab}	file	init	Boot-time commands (SysV).	T1037.004	no	normal		FA-LINUX,UAC
+L-INIT-02	P0	/etc/rc*.d/**	file	init	SysV runlevel links. Preserve links, do not follow them.	T1037.004	no	normal		FA-LINUX
+L-INIT-03	P0	/etc/rc.d/**	file	init	SysV init scripts and runlevel links (RHEL layout).	T1037.004	no	normal		FA-LINUX
+L-INIT-04	P0	/etc/init.d/**	file	init	SysV init scripts.	T1037.004	no	normal		FA-LINUX
+L-INIT-05	P0	/etc/init/**	file	init	Upstart jobs.	T1037.004	no	normal		UAC
+L-INIT-06	P0	/**/.config/upstart/**	file	init	Per-user Upstart jobs.	T1037.004	no	normal		UAC
+L-INIT-07	P0	/etc/systemd/**	file	init	systemd units, timers and overrides set by the administrator.	T1543.002, T1053.006	no	normal		UAC,FA-LINUX
+L-INIT-08	P0	/usr/lib/systemd/**	file	init	Packaged systemd units and timers; attackers also drop units here.	T1543.002, T1053.006	no	normal		UAC,FA-LINUX
+L-INIT-09	P0	/lib/systemd/system/**	file	init	systemd units (Debian layout).	T1543.002, T1053.006	no	normal		UAC,FA-LINUX
+L-INIT-10	P0	/usr/local/lib/systemd/system/**	file	init	Locally installed systemd units.	T1543.002	no	normal		UAC
+L-INIT-11	P0	/**/.config/systemd/**	file	init	Per-user systemd units and timers.	T1543.002, T1053.006	no	normal		UAC,FA-LINUX
+L-INIT-12	P0	/**/.local/share/systemd/**	file	init	Per-user systemd units and timers.	T1543.002, T1053.006	no	normal		UAC,FA-LINUX
+L-INIT-13	P1	/etc/xinetd.conf	file	init	Network-triggered services.		no	normal		FA-LINUX
+L-INIT-14	P1	/etc/xinetd.d/**	file	init	Network-triggered services.		no	normal		FA-LINUX
+L-INIT-15	P1	/etc/udev/rules.d/**	file	init	udev-rule persistence.	T1546.017	no	normal		UAC,FA-LINUX
+L-INIT-16	P1	/usr/lib/udev/rules.d/**	file	init	udev-rule persistence.	T1546.017	no	normal		UAC,FA-LINUX
+L-INIT-17	P2	/etc/xdg/autostart/**	file	init	Desktop autostart; rare on servers.	T1547.013	no	normal		UAC,FA-LINUX
+L-INIT-18	P2	/**/.config/autostart/**	file	init	Per-user desktop autostart.	T1547.013	no	normal		UAC,FA-LINUX
+L-INIT-19	P1	/boot/grub*/**	file	init	Boot loader configuration.		no	normal	67108864	UAC,FA-LINUX,ACQUIRE
+L-INIT-20	P1	/boot/{config,System.map}*	file	init	Kernel build configuration and symbols: kernel version for later analysis.		no	normal		UAC,FA-LINUX,ACQUIRE
+L-INIT-21	P1	/boot/{initramfs,initrd}*	file	init	Initial RAM disks: boot-time persistence.		no	normal	536870912	UAC,FA-LINUX,ACQUIRE
+L-INIT-22	P1	/var/lib/cloud/{scripts,instances,data}/**	file	init	cloud-init boot scripts and user-data.		yes	normal	67108864	UAC
+L-SSH-01	P0	/**/.ssh/authorized_keys*	file	ssh	Attacker-added keys for every account, including root and service accounts.	T1098.004	no	normal		UAC,FA-LINUX,VR-LINUX
+L-SSH-02	P0	/**/.ssh/known_hosts*	file	ssh	Hosts this account connected to (lateral movement).		no	normal		UAC,FA-LINUX,VR-LINUX
+L-SSH-03	P0	/**/.ssh/{config,rc,environment}	file	ssh	ProxyCommand and LocalCommand abuse, code run at login, LD_PRELOAD through PermitUserEnvironment.	T1574.006	no	normal		UAC
+L-SSH-04	P0	/**/.ssh/*.pub	file	ssh	Public-key inventory.		no	normal		UAC
+L-SSH-05	P1	/**/.ssh/**	file	ssh	Everything else in the SSH folder, including private keys: which keys were exposed. Keeping key material is the user's decision.	T1552.004	yes	normal		VR-LINUX,ACQUIRE,LOCAL-EXPERIENCE
+L-SSH-06	P0	/etc/ssh/**	file	ssh	sshd_config, ssh_config, system known_hosts, host public keys and host private keys.	T1098.004	yes	normal		ACQUIRE,FA-LINUX,VR-LINUX
+L-SSH-07	P1	/**/.rhosts	file	ssh	Trust relationships.		no	normal		UAC,FA-LINUX
+L-ACCT-01	P0	/etc/passwd	file	accounts	Accounts, duplicate UID 0, shells, home directories.	T1136.001	no	normal		FA-LINUX,VR-LINUX
+L-ACCT-02	P0	/etc/{passwd-,group,group-}	file	accounts	Groups and the previous versions of passwd and group.	T1136.001	no	normal		UAC,ACQUIRE
+L-ACCT-03	P0	/etc/shadow	file	accounts	Password hashes and last password change. Sources disagree on collecting it; this skill collects it as restricted.	T1003.008	yes	normal		FA-LINUX,ACQUIRE,MAN-SHADOW,LOCAL-EXPERIENCE
+L-ACCT-04	P0	/etc/shadow-	file	accounts	Previous version of shadow: shows what changed.	T1003.008	yes	normal		MAN-SHADOW,ACQUIRE,LOCAL-EXPERIENCE
+L-ACCT-05	P0	/etc/gshadow*	file	accounts	Group passwords and previous version.	T1003.008	yes	normal		ACQUIRE
+L-ACCT-06	P0	/etc/sudoers	file	accounts	Privilege grants.	T1548.003	no	normal		MAN-SUDOERS,UAC
+L-ACCT-07	P0	/etc/sudoers.d/**	file	accounts	Drop-in privilege grants.	T1548.003	no	normal		MAN-SUDOERS,UAC
+L-ACCT-08	P2	/var/lib/sss/secrets/**	file	accounts	SSSD secrets store and its master key.		yes	normal		FA-LINUX
+L-CRED-01	P0	/**/{.aws/credentials,.aws/config,.kube/config,.netrc,.pgpass,.my.cnf,.mylogin.cnf,.git-credentials,.docker/config.json,.s3cfg,.boto,.vault-token,.rclone.conf,.config/rclone/rclone.conf}	file	credentials	Client credentials of cloud, database, registry and transfer tools readable by the intruder: what must be rotated, and where data could have been sent. Pattern guess.	T1552.001	yes	normal		HEURISTIC
+L-CRED-02	P1	/**/{.config/gcloud,.azure,.oci}/**	file	credentials	Credential and token stores of further cloud command-line tools. Pattern guess.	T1552.001	yes	normal	16777216	HEURISTIC
+L-KEY-01	P1	/**/*.{pem,key,pfx,p12,p8,pk8,ppk,jks,keystore,bcfks}	file	key-material	Private keys and key stores wherever they are on the volume: PEM and KEY files, PKCS#12 bundles, PuTTY keys, Java keystores. Answers which keys the intruder could read and must be replaced. Files above the size limit are not keys and go to SKIPPED.tsv. Name guess: a key under another extension is not matched.	T1552.004	yes	normal	1048576	HEURISTIC,LOCAL-EXPERIENCE
+L-KEY-02	P1	/**/*.{asc,skr,pkr}	file	key-material	Armored OpenPGP keys and legacy PGP keyrings anywhere (partner and own keys of a file-exchange system). Encrypted payloads with the same extension come along up to the size limit.	T1552.004	yes	normal	262144	HEURISTIC,LOCAL-EXPERIENCE
+L-KEY-03	P0	/**/{.gnupg,private-keys-v1.d,openpgp-revocs.d}/**	file	key-material	GnuPG home directories of any account or application, wherever they are: secret keyring, private-key files, trust database.	T1552.004	yes	normal		HEURISTIC,LOCAL-EXPERIENCE
+L-KEY-04	P0	/**/{secring.gpg,secring.skr,pubring.gpg,pubring.kbx,pubring.pkr,trustdb.gpg}	file	key-material	GnuPG and PGP keyrings by name, for a keyring kept outside a GnuPG home directory (GNUPGHOME, application folders).	T1552.004	yes	normal		HEURISTIC,LOCAL-EXPERIENCE
+L-KEY-05	P0	/**/{id_rsa,id_dsa,id_ecdsa,id_ed25519,id_xmss,id_ecdsa_sk,id_ed25519_sk}	file	key-material	SSH private keys under their default names outside an .ssh folder (copied into application, backup or script folders).	T1552.004	yes	normal		HEURISTIC
+L-KEY-06	P1	/**/*{_rsa,_dsa,_ecdsa,_ed25519,.kdbx,.kdb,.psafe3,.agilekeychain}	file	key-material	SSH private keys under custom names, and password-manager databases. Name guess.	T1555	yes	normal	67108864	HEURISTIC
+L-KEY-07	P1	/**/*passphrase*	file	key-material	Small files named after a passphrase, usually kept next to the key they unlock: together with the key the secret is fully exposed.	T1552.001	yes	normal	65536	HEURISTIC,LOCAL-EXPERIENCE
+L-KEY-08	P1	/**/*{password,passwd,credential,secret}*.{txt,asc,dat,cfg,conf,ini,properties,xml,json,csv,bak,key,enc}	file	key-material	Small files named after passwords or credentials, anywhere. Name guess: matches documentation too; the size limit keeps it cheap.	T1552.001	yes	normal	65536	HEURISTIC
+L-KEY-09	P0	/**/{.asadminpass,.asadmintruststore,admin-keyfile,domain-passwords,master-password,jmxremote.password,tomcat-users.xml,boot.properties,SerializedSystemIni.dat,cwallet.sso,ewallet.p12,.pgpass,pgpass.conf,.netrc,_netrc,.git-credentials,.mylogin.cnf,.htpasswd}	file	key-material	Administration password and credential files of application servers and clients by name, wherever the product is installed (Java application servers, JMX, Oracle wallets, PostgreSQL, git, basic-auth files). Name guess; a role list covers a product in more depth.	T1552.001	yes	normal		HEURISTIC,LOCAL-EXPERIENCE
+L-KEY-10	P0	/**/{connections.xml,connections.json,server_instances.xml,workbench_user_data.dat,data-sources.json,credentials-config.json,.dbeaver-data-sources.xml,SqlStudio.bin,pgadmin4.db,robo3t.json,portable_settings.txt,tnsnames.ora,sqlnet.ora}	file	key-material	Connection stores of database client tools by name: which databases this account could reach, with which user, sometimes with the saved password. Name guess; connections.xml and connections.json are generic names and match other software too.	T1552.001	yes	normal		HEURISTIC,LOCAL-EXPERIENCE
+L-KEY-11	P0	/**/{logins.json,logins-backup.json,signons.sqlite,key3.db,key4.db,cert9.db,Login Data,Login Data For Account}	file	key-material	Browser login stores and NSS key databases by name, for profiles outside the default location (portable browsers, relocated profiles, application NSS databases).	T1555.003	yes	normal		HEURISTIC,LOCAL-EXPERIENCE
+L-KEY-12	P0	/**/{.config/remmina,.local/share/remmina,.config/filezilla,.filezilla,.putty,.config/rclone,.dbeaver4,.local/share/DBeaverData/workspace*/General/.dbeaver,.mysql/workbench,.pgadmin,.sqldeveloper,.vnc,.config/freerdp,.subversion/auth}/**	file	key-material	Session and connection stores of remote-access, transfer and database client tools in any home directory: hosts, accounts, saved passwords. Pattern guess.	T1552.001	yes	normal		HEURISTIC
+L-KEY-13	P1	/**/{.mozilla/firefox/*,.config/{google-chrome,chromium,microsoft-edge,BraveSoftware/Brave-Browser}/*}/{*.sqlite*,*.json,*.jsonlz4,*.db,prefs.js,History*,Cookies*,Web Data*,Login Data*,Bookmarks*,Preferences}	file	key-material	Browser profiles in any home directory: history and downloads, cookies, saved logins, session files. Saved logins and cookies are credentials. Pattern guess.	T1555.003, T1105	yes	normal	268435456	HEURISTIC
+L-PKG-01	P0	/var/lib/rpm/**	file	packages	RPM database: installed packages and the baseline for rpm -V.		no	normal		ACQUIRE,MAN-RPM,LOCAL-EXPERIENCE
+L-PKG-02	P0	/var/lib/dpkg/status*	file	packages	Installed Debian packages.		no	normal		UAC,ACQUIRE,VR-LINUX
+L-PKG-03	P0	/var/lib/dnf/**	file	packages	DNF state and history on current RHEL family.		no	normal		MAN-DNFCONF
+L-PKG-04	P0	/var/lib/yum/**	file	packages	yum history on older RHEL family. Path not confirmed by an opened source.		no	normal		HEURISTIC
+L-PKG-05	P1	/usr/lib/yum-plugins/**	file	packages	Package-manager hooks used for persistence.		no	normal		UAC
+L-PKG-06	P0	/var/lib/dpkg/info/**	file	packages	Per-package file lists, md5sums and maintainer scripts: the baseline for verifying packaged files on Debian and Ubuntu, and a persistence place. Path is a pattern guess.		no	normal		HEURISTIC
+L-PKG-07	P0	/usr/lib/sysimage/rpm/**	file	packages	RPM database at its newer location (SUSE, newer Fedora-derived systems). Path is a pattern guess.		no	normal		HEURISTIC
+L-KMOD-01	P0	/etc/ld.so.preload	file	preload	System-wide preload rootkit. Normally absent: existence is a finding.	T1574.006	no	normal		FA-LINUX,MAN-LDSO
+L-KMOD-02	P0	/etc/{ld.so.cache,ld.so.conf}	file	preload	Library search path tampering.	T1574.006	no	normal		MAN-LDSO,UAC
+L-KMOD-03	P0	/etc/ld.so.conf.d/**	file	preload	Library search path drop-ins.	T1574.006	no	normal		UAC
+L-KMOD-04	P0	/etc/{modules.conf,modprobe.conf,modules,modules-load.d/**}	file	preload	Modules loaded at boot, under the names used by old and current releases.	T1547.006	no	normal		FA-LINUX,HEURISTIC
+L-KMOD-05	P0	/etc/modprobe.d/**	file	preload	Module options and aliases.	T1547.006	no	normal		FA-LINUX
+L-KMOD-06	P1	/usr/lib/sysctl.d/*.conf	file	preload	Kernel parameter changes.		no	normal		FA-LINUX
+L-NET-01	P0	/etc/**	file	config	The whole of /etc: hosts, resolver, interfaces, routes, saved firewall rules, fstab, service configuration. Often embeds passwords.		yes	normal		UAC,ACQUIRE
+L-NET-02	P1	/var/lib/NetworkManager/**	file	config	Connection state and lease history.		yes	normal		UAC,FA-LINUX,ACQUIRE
+L-NET-03	P0	/var/lib/nfs/**	file	config	NFS client and server state: which shares and peers.		no	normal		LOCAL-EXPERIENCE
+L-NET-04	P1	/var/lib/samba/**	file	config	Samba state that changed in the incident window in an earlier round.		yes	normal	268435456	LOCAL-EXPERIENCE
+L-NET-05	P1	/var/run/**	file	config	PID and state files left on disk (older systems where /var/run is not tmpfs).		no	normal	16777216	LOCAL-EXPERIENCE
+L-NET-06	P0	/etc/{firewalld,nftables}/**	file	config	Host firewall configuration (zones, services, rule sets): rules added to open a path in or out. Directory names are a pattern guess inside the sourced whole-/etc collection.		no	normal		HEURISTIC,UAC
+L-NET-07	P0	/etc/nftables.conf	file	config	nftables rule set loaded at boot. File name is a pattern guess inside the sourced whole-/etc collection.		no	normal		HEURISTIC,UAC
+L-NET-08	P0	/etc/sysconfig/{iptables,ip6tables,iptables-config}	file	config	Saved iptables rules on the RHEL family. File names are a pattern guess inside the sourced whole-/etc collection.		no	normal		HEURISTIC,UAC
+L-NET-09	P1	/var/lib/{dhclient,dhcp,dhcpcd}/**	file	config	DHCP client leases: which address the host had, and when. Pattern guess.		no	normal	16777216	HEURISTIC
+L-NET-10	P1	/var/named/**	file	config	BIND zones and data, chroot included. Pattern guess.		no	normal	268435456	HEURISTIC
+L-STATE-01	P1	/var/lib/{systemd/timers,sudo,fail2ban}/**	file	config	Timer last-run stamps, sudo first-use records, ban database. Pattern guess.		no	normal	268435456	HEURISTIC
+L-INT-01	P1	/var/lib/{aide,tripwire,rkhunter}/**	file	config	Baselines of file-integrity tools: an independent record of what the files were before. Pattern guess.		no	normal	1073741824	HEURISTIC
+L-WEB-01	P1	/var/lib/php*/**	file	config	PHP session files and other PHP state: web sessions at the time of the incident. Pattern guess.		yes	normal	16777216	HEURISTIC
+L-MAIL-01	P1	/var/spool/mail/**	file	mail	Cron output and alerts mailed to local accounts; mail-based exfiltration.		yes	normal	1073741824	UAC,LOCAL-EXPERIENCE
+L-MAIL-02	P1	/var/spool/{mqueue,clientmqueue}/**	file	mail	Queued outbound mail.		yes	normal	1073741824	UAC,LOCAL-EXPERIENCE
+L-MAIL-03	P1	/var/spool/**	file	mail	The rest of /var/spool.		yes	normal	1073741824	UAC
+L-MAIL-04	P2	/**/.{mailrc,mail_aliases}	file	mail	Forwarding set up by the attacker.		no	normal		UAC
+L-TMP-01	P0	/tmp/**	file	staging	Dropped tools, staging archives, exploit leftovers.	T1074, T1105	no	normal		UAC,NIST-800-86
+L-TMP-02	P0	/var/tmp/**	file	staging	Dropped tools, staging archives, exploit leftovers.	T1074, T1105	no	normal		UAC,NIST-800-86
+L-TMP-03	P1	/dev/shm/**	file	staging	Memory-backed staging; anything found on disk under the mount point is a finding.	T1074	no	normal	104857600	UAC
+L-TMP-04	P1	/run/shm/**	file	staging	Memory-backed staging.	T1074	no	normal	104857600	UAC
+L-TMP-05	P0	/dev/**	file	staging	Regular files under /dev on disk: normally none, a classic hiding place. Device nodes are not files and do not match.	T1564.001	no	normal		HEURISTIC
+L-ROOT-01	P0	/root/anaconda-ks.cfg	file	build	Kickstart file: how the machine was built; can hold the root password hash.		yes	normal		LOCAL-EXPERIENCE
+L-ROOT-02	P0	/root/install.log*	file	build	Installer package log.		no	normal		LOCAL-EXPERIENCE
+L-ROOT-03	P1	/root/**	file	build	Everything in root's home at any depth: ad-hoc scripts, notes, archives, hidden working directories. Pattern guess.		yes	normal	104857600	HEURISTIC
+L-SCR-01	P1	/usr/local/{bin,sbin}/**	file	build	Locally installed scripts and tools, often called from cron: a hash alone loses the content. Pattern guess.		no	normal	16777216	HEURISTIC
+L-SCR-02	P1	/{opt,u01,u02,data,app,apps,srv,home}/**/*.{sh,ksh,pl,rb}	file	build	Scripts in application and data trees. Pattern guess; Python files there are hashed, not copied.		yes	normal	16777216	HEURISTIC
+L-MEM-01	P1	swap-volume	raw	memory	Swap partition or logical volume: fragments of commands, keys, payloads. Not a filesystem; read as a raw volume.		yes	gzip	17179869184	NIST-800-86,SWGDE-EXAM,FA-LINUX,LOCAL-EXPERIENCE
+L-MEM-02	P1	/swapfile*	file	memory	Swap file. Name is a pattern guess: read the real path from /etc/fstab.		yes	gzip	17179869184	HEURISTIC,NIST-800-86
+L-MEM-03	P1	/var/lib/systemd/coredump/**	file	memory	Core dumps of crashed (possibly exploited) processes.	T1190	yes	normal	1073741824	MAN-COREDUMP
+L-MEM-04	P1	/var/crash/**	file	memory	Kernel crash dumps (a kdump vmcore is kernel memory) and legacy crash dumps. Path is a pattern guess; the real location depends on the kdump configuration and core_pattern.		yes	gzip	8589934592	HEURISTIC
+L-MEM-05	P1	/{swap,swap.*}	file	memory	Other common swap-file names (for example swap.img). Pattern guess: read the real path from /etc/fstab.		yes	gzip	17179869184	HEURISTIC,NIST-800-86
+L-FS-01	P0	ext-journal	raw	fs-metadata	ext3/ext4 journal: older copies of inode and directory blocks, the only route to deleted-file metadata on ext3.	T1070.004	no	gzip		KERNEL-JBD2,EXT4MAGIC,WOOD-EXT3,LOCAL-EXPERIENCE
+L-FS-02	P1	gap	raw	fs-metadata	Unpartitioned ranges and space after the last partition.		no	sparse,gzip	1073741824	LOCAL-EXPERIENCE,NIST-800-86
+L-FS-03	P0	/var/{lib/{mlocate,plocate,slocate},cache/locate}/**	file	fs-metadata	locate database: file names as of the last updatedb run, including files deleted since. Pattern guess.	T1070.004	no	normal		HEURISTIC
+L-HASH-01	P0	/{bin,sbin,lib,lib64}/**	hash	hash-only	Hash every file in the system binary and library directories for comparison with vendor packages.	T1036	no	normal		UAC,LOCAL-EXPERIENCE
+L-HASH-02	P0	/usr/{bin,sbin,lib,lib64,libexec}/**	hash	hash-only	Hash every file in the /usr binary and library directories, including PAM and NSS modules, which have no execute bit.	T1036, T1556.003	no	normal		UAC,LOCAL-EXPERIENCE
+L-HASH-03	P0	/usr/local/**	hash	hash-only	Hash locally installed software.	T1036	no	normal		UAC
+L-HASH-04	P0	/opt/**	hash	hash-only	Hash add-on software.	T1036	no	normal		UAC
+L-HASH-05	P0	/**/pam_*.so*	hash	hash-only	PAM modules anywhere: backdoored authentication libraries.	T1556.003	no	normal		UAC
+L-HASH-06	P0	/**/libnss_*.so*	hash	hash-only	NSS modules anywhere.	T1556.003	no	normal		UAC
+L-HASH-07	P0	/**/nss_*.so*	hash	hash-only	NSS modules anywhere (alternative naming).	T1556.003	no	normal		UAC
+L-HASH-08	P0	/**/*.{ko,ko.gz,ko.xz,ko.zst}	hash	hash-only	Kernel modules anywhere: rootkit module on disk. No opened source lists the module tree.	T1547.006, T1014	no	normal		HEURISTIC
+L-HASH-09	P0	/boot/**	hash	hash-only	Hash kernel images and everything else in /boot for comparison with vendor packages.	T1542	no	normal		HEURISTIC
+L-HASH-10	P0	/{root,home/*}/.*/**	hash	hash-only	Hash every file in hidden directories of home directories: tool caches and hidden working folders.	T1564.001	no	normal		HEURISTIC
+L-HASH-11	P0	/{u01,u02,data,app,apps,srv,home}/**/*.{so,jar,war,ear,class,bin,py,php}	hash	hash-only	Hash libraries, archives and code in application and data trees outside the system directories. Pattern guess.	T1036	no	normal		HEURISTIC

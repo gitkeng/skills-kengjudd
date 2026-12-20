@@ -1,0 +1,12 @@
+# case: insensitive
+row	priority	pattern	kind	category	question	attack	secret	handling	max_size	sources
+R-DBW-01	P0	/ProgramData/MySQL/MySQL Server */Data/*.{err,log}	file	db-logs	MySQL error, general and slow logs, written to the data directory by default. The Windows data-directory path is a pattern guess.		yes	normal		MYSQL-LOGS,HEURISTIC
+R-DBW-02	P0	/**/*.err	file	db-logs	MySQL or MariaDB error log in any other data directory (named after the host, extension .err). Pattern guess.		yes	normal		HEURISTIC,MYSQL-LOGS
+R-DBW-03	P0	/**/{my.ini,my.cnf}	file	db-config	MySQL or MariaDB configuration: data directory and log paths. Pattern guess.		yes	normal		HEURISTIC
+R-DBW-04	P1	/**/{*-bin,binlog}.{index,0*,1*,2*,3*,4*,5*,6*,7*,8*,9*}	file	db-logs	Binary and relay logs: data changes. File names are a pattern guess.		yes	normal	2147483648	HEURISTIC,MYSQL-LOGS
+R-DBW-05	P0	/**/log/postgresql-*	file	db-logs	PostgreSQL server log in the default log directory under the data directory. May contain plaintext passwords.		yes	normal		PG-LOGS
+R-DBW-06	P0	/**/pg_log/**	file	db-logs	PostgreSQL log directory on older releases. Pattern guess.		yes	normal		HEURISTIC
+R-DBW-07	P0	/**/{postgresql.conf,postgresql.auto.conf,pg_hba.conf,pg_ident.conf}	file	db-config	PostgreSQL configuration: log destination, who may connect from where. File names are a pattern guess.		yes	normal		HEURISTIC,PG-LOGS
+R-DBW-08	P0	/**/AppData/Roaming/{postgresql,MySQL}/**	file	db-logs	Per-profile client data: query history, saved passwords and connections of the PostgreSQL and MySQL clients. Pattern guess.	T1552.001	yes	normal		HEURISTIC
+R-DBW-09	P1	/**/*.{sql,sql.gz,dump}	file	db-data	Database dumps, including ones the attacker made for exfiltration. Pattern guess.	T1074	yes	normal	1073741824	HEURISTIC
+R-DBW-10	P2	/{ProgramData/MySQL/MySQL Server */Data,Program Files/PostgreSQL/*/data}/**	file	db-data	Database data directories at their default paths. Usually the largest items on the host; need an explicit decision. Pattern guess.		yes	normal	2147483648	HEURISTIC

@@ -1,0 +1,18 @@
+row	priority	pattern	kind	category	question	attack	secret	handling	max_size	sources
+R-DBL-01	P0	/**/log/postgresql-*.log	file	db-logs	PostgreSQL server log in the default log directory under the data directory: connections, statements, errors. May contain plaintext passwords.		yes	normal		PG-LOGS
+R-DBL-02	P0	/**/pg_log/**	file	db-logs	PostgreSQL log directory on older releases. Pattern guess.		yes	normal		HEURISTIC
+R-DBL-03	P0	/var/log/postgresql/**	file	db-logs	PostgreSQL logs in the distribution log directory. Pattern guess.		yes	normal		HEURISTIC
+R-DBL-04	P0	/**/{postgresql.conf,postgresql.auto.conf,pg_hba.conf,pg_ident.conf}	file	db-config	PostgreSQL configuration: log destination, who may connect from where. File names are a pattern guess.		yes	normal		HEURISTIC,PG-LOGS
+R-DBL-05	P0	/var/lib/{pgsql,postgresql}/.psql_history*	file	db-logs	Interactive queries run as the database account.	T1552.003	yes	normal		UAC,FA-LINUX
+R-DBL-06	P0	/var/lib/mysql/*.{err,log}	file	db-logs	MySQL or MariaDB error, general and slow logs, written to the data directory by default. Data-directory path is a pattern guess.		yes	normal		MYSQL-LOGS,HEURISTIC
+R-DBL-07	P0	/var/log/{mysql,mariadb,mysqld}*	file	db-logs	MySQL or MariaDB log files redirected to the system log directory. Pattern guess.		yes	normal		HEURISTIC
+R-DBL-08	P0	/var/log/{mysql,mariadb}/**	file	db-logs	MySQL or MariaDB log directories. Pattern guess.		yes	normal		HEURISTIC
+R-DBL-09	P1	/var/lib/mysql/*-bin.*	file	db-logs	Binary and relay logs: data changes. File names are a pattern guess; the logs themselves are sourced.		yes	normal	2147483648	MYSQL-LOGS,HEURISTIC
+R-DBL-10	P1	/var/lib/mysql/binlog.*	file	db-logs	Binary logs under the newer default base name. Pattern guess.		yes	normal	2147483648	MYSQL-LOGS,HEURISTIC
+R-DBL-11	P0	/**/my.cnf	file	db-config	MySQL configuration: data directory and log paths. Pattern guess.		yes	normal		HEURISTIC,MYSQL-LOGS
+R-DBL-12	P0	/var/log/{mongodb,redis}/**	file	db-logs	Logs of other common database servers. Pattern guess.		no	normal		HEURISTIC
+R-DBL-13	P1	/**/*.{sql,sql.gz,dump}	file	db-data	Database dumps, including ones the attacker made for exfiltration. Pattern guess.	T1074	yes	normal	1073741824	HEURISTIC
+R-DBL-14	P2	/var/lib/{mysql,pgsql,postgresql}/**	file	db-data	Database data directories. Usually the largest items on the host; need an explicit decision. Pattern guess.		yes	normal	2147483648	HEURISTIC
+R-DBL-15	P0	/**/*.err	file	db-logs	MySQL or MariaDB error log in a relocated data directory (named after the host, extension .err). Pattern guess.		yes	normal		HEURISTIC,MYSQL-LOGS
+R-DBL-16	P1	/**/{*-bin,binlog}.{index,0*,1*,2*,3*,4*,5*,6*,7*,8*,9*}	file	db-logs	Binary and relay logs in a relocated data directory. File names are a pattern guess.		yes	normal	2147483648	HEURISTIC,MYSQL-LOGS
+R-DBL-17	P0	/**/{my.cnf.d,mysql/conf.d,mysql/mariadb.conf.d}/**	file	db-config	MySQL and MariaDB drop-in configuration directories, wherever they are. Pattern guess.		yes	normal		HEURISTIC

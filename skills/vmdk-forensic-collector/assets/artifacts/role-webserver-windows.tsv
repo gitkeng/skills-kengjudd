@@ -1,0 +1,12 @@
+# case: insensitive
+row	priority	pattern	kind	category	question	attack	secret	handling	max_size	sources
+R-WSW-01	P0	/**/*access?log*	file	web-logs	Apache and nginx access logs anywhere on the volume (access.log, access_log, per-host and rotated names). Log content is client-supplied: treat as untrusted input.	T1190, T1505.003	no	normal		KAPE,APACHE-LOGS,NGINX-LOG
+R-WSW-02	P0	/**/*error?log*	file	web-logs	Error logs anywhere on the volume.	T1190	no	normal		APACHE-LOGS,NGINX-LOG,HEURISTIC
+R-WSW-03	P0	/**/{Apache*,nginx*,xampp,wamp*}/**/logs/**	file	web-logs	Everything else in the log folder of an Apache, nginx or bundled install. Only the nginx folder is sourced; the other names are a pattern guess.	T1190, T1505.003	no	normal		KAPE,HEURISTIC
+R-WSW-04	P0	/**/{Apache*,nginx*,xampp,wamp*}/**/conf/**	file	web-config	Server configuration: document roots, virtual hosts, log paths, loaded modules. Pattern guess.	T1505.003	yes	normal		HEURISTIC
+R-WSW-05	P0	/**/{httpd*.conf,apache2.conf,nginx.conf,php.ini,.user.ini}	file	web-config	Server and PHP configuration files by name, for installs in folders the other rows do not guess. Pattern guess.	T1505.003	yes	normal		HEURISTIC
+R-WSW-06	P0	/**/{.htaccess,.htpasswd}	file	web-config	Per-directory overrides and basic-auth password files. Pattern guess.	T1505.003	yes	normal		HEURISTIC
+R-WSW-07	P0	/**/*.{php,phtml,php5,php7,phar,cgi}	file	web-root	Server-side scripts anywhere on the volume: web shells and modified pages. Extension list is a pattern guess.	T1505.003	yes	normal		HEURISTIC,ATTACK-T1505-003
+R-WSW-08	P0	/**/{htdocs,www,public_html}/**	hash	web-root	Hash everything in conventional web roots for comparison with a known-good copy. Pattern guess: derive real roots from the server configuration.	T1505.003	no	normal		HEURISTIC
+R-WSW-09	P1	/**/{htdocs,www,public_html}/**	file	web-root	Remaining content of conventional web roots.	T1505.003	yes	normal	104857600	HEURISTIC
+R-WSW-10	P1	/**/{xampp,wamp,wamp64}/tmp/**	file	web-root	Temporary, upload and session folder of bundled installs. Pattern guess.	T1505.003	yes	normal	104857600	HEURISTIC
