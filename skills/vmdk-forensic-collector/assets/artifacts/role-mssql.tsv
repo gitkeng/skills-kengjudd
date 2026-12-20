@@ -1,0 +1,14 @@
+# case: insensitive
+row	priority	pattern	kind	category	question	attack	secret	handling	max_size	sources
+R-SQL-01	P0	/Program Files/Microsoft SQL Server/MSSQL*/MSSQL/Log/ERRORLOG*	file	db-logs	Logins and failures, xp_cmdshell and configuration changes, startup parameters. Default folder; resolve per instance from the SOFTWARE hive.	Initial Access, Execution	no	normal		KAPE,MS-SQL-LOG,ACQUIRE
+R-SQL-02	P0	/Program Files/Microsoft SQL Server/MSSQL*/MSSQL/Log/log*.trc	file	db-logs	Default trace: configuration and DDL changes; enabled by default.	Persistence	no	normal		MS-SQL-TRACE
+R-SQL-03	P1	/Program Files/Microsoft SQL Server/MSSQL*/MSSQL/Log/**	file	db-logs	The rest of the instance log folder (agent logs, dumps).		yes	normal	1073741824	MS-SQL-LOG,MS-SQL-TRACE
+R-SQL-04	P0	/**/MSSQL/Log/ERRORLOG*	file	db-logs	Error logs of instances installed elsewhere. Pattern guess.	Initial Access, Execution	no	normal		HEURISTIC,KAPE
+R-SQL-05	P0	/**/MSSQL/Log/log*.trc	file	db-logs	Default trace of instances installed elsewhere. Pattern guess.	Persistence	no	normal		HEURISTIC,MS-SQL-TRACE
+R-SQL-06	P2	/**/*.{mdf,ndf,ldf}	file	db-data	Database data and transaction-log files. Not sourced; usually the largest items on the host and need an explicit decision.		yes	normal	2147483648	HEURISTIC
+R-SQL-07	P2	/**/*.bak	file	db-data	Database backups, including ones the attacker made for exfiltration. Not sourced.	Collection	yes	normal	2147483648	HEURISTIC
+R-SQL-08	P0	/**/ERRORLOG*	file	db-logs	Error logs moved out of the instance Log folder by the -e startup parameter. Pattern guess.	Initial Access, Execution	no	normal		HEURISTIC,MS-SQL-LOG
+R-SQL-09	P0	/**/*.{sqlaudit,xel}	file	db-logs	SQL Server audit files and extended-event sessions, wherever they were written. Statement text can hold secrets. Pattern guess.		yes	normal		HEURISTIC
+R-SQL-10	P1	/**/{master,msdbdata,model}.mdf	file	db-data	System databases: logins, server configuration, Agent jobs (persistence lives in msdb). Pattern guess.	Persistence	yes	normal	2147483648	HEURISTIC
+R-SQL-11	P1	/**/{mastlog,msdblog,modellog}.ldf	file	db-data	Transaction logs of the system databases. Pattern guess.	Persistence	yes	normal	2147483648	HEURISTIC
+R-SQL-12	P1	/**/SQLAGENT.*	file	db-logs	SQL Server Agent logs: job runs. Pattern guess.	Persistence	no	normal		HEURISTIC

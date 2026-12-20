@@ -1,0 +1,15 @@
+row	priority	pattern	kind	category	question	attack	secret	handling	max_size	sources
+R-CH-01	P0	/var/lib/docker/containers/*/*-json.log*	file	container-logs	Container output.		no	normal		ACQUIRE
+R-CH-02	P0	/var/lib/docker/containers/*/*.json	file	container-config	Container configuration: image, command, mounts, environment variables.		yes	normal		ACQUIRE
+R-CH-03	P0	/var/lib/docker/containers/*/hostname	file	container-config	Container host name.		no	normal		ACQUIRE
+R-CH-04	P1	/etc/docker/daemon.json	file	container-config	Daemon settings.		yes	normal		ACQUIRE
+R-CH-05	P1	/**/.docker/daemon.json	file	container-config	Per-user daemon settings.		yes	normal		ACQUIRE
+R-CH-06	P1	/**/.docker/config.json	file	container-config	Registry credentials of the client. Pattern guess.		yes	normal		HEURISTIC
+R-CH-07	P1	/var/lib/docker/image/overlay2/repositories.json	file	container-config	Image inventory.		no	normal		ACQUIRE
+R-CH-08	P1	/var/lib/kubelet/{config.yaml,kubeadm-flags.env}	file	container-config	Node-level Kubernetes settings.		yes	normal		UAC
+R-CH-09	P1	/var/lib/rancher/**/manifests/**	file	container-config	K3s and RKE2 manifests applied at start: node-level persistence. Path is a pattern guess.		yes	normal		HEURISTIC,UAC
+R-CH-10	P1	/etc/{rancher,kubernetes}/**	file	container-config	Cluster agent and control-plane configuration. Directory names are a pattern guess inside the sourced whole-/etc collection.		yes	normal		HEURISTIC,UAC
+R-CH-11	P1	/var/lib/docker/**	hash	container-fs	Hash every file in Docker storage, including container layers. Layer layout is a pattern guess.		no	normal		HEURISTIC,DISSECT-TARGETS
+R-CH-12	P1	/var/lib/docker/overlay2/*/diff/**	file	container-fs	Files written inside containers (upper layers). Layout is a pattern guess.		yes	normal	104857600	HEURISTIC,DISSECT-TARGETS
+R-CH-13	P1	/var/lib/containers/**	hash	container-fs	Hash Podman storage. Path is a pattern guess.		no	normal		HEURISTIC,DISSECT-TARGETS
+R-CH-14	P1	/var/lib/docker/volumes/*/_data/**	hash	container-fs	Hash data in named volumes. Path is a pattern guess.		no	normal		HEURISTIC

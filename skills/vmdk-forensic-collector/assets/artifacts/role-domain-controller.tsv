@@ -1,0 +1,12 @@
+# case: insensitive
+row	priority	pattern	kind	category	question	attack	secret	handling	max_size	sources
+R-DC-01	P0	/Windows/NTDS/**	file	directory	ntds.dit with its ESE logs and checkpoint: all domain accounts and hashes, object change metadata. Needs the SYSTEM hive to decrypt. Highest sensitivity.	Credential Access	yes	normal		KAPE,ACQUIRE,FA-WIN
+R-DC-02	P0	/**/ntds.dit	file	directory	Directory database relocated by configuration, or a copy made by the attacker. Pattern guess: resolve the configured path from the SYSTEM hive.	Credential Access	yes	normal		HEURISTIC,ACQUIRE
+R-DC-03	P0	/Windows/SYSVOL/**	file	directory	Group policies and logon scripts altered for domain-wide execution; passwords in policy files.	Persistence, Lateral Movement	yes	normal		KAPE,ACQUIRE
+R-DC-04	P1	/Windows/System32/dns/**	file	directory	DNS zone files and logs.		no	normal	1073741824	KAPE,ACQUIRE
+R-DC-05	P1	/Windows/System32/config/netlogon.*	file	directory	DC locator records.		no	normal		KAPE
+R-DC-06	P1	/Windows/System32/dhcp/**	file	directory	DHCP leases: resolve addresses seen in logs to hosts.		no	normal	1073741824	KAPE,ACQUIRE
+R-DC-07	P0	/Windows/System32/CertLog/**	file	directory	AD CS database: certificates issued and revoked, requests; may hold archived private keys. Real path is in the registry.	Credential Access, Persistence	yes	normal		MS-CERTDIR
+R-DC-08	P0	/**/NTDS/**	file	directory	Directory database folder relocated to another path or volume, with its transaction logs and checkpoint. Pattern guess: resolve the configured paths from the SYSTEM hive.	Credential Access	yes	normal		HEURISTIC
+R-DC-09	P0	/**/SYSVOL/**	file	directory	SYSVOL relocated to another path or volume. Pattern guess.	Persistence, Lateral Movement	yes	normal		HEURISTIC
+R-DC-10	P0	/Windows/debug/{netlogon.*,dcpromo*.log,NetSetup.LOG}	file	directory	Netlogon debug log (authentication requests with client names, if logging was on), promotion and domain-join logs. Pattern guess.	Lateral Movement	no	normal		HEURISTIC

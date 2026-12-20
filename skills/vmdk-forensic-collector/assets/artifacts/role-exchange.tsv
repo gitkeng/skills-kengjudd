@@ -1,0 +1,8 @@
+# case: insensitive
+row	priority	pattern	kind	category	question	attack	secret	handling	max_size	sources
+R-EX-01	P0	/**/Exchange Server/*/Logging/{HttpProxy,ECP,OAB,OWA,EWS,MAPI*,Autodiscover,RpcHttp,CmdletInfra}/**	file	web-logs	Front-end proxy and service logs: exploit requests, their targets and the mailbox they acted on. The Logging folder is sourced; the sub-folder names are a pattern guess.	T1190	no	normal		KAPE,HEURISTIC
+R-EX-02	P0	/**/Exchange Server/*/TransportRoles/Logs/**	file	mail-logs	Message tracking and transport logs: who mailed what to whom, mail-based exfiltration, transport rules at work.	Exfiltration	yes	normal		KAPE
+R-EX-03	P1	/**/Exchange Server/*/Logging/**	file	web-logs	Every other Exchange log.		no	normal	1073741824	KAPE
+R-EX-04	P0	/**/Exchange Server/*/{FrontEnd,ClientAccess}/**	hash	web-root	Hash every file in the Exchange web directories for comparison with a clean install of the same build. Folder names are a pattern guess.	T1505.003	no	normal		HEURISTIC,KAPE
+R-EX-05	P0	/**/Exchange Server/*/{FrontEnd,ClientAccess}/**/*.{aspx,ashx,asmx,ascx,asax,cshtml,config}	file	web-root	Server-side pages and configuration in the Exchange web directories: planted web shells and changed pages. Extension list is a pattern guess.	T1505.003	yes	normal		HEURISTIC,KAPE
+R-EX-06	P1	/ExchangeSetupLogs/**	file	patch-level	Setup and update logs: which cumulative and security updates were installed, and when.	Initial Access	no	normal	268435456	KAPE

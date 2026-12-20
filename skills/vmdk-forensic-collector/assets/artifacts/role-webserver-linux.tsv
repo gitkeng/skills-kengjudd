@@ -1,0 +1,17 @@
+row	priority	pattern	kind	category	question	attack	secret	handling	max_size	sources
+R-WSL-01	P0	/var/log/{httpd,apache2,apache}/**	file	web-logs	Exploitation requests, web-shell use, response sizes. Log content is client-supplied: treat as untrusted input.	T1190, T1505.003	no	normal		UAC,APACHE-LOGS
+R-WSL-02	P0	/var/log/nginx/**	file	web-logs	Same for nginx; logs may be written gzip-compressed directly.	T1190, T1505.003	no	normal		UAC,NGINX-LOG
+R-WSL-03	P0	/**/*access?log*	file	web-logs	Access logs in non-default locations (access_log, access.log, vhost-prefixed, rotated).	T1190, T1505.003	no	normal		UAC,APACHE-LOGS,NGINX-LOG
+R-WSL-04	P0	/**/*error?log*	file	web-logs	Error logs in non-default locations.	T1190	no	normal		UAC,APACHE-LOGS,NGINX-LOG
+R-WSL-05	P0	/etc/{httpd,apache2,nginx}/**	file	web-config	Server configuration: document roots, virtual hosts, log paths, loaded modules. Directory names are a pattern guess inside the sourced whole-/etc collection.	T1505.003	yes	normal		UAC,ACQUIRE,HEURISTIC
+R-WSL-06	P0	/**/.htaccess	file	web-config	Per-directory overrides: handler mappings that make a harmless-looking file executable. Pattern guess.	T1505.003	no	normal		HEURISTIC
+R-WSL-07	P0	/**/.htpasswd	file	web-config	Basic-auth password files. Pattern guess.		yes	normal		HEURISTIC
+R-WSL-08	P0	/**/*.{php,phtml,php5,php7,phar,cgi}	file	web-root	Server-side scripts anywhere on the volume: web shells and modified pages. Extension list is a pattern guess.	T1505.003	yes	normal		HEURISTIC,ATTACK-LINUX
+R-WSL-09	P0	/var/www/**	hash	web-root	Hash everything in the web root for comparison with a known-good copy. Path is a pattern guess: derive real roots from the server configuration.	T1505.003	no	normal		HEURISTIC
+R-WSL-10	P1	/var/www/**	file	web-root	Remaining web-root content.	T1505.003	yes	normal	104857600	HEURISTIC
+R-WSL-11	P0	/srv/**	hash	web-root	Hash everything under /srv. Pattern guess.	T1505.003	no	normal		HEURISTIC
+R-WSL-12	P1	/srv/**	file	web-root	Content under /srv.	T1505.003	yes	normal	104857600	HEURISTIC
+R-WSL-13	P0	/usr/share/nginx/html/**	hash	web-root	Hash the packaged nginx root. Pattern guess.	T1505.003	no	normal		HEURISTIC
+R-WSL-14	P1	/usr/share/nginx/html/**	file	web-root	Content of the packaged nginx root.	T1505.003	yes	normal	104857600	HEURISTIC
+R-WSL-15	P0	/**/{public_html,htdocs}/**	hash	web-root	Hash per-user and vendor-layout web roots. Pattern guess.	T1505.003	no	normal		HEURISTIC
+R-WSL-16	P1	/**/{public_html,htdocs}/**	file	web-root	Content of per-user and vendor-layout web roots.	T1505.003	yes	normal	104857600	HEURISTIC

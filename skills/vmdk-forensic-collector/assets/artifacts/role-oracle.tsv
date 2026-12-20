@@ -1,0 +1,9 @@
+# case: insensitive
+row	priority	pattern	kind	category	question	attack	secret	handling	max_size	sources
+R-ORA-01	P0	/**/diag/**/trace/alert_*.log	file	db-logs	Alert log of each database instance: start-up, shutdown, errors, parameter changes. Pattern guess.		no	normal		HEURISTIC
+R-ORA-02	P0	/**/diag/**/alert/log.xml*	file	db-logs	Alert log in XML form with its rotations. Pattern guess.		no	normal		HEURISTIC
+R-ORA-03	P0	/**/diag/tnslsnr/**/{trace,alert}/**	file	db-logs	Listener logs: every connection request with client host, program and user. Can be large. Pattern guess.	Initial Access	no	normal		HEURISTIC
+R-ORA-04	P0	/**/{adump,audit}/*.{aud,xml}	file	db-logs	Operating-system audit files: privileged connections and audited statements. Can be a very large number of small files. Pattern guess.		yes	normal		HEURISTIC
+R-ORA-05	P0	/**/network/admin/*.ora	file	db-config	Listener, naming and network security configuration. Pattern guess.	Persistence	yes	normal		HEURISTIC
+R-ORA-06	P0	/**/{dbs,database}/{init*.ora,spfile*.ora,orapw*,PWD*.ora}	file	db-config	Instance parameter files and password files. Pattern guess.	Credential Access	yes	normal		HEURISTIC
+R-ORA-07	P1	/**/oraInventory/**	file	db-config	Installer inventory and logs: which products and patches were installed, and when. Pattern guess.		no	normal	268435456	HEURISTIC

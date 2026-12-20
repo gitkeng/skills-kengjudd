@@ -1,0 +1,21 @@
+# case: insensitive
+row	priority	pattern	kind	category	question	attack	secret	handling	max_size	sources
+R-IIS-01	P0	/inetpub/logs/LogFiles/W3SVC*/**	file	web-logs	Entry point: exploit requests, web-shell URIs, client addresses, user agents. Default directory; read the real one per site from applicationHost.config.	T1505.003	no	normal		KAPE,MS-IIS-LOG,NSA-WEBSHELL
+R-IIS-02	P0	/Windows/System32/LogFiles/W3SVC*/**	file	web-logs	Same, older default location.	T1505.003	no	normal		KAPE
+R-IIS-03	P0	/inetpub/logs/LogFiles/FTPSVC*/**	file	web-logs	IIS FTP sessions.	Exfiltration	no	normal		KAPE
+R-IIS-04	P0	/**/{W3SVC,FTPSVC}*/*.log	file	web-logs	Site logs relocated to another folder or volume. Pattern guess; confirm against applicationHost.config.	T1505.003	no	normal		HEURISTIC,KAPE
+R-IIS-05	P0	/Windows/System32/inetsrv/config/**	file	web-config	applicationHost.config, administration.config, redirection.config: sites, bindings, physical paths, log paths, modules and handlers. Read first.	Persistence	yes	normal		KAPE,ACQUIRE,LOCAL-EXPERIENCE
+R-IIS-06	P0	/inetpub/history/**	file	web-config	Earlier applicationHost.config versions: when a module, handler, site or application pool was added.	Persistence	yes	normal		MS-IIS-HIST,LOCAL-EXPERIENCE
+R-IIS-07	P0	/inetpub/temp/appPools/**	file	web-config	Generated per-application-pool configuration: reveals pools the attacker created.	Persistence	yes	normal		LOCAL-EXPERIENCE
+R-IIS-08	P0	/**/web.config	file	web-config	Per-application configuration anywhere: handlers, tempDirectory overrides, connection strings.	T1505.003	yes	normal		KAPE,NSA-WEBSHELL,MS-ASPNET-TEMP
+R-IIS-09	P0	/inetpub/wwwroot/**/*.{asp,aspx,asa,inc,config,pl,pm,cgi,js,css,htm,html,xml,ini,bat,ps1,vbs,sql,dll}	file	web-root	Code and configuration in the default web root: the web shells themselves and modified pages. Extension list from earlier rounds.	T1505.003	yes	normal		NSA-WEBSHELL,ATTACK-T1505-003,LOCAL-EXPERIENCE
+R-IIS-10	P0	/**/*.{aspx,ashx,asmx,ascx,asax,cshtml,asp,asa,cer}	file	web-root	Server-side script types anywhere on the volume: web shells outside the default root. Extension list is a pattern guess.	T1505.003	no	normal		HEURISTIC,ATTACK-T1505-003
+R-IIS-11	P0	/inetpub/wwwroot/**	hash	web-root	Hash everything in the default web root for comparison with a known-good copy.	T1505.003	no	normal		NSA-WEBSHELL
+R-IIS-12	P1	/inetpub/wwwroot/**	file	web-root	Remaining content of the default web root (uploads, dropped tools, data).	T1505.003	yes	normal	104857600	KAPE,NSA-WEBSHELL
+R-IIS-13	P0	/Windows/Microsoft.NET/Framework*/*/Temporary ASP.NET Files/**	file	web-root	Compiled copies of ASPX pages: proof a web shell was requested and compiled, surviving deletion of the source.	T1505.003	no	normal		MS-ASPNET-TEMP
+R-IIS-14	P0	/**/*.{php,phtml,php5,php7,phar,svc,soap,cfm,cfc,jsp,jspx}	file	web-root	Server-side script types of handlers other than ASP.NET (PHP through FastCGI, WCF, ColdFusion, Java) anywhere on the volume. Extension list is a pattern guess.	T1505.003	yes	normal		HEURISTIC,ATTACK-T1505-003
+R-IIS-15	P0	/**/MSFTPSVC*/*.log	file	web-logs	Logs of the older IIS FTP service. Pattern guess.	Exfiltration	no	normal		HEURISTIC
+R-IIS-16	P1	/**/FailedReqLogFiles/**	file	web-logs	Failed-request traces: full request detail including headers. Pattern guess.	T1190	yes	normal	268435456	HEURISTIC
+R-IIS-17	P1	/**/{W3SVC,FTPSVC,SMTPSVC}*/**	file	web-logs	Everything else in site log folders anywhere: binary and centralised logs, SMTP service logs. Pattern guess.	T1505.003	no	normal	1073741824	HEURISTIC
+R-IIS-18	P0	/Windows/Microsoft.NET/Framework*/*/CONFIG/{machine.config,web.config}	file	web-config	Machine-wide .NET configuration: modules and handlers that apply to every site. Pattern guess.	Persistence	yes	normal		HEURISTIC
+R-IIS-19	P1	/Windows/System32/inetsrv/{MetaBase.xml,MBSchema.xml,History/**,MetaBack/**}	file	web-config	Metabase of IIS 6 and its compatibility layer, with history and backups. Pattern guess.	Persistence	yes	normal	268435456	HEURISTIC

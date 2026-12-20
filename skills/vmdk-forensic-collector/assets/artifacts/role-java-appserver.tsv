@@ -1,0 +1,30 @@
+# case: insensitive
+row	priority	pattern	kind	category	question	attack	secret	handling	max_size	sources
+R-JAVA-01	P0	/var/log/tomcat*/**	file	app-logs	Java application-server requests and stack traces in the distribution log directory.	T1190, T1505.003	no	normal		UAC
+R-JAVA-02	P0	/**/logs/catalina.out*	file	app-logs	Server console log.	T1190, T1505.003	no	normal		UAC
+R-JAVA-03	P0	/**/logs/*access_log*	file	app-logs	HTTP access log written by the access-log valve (default directory logs, prefix access_log, dated). Entry point and web-shell access.	T1190, T1505.003	no	normal		TOMCAT-VALVE,UAC
+R-JAVA-04	P0	/**/conf/server.xml	file	app-config	Connectors, hosts, application base directories and the valve settings that say where access logs go.	Persistence	yes	normal		TOMCAT-VALVE
+R-JAVA-05	P0	/**/conf/*.{xml,properties,policy}	file	app-config	The rest of the server configuration directory: users, contexts, logging. Pattern guess.	Persistence	yes	normal		HEURISTIC
+R-JAVA-06	P0	/**/bin/setenv.{sh,bat}	file	app-config	JVM options and environment set at start: agents and extra class paths. Pattern guess.	Persistence	yes	normal		HEURISTIC
+R-JAVA-07	P1	/**/{log,logs}/**	file	app-logs	Everything else in any directory named log or logs (application and server logs; some servers use log).		no	normal	1073741824	UAC,HEURISTIC
+R-JAVA-08	P1	/**/nohup.out	file	app-logs	Console output of a server started by hand; can be very large, so the tail is kept.		no	tail:104857600		LOCAL-EXPERIENCE
+R-JAVA-09	P1	/**/hs_err_pid*.log	file	app-logs	JVM crash reports. Pattern guess.	T1190	no	normal		HEURISTIC
+R-JAVA-10	P0	/**/*.{jsp,jspx,jspf}	file	app-deploy	Server-side pages anywhere on the volume: web shells. Pattern guess.	T1505.003	no	normal		HEURISTIC,ATTACK-T1505-003
+R-JAVA-11	P0	/**/WEB-INF/**/*.{xml,properties,yml,yaml}	file	app-deploy	Configuration of each deployed application: data sources and credentials. Pattern guess.		yes	normal		HEURISTIC
+R-JAVA-12	P0	/**/webapps/**	hash	app-deploy	Hash every deployed file for comparison with the release package. Pattern guess.	T1505.003	no	normal		HEURISTIC
+R-JAVA-13	P1	/**/webapps/**	file	app-deploy	Deployed application content. Pattern guess.	T1505.003	yes	normal	104857600	HEURISTIC
+R-JAVA-14	P1	/**/*.{war,ear}	file	app-deploy	Deployed application archives; an unexpected archive is a finding. Pattern guess.	T1505.003	yes	normal	536870912	HEURISTIC
+R-JAVA-15	P1	/**/work/**/*.{java,class}	file	app-deploy	Compiled copies of server pages: proof a page was requested, surviving deletion of the source. Pattern guess.	T1505.003	no	normal	104857600	HEURISTIC
+R-JAVA-16	P1	/**/*.{jks,keystore,p12,pfx}	file	app-config	Key stores. Keeping key material is the user's decision. Pattern guess.	Credential Access	yes	normal	104857600	HEURISTIC
+R-JAVA-17	P1	/**/*.{properties,sh,bat,cmd,ini,cfg,xsl,xsd}	file	app-config	Configuration and start scripts of applications that have no source repository. Extension list from earlier rounds.		yes	normal	16777216	LOCAL-EXPERIENCE
+R-JAVA-18	P1	/**/*.{jar,class}	hash	app-deploy	Hash every Java archive and class file: the running code when no source repository matches it. Pattern guess.		no	normal		HEURISTIC,LOCAL-EXPERIENCE
+R-JAVA-20	P0	/**/standalone/configuration/**	file	app-config	JBoss or WildFly standalone configuration with its history: users, data sources, deployments registered. Pattern guess.	Persistence	yes	normal		HEURISTIC
+R-JAVA-21	P0	/**/domain/{configuration,servers/*/log}/**	file	app-config	JBoss or WildFly domain-mode configuration and per-server logs. Pattern guess.	Persistence	yes	normal		HEURISTIC
+R-JAVA-22	P0	/**/server/*/{conf,log}/**	file	app-config	Configuration and logs of older JBoss releases (one folder per server profile). Pattern guess.	Persistence	yes	normal		HEURISTIC
+R-JAVA-23	P0	/**/domains/*/config/**	file	app-config	WebLogic domain configuration: servers, data sources, deployments. Pattern guess.	Persistence	yes	normal		HEURISTIC
+R-JAVA-24	P0	/**/domains/*/security/**	file	app-config	WebLogic domain security files, including the key that decrypts stored passwords. Pattern guess.	Credential Access	yes	normal		HEURISTIC
+R-JAVA-25	P0	/**/domains/*/servers/*/security/**	file	app-config	WebLogic per-server boot identity. Pattern guess.	Credential Access	yes	normal		HEURISTIC
+R-JAVA-26	P1	/**/domains/*/servers/*/{tmp,stage,upload}/**/*.{jsp,jspx,jspf,war,ear,class}	file	app-deploy	WebLogic working copies of deployed and uploaded applications: planted pages and their compiled copies. Pattern guess.	T1505.003	no	normal	104857600	HEURISTIC
+R-JAVA-27	P0	/**/domains/*/bin/{setDomainEnv,startWebLogic,setUserOverrides}.{sh,cmd}	file	app-config	WebLogic start scripts: JVM options, agents, extra class paths. Pattern guess.	Persistence	yes	normal		HEURISTIC
+R-JAVA-28	P1	/**/standalone/deployments/**	file	app-deploy	JBoss or WildFly deployment folder: archives and the marker files that record when each was deployed. Pattern guess.	T1505.003	yes	normal	536870912	HEURISTIC
+R-JAVA-29	P1	/**/server/*/deploy/**	file	app-deploy	Deployment folder of older JBoss releases. Pattern guess.	T1505.003	yes	normal	536870912	HEURISTIC
