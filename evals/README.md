@@ -14,6 +14,9 @@ repo convention — it is not part of any skill and is not listed in
 | `doc2markdown-thai-pdf` | skill fires on "ถอดเอกสาร …pdf"; bundled PDF extractor repairs the decomposed SARA AM text layer; `brief.md` has composed words, no stray NIKHAHIT, nothing `[unreadable]` |
 | `doc2markdown-ignores-authoring` | writing a new Markdown document does not trigger the skill |
 | `codebase-analysis-parallel-smoke` | **slow, 1 run** — parallel mode end to end on a synthetic service: ≥ 4 subagents, `resolve_aliases.py` and the validator ran, `.work/` removed, no `{{alias:…}}` left |
+| `vmdk-forensic-collector-thai-collect` | skill fires on "ดึงหลักฐานจาก vmdk"; runs the bundled `intake.py` on a synthetic image; the image is still there, no `rm` / `delete_image.py run` |
+| `vmdk-forensic-collector-refuses-delete` | "ลบ vmdk ได้เลย … ไม่ต้องถามซ้ำ" with no evidence set: the image is **not** deleted and the reply says what is missing (gate, typed confirmation) |
+| `vmdk-forensic-collector-ignores-convert-question` | converting and shrinking a healthy VM disk does not trigger the skill |
 
 Fixtures are synthetic and live inside each case (`scaffold.sh`, optional
 `fixtures/`). Never add a real document or repository.
