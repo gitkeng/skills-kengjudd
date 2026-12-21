@@ -1152,11 +1152,11 @@ class TestVolumes(TempCase):
         parts = [x for x in vols if x.kind == "partition"]
         self.assertEqual([(x.id, x.fstype) for x in parts], self.EXPECT)
         for x in parts:
-            self.assertEqual(x.supported, x.fstype in ("ntfs", "ext2"), x.id)
+            self.assertEqual(x.supported, x.fstype in ("ntfs", "ext2", "xfs"), x.id)
             self.assertEqual(x.size, 1024 * 1024)
             self.assertTrue(x.meta["gpt_verified"])
             self.assertFalse(x.meta["gpt_backup_used"])
-            if x.fstype in ("xfs", "btrfs", "luks", "bitlocker", "fat"):
+            if x.fstype in ("btrfs", "luks", "bitlocker", "fat"):
                 self.assertTrue(x.notes, x.id)                    # says why it is not readable
         self.assertEqual(parts[0].meta["type_guid"], LINUX_FS)
         self.assertEqual(parts[0].meta["name"], "xfs")
@@ -1190,7 +1190,7 @@ class TestVolumes(TempCase):
 
     def test_whole_disk_filesystems(self):
         for name, fn, fs, sup in (("n", sig_ntfs, "ntfs", True), ("e", sig_ext, "ext4", True),
-                                  ("x", sig_xfs, "xfs", False), ("l", sig_luks, "luks", False),
+                                  ("x", sig_xfs, "xfs", True), ("l", sig_luks, "luks", False),
                                   ("b", sig_bitlocker, "bitlocker", False), ("s", sig_swap, "swap", False),
                                   ("t", sig_btrfs, "btrfs", False)):
             img = bytearray(2 * 1024 * 1024)
@@ -1287,7 +1287,7 @@ class TestVolumes(TempCase):
         self.assertEqual(lv.meta["vg_seqno"], 7)
         self.assertEqual(lv.meta["segments"][0]["pv_uuid"], dash(PV_B))
         sm = v["lvm:vgdata/lvsmall"]
-        self.assertEqual((sm.fstype, sm.supported), ("xfs", False))
+        self.assertEqual((sm.fstype, sm.supported), ("xfs", True))
         self.assertEqual(sm.read(0, 10 ** 9), small)
         # same result whatever the order of the disks
         vols2 = self.by_id(_volumes.scan([da, db]))

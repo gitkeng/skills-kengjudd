@@ -47,7 +47,7 @@ PASS, FAIL, BLOCKS = "pass", "fail", "blocks-files"
 WAIVER, ACK = "needs-user-waiver", "needs-user-ack"
 DECISION_FOR_DELETION = "extract-delete"
 ENCRYPTED = _match.ENCRYPTED_FS
-BASE_LISTS = {"ntfs": "windows", "ext2": "linux", "ext3": "linux", "ext4": "linux"}
+BASE_LISTS = {"ntfs": "windows", "ext2": "linux", "ext3": "linux", "ext4": "linux", "xfs": "linux"}
 REVIEW_STATUSES = ("open", "fixed", "user-decision")
 
 # Acknowledgements the gate can ask for: key -> delete_image.py flag.
@@ -68,7 +68,7 @@ ACK_FLAGS = {
     "shadow-copies": "--ack-shadow-copies",
     "unapplied-lists": "--ack-unapplied-lists",
 }
-EXT_FS = ("ext2", "ext3", "ext4")
+EXT_FS = ("ext2", "ext3", "ext4", "xfs")          # Linux filesystems: mount points apply
 ROOT_MARKERS = ("/etc/passwd", "/etc/fstab")
 ROOT_SYSTEM_DIRS = ("/bin", "/sbin", "/usr")      # a root filesystem has one of these beside /etc
 LATE_WINDOW_SECONDS = 24 * 3600                  # a window starting later than this before the last write

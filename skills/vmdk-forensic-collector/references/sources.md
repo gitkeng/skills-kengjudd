@@ -130,6 +130,8 @@ sourced, the exact name or extension is the guess.
 | `SWGDE-EXAM` | SWGDE 18-F-001-2.0, Best Practices for Computer Forensic Examinations | https://www.swgde.org/wp-content/uploads/2025/09/2025-07-28-Best-Practices-for-Computer-Forensic-Examinations-18-F-001-2.0.pdf | Examination practice; swap and page files | Yes (PDF text) |
 | `KERNEL-EXT4` | Linux kernel, ext4 admin guide | https://www.kernel.org/doc/html/latest/admin-guide/ext4.html | `ro`, `noload`, `norecovery` | Yes |
 | `KERNEL-XFS` | Linux kernel, XFS admin guide | https://www.kernel.org/doc/html/latest/admin-guide/xfs.html | `norecovery`, `nouuid` | Yes |
+| `KERNEL-XFS-FORMAT` | Linux kernel source, XFS on-disk format: `fs/xfs/libxfs/xfs_format.h`, `xfs_da_format.h`, `xfs_log_format.h` | https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/fs/xfs/libxfs | Superblock, AG headers, inode and free-space B+trees, inode core, extent records, directory blocks, log record header and unmount flag; the layout `_xfs.py` reads (accessed 2026-12-21) | Yes |
+| `XFSPROGS` | xfsprogs 6.8 (`mkfs.xfs`, `xfs_info`, `xfs_logprint`) | https://git.kernel.org/pub/scm/fs/xfs/xfsprogs-dev.git | Made the test images of `test_xfs.py` and gave the expected values (log head, clean/dirty) | Yes |
 | `KERNEL-JBD2` | Linux kernel, ext4 journal (jbd2) | https://www.kernel.org/doc/html/latest/filesystems/ext4/journal.html | Journal structure and replay | Yes |
 | `EXT4MAGIC` | ext4magic(8) | https://manpages.ubuntu.com/manpages/xenial/man8/ext4magic.8.html | Limits of deleted-file recovery | Yes |
 | `WOOD-EXT3` | Carlo Wood, "HOWTO undelete on ext3" | https://carlowood.github.io/howto/undelete_ext3.html | ext3 delete behaviour | Yes |

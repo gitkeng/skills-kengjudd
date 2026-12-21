@@ -221,6 +221,47 @@ def list_ext(vol, write, days, tick) -> dict:
                       "needs_recovery": fs.info.get("needs_recovery")}}
 
 
+def list_xfs(vol, write, days, tick) -> dict:
+    """Same rows as list_ext. XFS inode numbers are sparse 64-bit values, so inodes seen are
+    kept in a set; quota and realtime inodes are listed as orphans with flag ``reserved``."""
+    import _xfs
+    fs = _xfs.XfsFS(vol)
+    live = deleted = 0
+    vid = vol.id
+    seen = set()
+    for e in fs.walk():
+        is_live = e.in_use and not e.dirent_deleted
+        if is_live:
+            live += 1
+            seen.add(e.inode)
+        else:
+            deleted += 1
+        flags = list(e.flags)
+        if e.inode_reused:
+            flags.append("inode_reused")
+        if is_live and e.links > 1 and e.type != "dir":
+            flags.append("hardlinks")
+        row = (vid, e.inode, "", "live" if is_live else "deleted", e.type, e.path, 1 if e.path_ok else 0,
+               e.size, e.alloc_size, "%o" % e.mode if e.mode else "", e.uid, e.gid,
+               ext_time(e.mtime_sec, e.mtime_nsec), ext_time(e.atime_sec, e.atime_nsec),
+               ext_time(e.ctime_sec, e.ctime_nsec), ext_time(e.crtime_sec, e.crtime_nsec),
+               "", "", "", "", "", "", ",".join(flags), "")
+        write(row)
+        days.add(row[12:21])
+        tick(live + deleted)
+    expected = None
+    try:
+        expected = fs.in_use_count()
+    except Exception as x:
+        fs._problem("inobt", 0, 0, x)
+    bad = list(fs.problems)
+    lg = fs.info.get("log") or {}
+    return {"live": live, "deleted": deleted, "in_use_expected": expected, "accounted": len(seen),
+            "unreadable": bad[:1000], "unreadable_count": len(bad) + fs.problems_dropped,
+            "extra": {"live_inodes": len(seen), "in_use_superblock": fs.info.get("used_inodes"),
+                      "needs_recovery": fs.info.get("needs_recovery"), "log_state": lg.get("state", "")}}
+
+
 # --------------------------------------------------------------------------- one volume
 
 def container_bad_ranges(vol, disks_doc: dict) -> list:
@@ -244,7 +285,8 @@ def container_bad_ranges(vol, disks_doc: dict) -> list:
 JOURNAL_NOTE = ("needs_recovery is set: the filesystem was not cleanly unmounted and this skill does NOT replay "
                 "the journal. The listing shows the on-disk state before replay; the newest metadata and "
                 "directory changes (last seconds to minutes before the image was taken) may exist only in the "
-                "journal. Collect the journal (raw row ext-journal) and say this in the report.")
+                "journal. Collect the journal (raw row ext-journal; on XFS the log, raw row xfs-log) and say this in "
+                "the report.")
 
 
 def list_volume(ev: str, vol, disks_doc: dict, hashed_at: str) -> dict:
@@ -265,7 +307,8 @@ def list_volume(ev: str, vol, disks_doc: dict, hashed_at: str) -> dict:
     w = _common.TsvWriter(tmp, _layout.LISTING_COLUMNS)
     try:
         try:
-            res = (list_ntfs if vol.fstype == "ntfs" else list_ext)(vol, w.write, days, tick)
+            lister = {"ntfs": list_ntfs, "xfs": list_xfs}.get(vol.fstype, list_ext)
+            res = lister(vol, w.write, days, tick)
         except Exception as x:                 # unreadable range or damaged structure: record, never raise
             doc["error"] = "%s: %s" % (type(x).__name__, x)
             if isinstance(x, _vmdk.UnreadableRange):
