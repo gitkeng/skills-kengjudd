@@ -7,6 +7,39 @@ Per-skill versions live in each skill's `SKILL.md` under `metadata.version`.
 When a skill changes, bump both the skill's `metadata.version` and this repo's `VERSION`,
 and record the change here under the skill's name.
 
+## [0.20.0] - 2026-12-21
+
+### vmdk-forensic-collector 1.1.0
+
+- **Reads XFS (version 4 and 5).** New standard-library reader
+  `scripts/_xfs.py` with the same interface as the ext reader: inode
+  B+trees (sparse inode chunks), extent and B+tree data forks, unwritten
+  extents, all four directory formats, in-inode and remote symlinks,
+  `bigtime` and `nrext64` inodes, deleted names recovered from directory
+  free space (`ino_low32`, `inode_empty`), unlinked-but-open inodes, and the
+  free-space B+trees as the sweep's allocation map. Layout from the Linux
+  kernel headers (`KERNEL-XFS-FORMAT`).
+- **XFS log**: never replayed; `info['log']` says whether it ends with an
+  unmount record (`clean` / `dirty`), the listing reports `log_state`, and
+  a dirty log sets `needs_recovery` like an unreplayed ext journal. New P0
+  raw row `L-FS-04` (`xfs-log`) collects the log range whole.
+- XFS volumes are now supported in probe, listing, extract (mount points,
+  case-sensitive paths), sweep, verify and the gate. The XFS superblock has
+  no write time, so the probe's `as_of` is empty and the listing sets it.
+- Tests: `test_xfs.py` (28 cases) on four images made by a real Linux kernel
+  and mkfs.xfs 6.8 in privileged Docker (v5 defaults, RHEL/Rocky 8 style, v4,
+  dirty log), packed to about 150 KB each; expected values come from the
+  kernel (`stat`, `sha256sum`, `readlink`) and xfsprogs (`xfs_info`,
+  `xfs_logprint`). One end-to-end case from intake to deletion on XFS.
+  Self-test: 444 cases. Fixture builder: `scripts/testdata/`.
+- Acceptance on a real RHEL-family image (two disks, LVM, three XFS
+  volumes) outside the repository, read-only: every listing complete with
+  the in-use inode count matched exactly, the log state and head/tail of
+  all three volumes equal to `xfs_logprint`, extract and verify without a
+  failure, image hashes unchanged. No deletion.
+- Description unchanged, so the eval cases were not re-run.
+- New knowledge concept `skill-authoring/kernel-made-filesystem-fixtures.md`.
+
 ## [0.19.0] - 2026-12-20
 
 ### vmdk-forensic-collector (new, 1.0.0)
