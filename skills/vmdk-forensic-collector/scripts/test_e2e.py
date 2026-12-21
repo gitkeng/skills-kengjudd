@@ -371,6 +371,55 @@ class TestUefiLinuxDisk(Flow):
         self.assertEqual(shadow["class"], "restricted")
         self.assertEqual(os.stat(os.path.join(self.ev, shadow["dest"])).st_mode & 0o777, 0o600)
 
+    def xfs_flat_disk(self, name: str) -> tuple:
+        """MBR disk: 1 MiB, one partition holding the XFS fixture ``name``, 1 MiB after it, written
+        sparsely. -> (descriptor path, flat extent path, fixture volume)"""
+        import test_xfs
+        v = test_xfs.Vol(name)
+        flat = os.path.join(self.img_dir, "xfs-flat.vmdk")
+        total = MIB + v.size + MIB
+        with open(flat, "wb") as f:
+            f.truncate(total)
+            f.write(tc.mbr_sector([tc.mbr_entry(0x83, MIB // SECTOR, v.size // SECTOR)]))
+            for k, b in v.blocks.items():
+                f.seek(MIB + k * v.bs)
+                f.write(b)
+        desc = tc.write(os.path.join(self.img_dir, "xfs.vmdk"),
+                        tc.descriptor("monolithicFlat", ['RW %d FLAT "xfs-flat.vmdk" 0' % (total // SECTOR)]))
+        return desc, flat, v
+
+    def test_xfs_from_intake_to_deletion(self):
+        desc, flat, v = self.xfs_flat_disk("xfs-v5")
+        res = self.full_run([desc], [desc, flat], ["linux"], mounts=["d1p1=/"])
+        vols = self.json(_layout.volumes_json(self.ev))["volumes"]
+        x = [vv for vv in vols if vv["id"] == "d1p1"][0]
+        self.assertEqual((x["fstype"], x["supported"]), ("xfs", True))
+        lj = self.json(_layout.listing_json(self.ev, "d1p1"))
+        self.assertTrue(lj["complete"], lj)
+        self.assertEqual(lj["log_state"], "clean")
+        self.assertFalse(lj["needs_recovery"])
+        man = self.rows(_layout.manifest(self.ev))
+        srcs = {(r["volume"], r["src_path"]): r for r in man}
+        truth = v.truth()
+        # /etc/passwd has a hard link: the inode is collected once, under one of its two names
+        pw = [srcs[k] for k in (("d1p1", "/etc/passwd"), ("d1p1", "/opt/app/hardlink-to-passwd")) if k in srcs]
+        self.assertEqual([r["sha256"] for r in pw], [truth["/etc/passwd"]["sha256"]])
+        self.assertEqual(srcs[("d1p1", "/var/log/frag.log")]["sha256"], truth["/var/log/frag.log"]["sha256"])
+        log = [r for r in man if r["volume"] == "d1p1" and r["dest"].endswith("/xfs-log.bin.gz")]
+        self.assertEqual(len(log), 1, [r["dest"] for r in man if r["volume"] == "d1p1"][:20])
+        self.assertEqual((log[0]["priority"], log[0]["src_path"]), ("P0", "<raw:xfs-log>"))
+        import gzip
+        import hashlib
+        import _xfs
+        off, ln = _xfs.XfsFS(v).log_range()
+        with gzip.open(os.path.join(self.ev, log[0]["dest"]), "rb") as f:
+            got = f.read()
+        self.assertEqual(len(got), ln)
+        self.assertEqual(got, v.read(off, ln))
+        with open(os.path.join(self.ev, log[0]["dest"]), "rb") as f:          # sha256 is of the stored file
+            self.assertEqual(log[0]["sha256"], hashlib.sha256(f.read()).hexdigest())
+        self.assertTrue(res["passed"])
+
     def test_without_the_esp_copy_the_gate_blocks_the_disk(self):
         """What the built-in rule is for: take the whole-volume row away and nothing is deletable."""
         data, _off, _size = uefi_disk()
