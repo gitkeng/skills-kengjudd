@@ -141,6 +141,7 @@ L-MEM-05	P1	/{swap,swap.*}	file	memory	Other common swap-file names (for example
 L-FS-01	P0	ext-journal	raw	fs-metadata	ext3/ext4 journal: older copies of inode and directory blocks, the only route to deleted-file metadata on ext3.	T1070.004	no	gzip		KERNEL-JBD2,EXT4MAGIC,WOOD-EXT3,LOCAL-EXPERIENCE
 L-FS-02	P1	gap	raw	fs-metadata	Unpartitioned ranges and space after the last partition.		no	sparse,gzip	1073741824	LOCAL-EXPERIENCE,NIST-800-86
 L-FS-03	P0	/var/{lib/{mlocate,plocate,slocate},cache/locate}/**	file	fs-metadata	locate database: file names as of the last updatedb run, including files deleted since. Pattern guess.	T1070.004	no	normal		HEURISTIC
+L-FS-04	P0	xfs-log	raw	fs-metadata	XFS internal log (a fixed range of the volume, not a file): metadata changes not yet written in place when the log is not clean; read by xfs_logprint. At most 2 GiB.	T1070.004	no	gzip		KERNEL-XFS-FORMAT,XFSPROGS
 L-HASH-01	P0	/{bin,sbin,lib,lib64}/**	hash	hash-only	Hash every file in the system binary and library directories for comparison with vendor packages.	T1036	no	normal		UAC,LOCAL-EXPERIENCE
 L-HASH-02	P0	/usr/{bin,sbin,lib,lib64,libexec}/**	hash	hash-only	Hash every file in the /usr binary and library directories, including PAM and NSS modules, which have no execute bit.	T1036, T1556.003	no	normal		UAC,LOCAL-EXPERIENCE
 L-HASH-03	P0	/usr/local/**	hash	hash-only	Hash locally installed software.	T1036	no	normal		UAC

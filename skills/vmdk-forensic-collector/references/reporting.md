@@ -69,8 +69,8 @@ For listing-only facts cite the listing file and row id. For sweep hits cite
   timestamps lie after the intake time if any do.
 - The guest clock's offset from true time is unknown from a dead image. Say
   so, and use hypervisor logs or network logs to bound it where they exist.
-- An ext volume listed with `journal_replayed: false` shows the on-disk state
-  without the last journalled changes. Say so when the newest minutes matter.
+- An ext or XFS volume listed with `journal_replayed: false` shows the on-disk
+  state without the last journalled changes. Say so when the newest minutes matter.
 
 ## Not found
 

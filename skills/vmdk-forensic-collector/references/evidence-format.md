@@ -49,8 +49,9 @@ logs/
   <vol>.listing.tsv       unified columns (below)
   <vol>.listing.json      entries_total, live, deleted, in_use_expected, unreadable_ranges, complete(bool),
                           generated, newest_time, as_of_rule_applied, dated_entries, intake_time,
-                          entries_dated_after_intake; on ext with needs_recovery also
-                          journal_replayed (false) and journal_note
+                          entries_dated_after_intake; on ext and XFS with needs_recovery also
+                          journal_replayed (false) and journal_note; on XFS log_state
+                          (clean|dirty|empty|unknown)
 02_extract/
   files/<vol>/<path>              ordinary extracted files
   restricted/<vol>/<path>         anything that can hold credentials or key material
@@ -223,11 +224,11 @@ Columns: `row, priority, pattern, kind, category, question, attack, secret, hand
   and applies to every volume. A list without it is case-sensitive and applies to ext volumes
   only, so `linux`, `role-webserver-linux`, `role-database-linux` and `role-container-host`
   never match NTFS.
-- On ext volumes the recorded mount prefix is put in front of each listing path before
+- On ext and XFS volumes the recorded mount prefix is put in front of each listing path before
   matching, so patterns are written as full paths (`/var/log/...`).
 - `kind`: `file` (match listing paths) | `stream` (NTFS named stream, pattern is `path:stream`) |
-  `raw` (non-file object: `mft`, `logfile`, `usnjrnl`, `boot`, `ext-journal`, `swap-volume`,
-  `gap`, `vss-store`) | `hash` (hash matching files, do not copy). `boot` is the first 1 MiB
+  `raw` (non-file object: `mft`, `logfile`, `usnjrnl`, `boot`, `ext-journal`, `xfs-log`,
+  `swap-volume`, `gap`, `vss-store`) | `hash` (hash matching files, do not copy). `boot` is the first 1 MiB
   of every disk and the boot region of every volume. `vss-store` copies shadow-copy store
   files raw; the snapshots inside are not read.
 - `secret`: `yes` → `restricted/`; `quarantine` → `quarantine/`; `no` → `files/`. When several

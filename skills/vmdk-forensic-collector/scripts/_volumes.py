@@ -10,7 +10,7 @@ LVM2 physical volumes and the logical volumes built from them. A disk with
 no usable table is also probed for a filesystem at the usual first-partition
 offsets (ids "d1lost0", ...), so a deleted table entry does not hide a volume.
 
-Only NTFS and ext2/3/4 are marked supported. Everything else is detected and
+Only NTFS, ext2/3/4 and XFS (version 4 and 5) are marked supported. Everything else is detected and
 explained in `notes`, never guessed at.
 """
 from __future__ import annotations
@@ -24,7 +24,7 @@ from typing import Optional
 from _vmdk import UnreadableRange
 
 SECTOR = 512
-SUPPORTED_FS = ("ntfs", "ext2", "ext3", "ext4")
+SUPPORTED_FS = ("ntfs", "ext2", "ext3", "ext4", "xfs")
 _EXTENDED = (0x05, 0x0F, 0x85)
 _MBR_TYPES = {
     0x01: "FAT12", 0x04: "FAT16", 0x06: "FAT16", 0x07: "NTFS/exFAT", 0x0B: "FAT32", 0x0C: "FAT32 LBA",
@@ -181,7 +181,8 @@ def detect_fs(head: bytes) -> tuple:
     if head[3:11] == b"NTFS    ":
         return "ntfs", notes, meta
     if head[:4] == b"XFSB":
-        notes.append("XFS is detected but not readable by this skill; use a standard tool on the image")
+        if len(head) >= 48:
+            meta["fs_uuid"] = _uuid_be(head[32:48])
         return "xfs", notes, meta
     for s in range(min(4, n // SECTOR)):
         lab = head[s * SECTOR:(s + 1) * SECTOR]
@@ -391,6 +392,10 @@ def _fs_length(fs: str, head: bytes) -> int:
         blocks, = struct.unpack("<I", head[1028:1032])
         log, = struct.unpack("<I", head[1048:1052])
         return blocks << (10 + log) if log < 22 else 0
+    if fs == "xfs" and len(head) >= 16:
+        bsize, = struct.unpack(">I", head[4:8])
+        dblocks, = struct.unpack(">Q", head[8:16])
+        return dblocks * bsize if 512 <= bsize <= 65536 else 0
     return 0
 
 

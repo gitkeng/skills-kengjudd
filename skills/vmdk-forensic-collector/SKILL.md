@@ -10,8 +10,8 @@ description: >-
   converting, mounting, shrinking or repairing a VM disk, pcap analysis, or
   incident reports without an image.
 metadata:
-  version: "1.0.0"
-  updated: "2026-12-20"
+  version: "1.1.0"
+  updated: "2026-12-21"
 ---
 
 # VMDK Forensic Collector
@@ -85,10 +85,12 @@ complete before deletion is even proposed.
   file names, row ids and the gate id unchanged.
 
 Reads: VMDK monolithicSparse, split sparse, flat, streamOptimized, snapshot
-chains; MBR, GPT, LVM2 linear volumes across disks; NTFS and ext2/3/4.
+chains; MBR, GPT, LVM2 linear volumes across disks; NTFS, ext2/3/4 and XFS
+(v4 and v5, the default root of RHEL/CentOS/Rocky 7–9). Neither the ext journal
+nor the XFS log is replayed: when the listing says `needs_recovery`, the newest
+changes may exist only in the journal or log, which are collected raw.
 
-Cannot read: **XFS** (the default root filesystem of RHEL/CentOS 7–9), btrfs,
-FAT, exFAT, ReFS, striped or thin LVM, seSparse extents, and encrypted volumes
+Cannot read: btrfs, FAT, exFAT, ReFS, striped or thin LVM, seSparse extents, and encrypted volumes
 (BitLocker, LUKS). An unreadable volume is saved whole as a raw copy only when
 the container holds at most 1 GiB for it (larger: `--raw-volume`, if space
 allows); otherwise its disk cannot pass the gate. A raw copy keeps bytes, not

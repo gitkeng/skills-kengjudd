@@ -441,6 +441,64 @@ class ExtMap(FsMap):
         return owners
 
 
+class XfsMap(ExtMap):
+    """Allocation from the by-block free-space B+trees: every block is allocated except the
+    free extents they list. Mapped file blocks are AG-relative; ``fs.linear_block`` turns them
+    into volume block numbers."""
+
+    def _load_bitmap(self):
+        fs = self.fs
+        total = min(fs.dblocks, fs.agcount * fs.agblocks)
+        free, _per_ag = fs.free_extents()
+        bm = bytearray(b"\xff" * -(-total // 8))
+        for start, n in free:
+            a, b = start, min(start + n, total)
+            while a < b and a & 7:                          # leading bits
+                bm[a >> 3] &= ~(1 << (a & 7)) & 0xFF
+                a += 1
+            whole = (b - a) >> 3
+            if whole:
+                bm[a >> 3:(a >> 3) + whole] = bytes(whole)
+                a += whole << 3
+            while a < b:                                    # trailing bits
+                bm[a >> 3] &= ~(1 << (a & 7)) & 0xFF
+                a += 1
+        self.base = 0
+        self.bpg = total or 1
+        self.unknown = set()
+        return bytes(bm)
+
+    def owners(self, units: list) -> dict:
+        fs = self.fs
+        owners = {}
+        seen = set()
+        total = len(units)
+        for row in _common.read_tsv(self.listing):
+            if row.get("state") != "live" or row.get("type") not in ("file", "dir", "link"):
+                continue
+            try:
+                ino = int(row["id"])
+            except (KeyError, ValueError):
+                continue
+            if ino in seen:
+                continue
+            seen.add(ino)
+            try:
+                blocks = fs._block_map(fs.inode(ino))
+            except Exception:
+                continue
+            ident = (ino, row.get("path") or "")
+            for _lb, n, pb, _unw in blocks:
+                lin = fs.linear_block(pb)
+                i = bisect.bisect_left(units, lin)
+                while i < len(units) and units[i] < lin + n:
+                    owners.setdefault(units[i], ident)
+                    i += 1
+            if len(owners) == total:
+                break
+        return owners
+
+
 # --------------------------------------------------------------------------- scanning
 
 class VolumeScan(object):
@@ -570,6 +628,9 @@ def sweep_volume(ev: str, vol, disks: list, cache: dict, engine, keep: int, scop
             if vol.fstype == "ntfs":
                 import _ntfs
                 fmap = NtfsMap(vol, _ntfs.NTFS(vol), listing)
+            elif vol.fstype == "xfs":
+                import _xfs
+                fmap = XfsMap(vol, _xfs.XfsFS(vol), listing)
             else:
                 import _ext
                 fmap = ExtMap(vol, _ext.ExtFS(vol), listing)

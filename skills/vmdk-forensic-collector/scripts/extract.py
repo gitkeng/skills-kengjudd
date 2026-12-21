@@ -14,7 +14,7 @@ destination file; everything that matched and was not copied is in FAILED.tsv (l
 blocks deletion), DELETED.tsv (matches on deleted records) or SKIPPED.tsv (left out on
 purpose), each with a reason. The image is only ever opened for reading.
 
-A volume this skill cannot list (FAT / EFI system partition, exFAT, XFS, unrecognised content,
+A volume this skill cannot list (FAT / EFI system partition, exFAT, btrfs, unrecognised content,
 an LVM layout it cannot map) is saved whole as 02_extract/raw/<volume>/volume.bin by the
 built-in P0 rule `unsupported-volume`: automatically when the disk container holds at most
 1 GiB (2**30 bytes) of data for it, otherwise only when it is named with --raw-volume. Parts
@@ -84,7 +84,9 @@ VOLUME_BOOT_BYTES = 64 << 10     # boot sector / superblock region of a readable
 HEADER_BYTES = MIB               # start of a volume this skill cannot read (headers, labels)
 GAP_PIECE = 64 << 10
 CHECKPOINT_SECONDS = 60
-EXT_FS = ("ext2", "ext3", "ext4")
+# Filesystems read by a POSIX reader (_ext or _xfs, same interface): case-sensitive paths, a mount
+# point, inode numbers as ids. The reader kind is "ext" for all of them.
+EXT_FS = ("ext2", "ext3", "ext4", "xfs")
 RANK = {"P0": 0, "P1": 1, "P2": 2}
 RAW_NAMES = {"mft": "$MFT", "logfile": "$LogFile", "usnjrnl": "$UsnJrnl_$J", "ext-journal": "journal"}
 RUNS_COLUMNS = _layout.RUNS_COLUMNS
@@ -130,6 +132,11 @@ def _reader_errors() -> tuple:
     try:
         import _ext
         errs.append(_ext.ExtError)
+    except Exception:           # pragma: no cover
+        pass
+    try:
+        import _xfs
+        errs.append(_xfs.XfsError)
     except Exception:           # pragma: no cover
         pass
     return tuple(errs)
@@ -684,6 +691,9 @@ class Selection(object):
             if vol.fstype == "ntfs":
                 import _ntfs
                 hit = ("ntfs", _ntfs.NTFS(vol))
+            elif vol.fstype == "xfs":
+                import _xfs
+                hit = ("ext", _xfs.XfsFS(vol))
             else:
                 import _ext
                 hit = ("ext", _ext.ExtFS(vol))
@@ -1042,6 +1052,15 @@ class Selection(object):
                 self._object(v.id, "boot-region", size, raw["boot"],
                              {"kind": "region", "vol": v, "size": size, "name": "boot-region.bin"})
         for v in self.vols:
+            if v.fstype == "xfs" and v.supported and raw.get("xfs-log"):
+                try:
+                    rng = self.fs(v)[1].log_range()
+                except Exception as x:
+                    rng = None
+                    self.warnings.append("volume %s: filesystem could not be opened (%s)" % (v.id, one_line(x)))
+                if rng:
+                    self._object(v.id, "xfs-log", rng[1], raw["xfs-log"],
+                                 {"kind": "region", "vol": v, "offset": rng[0], "size": rng[1], "name": "xfs-log.bin"})
             if v.fstype == "swap" and raw.get("swap-volume"):
                 ranges = volume_alloc_ranges(v, self.disks, self.alloc_cache)
                 self._object(v.id, "swap-volume", v.size, raw["swap-volume"],
@@ -1525,7 +1544,7 @@ class Extractor(object):
                 if o["kind"] == "disk":
                     stream = RegionStream(o["disk"], 0, o["size"])
                 elif o["kind"] == "region":
-                    stream = RegionStream(o["vol"], 0, o["size"])
+                    stream = RegionStream(o["vol"], o.get("offset", 0), o["size"])
                 elif o["kind"] in ("swap", "volume"):
                     stream = RegionStream(o["vol"], 0, o["size"], runs=o["ranges"])
                     stream.flags.add("sparse")

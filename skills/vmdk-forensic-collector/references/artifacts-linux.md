@@ -5,9 +5,10 @@ Read this when applying `assets/artifacts/linux.tsv` to a Linux image, from RHEL
 journald). The TSV says what to match; this file says what each group is for, what the patterns
 cannot see, and how to read the times. Source ids in parentheses are defined in `sources.md`.
 
-RHEL, CentOS and Oracle Linux 7 and later use XFS for the root filesystem by default. This
-skill cannot read XFS: on those machines the lists do not run at all on the XFS volumes, and
-each such volume is either saved whole or blocks deletion.
+RHEL, CentOS, Rocky and Oracle Linux 7 and later use XFS for the root filesystem by default.
+The skill reads XFS (version 4 and 5) with its own reader, so the lists run on those volumes as
+on ext. The XFS log is not replayed; it is collected whole by the `xfs-log` raw row, and the
+listing reports whether it ended clean (`log_state`).
 
 ## Contents
 
@@ -83,7 +84,8 @@ segment map, never from which files have been extracted (`LOCAL-EXPERIENCE`).
 |---|---|---|
 | ext3/ext4 journal | Internal inode (normally 8), not a path (`KERNEL-JBD2`) | `ext-journal` raw row, P0: it is at most about a gigabyte, compresses well, and must not be the thing a tight budget cuts. With the default `data=ordered` it holds metadata only: older copies of inode and directory blocks. |
 | Deleted files, ext3/ext4 | ext3 zeroes the block pointers in the inode on delete; recovery depends on older inode copies still in the journal (`WOOD-EXT3`). Even the dedicated tool warns that recovery is not always possible, that reused blocks give corrupted output and that extended attributes are not recovered (`EXT4MAGIC`). | Deleted directory entries appear in the listing. Treat them as leads. A deleted entry can point at an inode since reused by another file; `inode_reused` marks the detectable cases, and a "same size as the attacker's file" coincidence in an earlier round was exactly this (`LOCAL-EXPERIENCE`). |
-| Deleted files, XFS | Size and extent count read 0 after delete while extent records remain; the original length is lost (`POMERANZ-XFS`). | XFS is not readable by this skill's own reader; the volume is reported as unsupported and needs a standard tool before deletion. |
+| XFS log | A fixed range of the volume, not a file (`KERNEL-XFS-FORMAT`) | `xfs-log` raw row, P0, like the ext journal. When the log is not clean the newest metadata may be only there; `xfs_logprint` reads the copy (`XFSPROGS`). |
+| Deleted files, XFS | Size and extent count read 0 after delete while extent records remain; the original length is lost (`POMERANZ-XFS`). | The listing recovers deleted names from free space in directory blocks (not from in-inode short-form directories); such rows carry `ino_low32` (only the low 32 bits of the inode number survive) and, when the inode was freed, `inode_empty`: the name is a lead, the content is gone. |
 | Swap | Not a filesystem (`NIST-800-86` §5.1.1, `SWGDE-EXAM`) | `swap-volume` raw row; a swap **file** is located through `/etc/fstab` (the `/swapfile*` row is a guess). |
 | File capabilities | Stored in the `security.capability` extended attribute (`MAN-CAPS`), which the listing does not carry | Cannot be inventoried from the listing. State this as a limitation; `rpm -V` against the image's own database reports capability differences later (`MAN-RPM`), for packaged files only. |
 | setuid / setgid inventory | A mode bit, not a name | Filter the listing's `mode` column over **every** volume (`VR-LINUX` looks only under `/usr`). |
@@ -314,7 +316,7 @@ locate database (`L-FS-03`, `HEURISTIC`) is a list of every file name as of the 
 | RPM database | `/var/lib/rpm` | `/usr/lib/sysimage/rpm` on SUSE and newer Fedora-derived systems (not sourced) | `HEURISTIC` |
 | Boot-time modules | `/etc/modules.conf`, `/etc/modprobe.conf` | `/etc/modules`, `/etc/modules-load.d/` | `FA-LINUX` for the first name; the others are not sourced |
 | Package history | `yum` (`/var/log/yum.log`, `/var/lib/yum`: not confirmed by an opened source) | DNF logs under `/var/log`, state under `/var/lib/dnf` | `MAN-DNFCONF` |
-| Filesystem | ext3: no creation time, indirect blocks, pointers zeroed on delete | ext4 with extents and `crtime`; XFS is common on newer RHEL-family systems and is not readable here | `WOOD-EXT3`, `LOCAL-EXPERIENCE` |
+| Filesystem | ext3: no creation time, indirect blocks, pointers zeroed on delete | ext4 with extents and `crtime`; XFS is common on newer RHEL-family systems and is read here (v5 has `crtime`, v4 does not) | `WOOD-EXT3`, `LOCAL-EXPERIENCE` |
 | Core dumps | Location depends on `core_pattern` (not sourced) | `/var/lib/systemd/coredump` | `MAN-COREDUMP` |
 | `/var/run`, `/dev/shm` | May be on disk | tmpfs: empty in a dead image | `UAC` |
 | Audit rules | `/etc/audit/audit.rules` | Generated from `/etc/audit/rules.d/` at service start | `RH9-AUDIT` |

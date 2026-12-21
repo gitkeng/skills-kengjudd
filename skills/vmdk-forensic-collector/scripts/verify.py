@@ -849,6 +849,9 @@ def cmd_reextract(args) -> int:
                 if v.fstype == "ntfs":
                     import _ntfs
                     fs = ("ntfs", _ntfs.NTFS(v))
+                elif v.fstype == "xfs":
+                    import _xfs
+                    fs = ("ext", _xfs.XfsFS(v))
                 else:
                     import _ext
                     fs = ("ext", _ext.ExtFS(v))

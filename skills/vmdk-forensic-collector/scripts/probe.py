@@ -36,7 +36,7 @@ FLAG_RULES = {
                   "unreadable range)",
     "encrypted": "the disk holds a LUKS or BitLocker volume",
     "unsupported_fs": "the disk holds a volume this skill cannot list: a detected but unreadable filesystem "
-                      "(xfs, btrfs, fat, ...), an LVM layout it cannot map, a whole disk or LVM volume with no "
+                      "(btrfs, fat, ...), an LVM layout it cannot map, a whole disk or LVM volume with no "
                       "recognised content, or a supported filesystem that failed to open. A partition with no "
                       "recognised content and no detection note, and a whole disk without a partition table on which "
                       "filesystems were nevertheless found (ids d<n>lost<k>), are listed under unidentified_volumes, "
@@ -107,11 +107,23 @@ def _ext_facts(vol) -> dict:
             "windows_dir": False}
 
 
+def _xfs_facts(vol) -> dict:
+    import _xfs
+    fs = _xfs.XfsFS(vol)
+    info = dict(fs.info)
+    # The XFS superblock records no write time, so the probe gives none; listing.py sets as_of
+    # from the file times it lists.
+    return {"fs_info": info, "as_of": "", "as_of_source": "none: the XFS superblock holds no write time",
+            "windows_dir": False}
+
+
 def fs_facts(vol) -> dict:
     """Never raises: a filesystem that cannot be opened is reported in fs_info['error']."""
     try:
         if vol.fstype == "ntfs":
             return _ntfs_facts(vol)
+        if vol.fstype == "xfs":
+            return _xfs_facts(vol)
         return _ext_facts(vol)
     except Exception as x:
         return {"fs_info": {"error": "%s: %s" % (type(x).__name__, x)}, "as_of": "", "as_of_source": "",
@@ -348,7 +360,8 @@ def cmd_run(a) -> int:
                  "summary": {"os_guess": os_guess(vol_rows), "compressed_estimate": estimate,
                              "elapsed_seconds": round(time.monotonic() - t0, 1)}}
     vols_doc = {"schema_version": _layout.SCHEMA_VERSION, "generated": now, "volumes": vol_rows,
-                "as_of_note": "as_of is latest-write evidence (ext: superblock wtime; NTFS: newest of the last "
+                "as_of_note": "as_of is latest-write evidence (ext: superblock wtime; XFS: none in the superblock, "
+                              "left empty; NTFS: newest of the last "
                               "$UsnJrnl record and the $STANDARD_INFORMATION times of $MFT, $LogFile, $UsnJrnl). "
                               "A last-mount time is never used. listing.py refines as_of; as_of_probe keeps "
                               "this stage's value."}

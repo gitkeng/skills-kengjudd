@@ -158,7 +158,7 @@ def is_ntfs(volume: dict) -> bool:
 
 # --------------------------------------------------------------------------- artifact lists
 
-RAW_OBJECTS = ("mft", "logfile", "usnjrnl", "boot", "ext-journal", "swap-volume", "gap", "vss-store")
+RAW_OBJECTS = ("mft", "logfile", "usnjrnl", "boot", "ext-journal", "xfs-log", "swap-volume", "gap", "vss-store")
 _VSS_RE = re.compile(r"^/System Volume Information/[^/]*\{3808876b-c176-4e48-b7ae-04046e6cc752\}$", re.I)
 _USN_RE = re.compile(r"^/\$Extend/\$UsnJrnl$", re.I)
 
@@ -650,7 +650,7 @@ def has_found_children(volume: dict, volumes: list) -> bool:
 
 def raw_copy_candidate(volume: dict, volumes: list) -> bool:
     """A volume that is collected as one whole raw image because the skill cannot list it:
-    a detected but unreadable filesystem (FAT, exFAT, XFS, ...), an LVM layout it cannot map,
+    a detected but unreadable filesystem (FAT, exFAT, btrfs, ...), an LVM layout it cannot map,
     or content it does not recognise. Not: encrypted volumes (a copy of ciphertext is not a
     collection of the evidence in it), swap, gaps and LVM physical volumes (other rows), and a
     disk whose content is covered by volumes found on it."""
@@ -690,6 +690,11 @@ def raw_expected(obj: str, volume: dict, facts: dict):
         info = volume.get("fs_info") or {}
         return _has_feature(info.get("features"), "has_journal") and \
             not _has_feature(info.get("features"), "journal_dev")
+    if obj == "xfs-log":
+        if fstype != "xfs":
+            return False
+        info = volume.get("fs_info") or {}
+        return bool(info.get("log_start_block") and info.get("log_blocks"))
     if obj == "swap-volume":
         return fstype == "swap"
     if obj == "gap":

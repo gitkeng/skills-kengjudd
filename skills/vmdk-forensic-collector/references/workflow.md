@@ -112,14 +112,13 @@ Read the summary and `E/00_image/disks.json`, `volumes.json`, `dependencies.json
   volume map comes from on-disk metadata; never assume which disk holds which
   part from file names or order. None of the siblings is deletable until the
   whole volume has been extracted and verified.
-- **Unreadable volumes** (XFS, btrfs, FAT/EFI system partition, exFAT, ReFS, a
+- **Unreadable volumes** (btrfs, FAT/EFI system partition, exFAT, ReFS, a
   partition with no recognised content). Extract saves each one whole as
   `02_extract/raw/<vol>/volume.bin` when the container holds at most 1 GiB
   (2^30 bytes) of data for it. A larger one goes to `SKIPPED.tsv`; collect it
   with `S/extract.py run --evidence E --raw-volume ID` if space allows.
   Until it is held whole, its disk cannot pass the gate. A raw copy keeps the
-  bytes, not an analysis: tell the user that nothing inside was examined, and
-  that a RHEL/CentOS 7–9 root on XFS is this case.
+  bytes, not an analysis: tell the user that nothing inside was examined.
 - **Encrypted volumes** (BitLocker, LUKS). A copy of ciphertext is not
   collection, and this skill has no deletion path for such a disk. Ask the
   user for a key or for a tool decision; offer keeping the image compressed.
@@ -155,11 +154,12 @@ record of what existed on the volume and is never deleted.
   Compare it with what is known about the incident: an image taken before the
   incident cannot show it, and one taken weeks later has lost what was
   overwritten since. Tell the user which it is.
-- **Journal not replayed.** An ext volume marked `needs_recovery` (normal for
-  a clone of a running machine) prints `journal NOT replayed`: the newest
-  metadata changes may exist only in the journal, which this skill does not
-  replay. The journal itself is a P0 raw row; say in the report that the
-  listing shows the on-disk state without it.
+- **Journal not replayed.** An ext volume marked `needs_recovery`, or an XFS
+  volume whose log is not clean (`log_state: dirty`; both normal for a clone of
+  a running machine), prints `journal NOT replayed`: the newest metadata
+  changes may exist only in the journal or log, which this skill does not
+  replay. Both are P0 raw rows (`ext-journal`, `xfs-log`); say in the report
+  that the listing shows the on-disk state without them.
 - **Deleted entries are leads, not facts.** A deleted NTFS record's rebuilt
   path may be wrong (`path_ok = 0`); a deleted ext directory entry may point at
   an inode now used by a different file (`inode_reused` in `flags`). Never
@@ -239,8 +239,8 @@ prints an OS guess; confirm it here before choosing lists.
    its top. The gate fails when such a volume is mapped to anything other than
    `/` (`none` included) while no other volume is `/`; when more than one such
    volume is treated as `/`; when an ext volume that is not a root has no
-   mount recorded, even if it is the only ext volume (a root on XFS is the
-   usual cause); and when a recorded mount contradicts the extracted
+   mount recorded, even if it is the only ext volume (XFS volumes count as ext
+   here); and when a recorded mount contradicts the extracted
    `/etc/fstab`. A recorded mount that the extracted fstab does not name by
    UUID, label or LV path is put to the user at the gate (`--ack-mounts`): an
    fstab line that names a plain device (`/dev/sdb1`, `/dev/hdb1`) cannot be
