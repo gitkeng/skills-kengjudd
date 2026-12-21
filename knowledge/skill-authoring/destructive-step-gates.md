@@ -35,7 +35,7 @@ sources:
   - resource: https://raw.githubusercontent.com/libyal/libvshadow/main/documentation/Volume%20Shadow%20Snapshot%20(VSS)%20format.asciidoc
     title: libyal libvshadow — VSS format (shadow-copy stores the skill detects but does not parse)
   - resource: https://righteousit.com/2024/07/09/recovering-deleted-files-in-xfs/
-    title: Hal Pomeranz — recovering deleted files in XFS (XFS is detected, not read, in 1.0.0)
+    title: Hal Pomeranz — recovering deleted files in XFS (XFS is detected, not read, in 1.0.0; read from 1.1.0)
   - resource: https://docs.dissect.tools/en/latest/supported-targets.html
     title: Dissect — supported targets (the independent tool the cross-check step is written for; never exercised)
   - resource: https://agentskills.io/skill-creation/evaluating-skills
@@ -179,7 +179,8 @@ sparse and flat extents, MBR/GPT, LVM2 linear volumes, NTFS, ext2/3/4,
 registry hive and event-log structure checks — and that the list stops there.
 
 What 1.0.0 does **not** read: XFS, FAT, btrfs, shadow-copy stores, encrypted
-volumes, deduplicated NTFS data. The rule for all of them is the same: detect
+volumes, deduplicated NTFS data. (1.1.0 reads XFS v4 and v5; how it was tested is in
+[kernel-made filesystem fixtures](kernel-made-filesystem-fixtures.md).) The rule for all of them is the same: detect
 it, say so, and raise a flag that blocks deletion of that image until the
 user accepts the gap or another tool has covered it. A skill that silently
 skips what it cannot parse would report full coverage of a disk it never

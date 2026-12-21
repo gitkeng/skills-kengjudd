@@ -33,6 +33,7 @@ Project knowledge bundle in OKF format. Canonical spec:
 * [Parallel phase skills](skill-authoring/parallel-phase-skills.md) - letting a phase-based skill's phases run as concurrent subagents without breaking stable aliases: canonical keys + {{alias:…}} placeholders + one deterministic resolver at synthesis
 * [init-project scenarios](skill-authoring/init-project-scenarios.md) - the five end-to-end scenarios (empty dir, existing codebase, re-run, 1.0.0 output, headless) and the `validate_output.py --self` gate a release must pass
 * [Destructive-step gates](skill-authoring/destructive-step-gates.md) - a skill whose last step destroys its input (vmdk-forensic-collector): the gate as a script, a fixed confirmation block the user types, acknowledgements only when asked, review bound by hashes, what three review rounds kept finding, stdlib-only parsers and what they do not read
+* [Kernel-made filesystem fixtures](skill-authoring/kernel-made-filesystem-fixtures.md) - testing a filesystem reader on images a real Linux kernel made in privileged Docker, with expected values from stat/sha256sum/xfs_logprint (the XFS reader of vmdk-forensic-collector 1.1.0)
 
 # Decisions
 
