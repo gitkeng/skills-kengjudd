@@ -1,5 +1,16 @@
 # Knowledge Base Log
 
+## 2026-12-21
+
+- **`vmdk-forensic-collector` 1.1.0** (repo v0.20.0): XFS v4/v5 reader with
+  log clean/dirty check and the `xfs-log` raw row. Tested on images made by a
+  real kernel in privileged Docker, expected values from the kernel and
+  xfsprogs; accepted on a real image outside the repository (read-only, no
+  deletion, no data recorded here). New concept
+  `skill-authoring/kernel-made-filesystem-fixtures.md` (draft); one line added
+  to `destructive-step-gates.md`. `check-spec-versions.sh` exit 0 before the
+  KB edits. Open: fixtures from older mkfs versions (RHEL 7) not made.
+
 ## 2026-12-20
 
 - **New skill `vmdk-forensic-collector` 1.0.0** (repo v0.19.0), built at
