@@ -34,6 +34,8 @@ Project knowledge bundle in OKF format. Canonical spec:
 * [init-project scenarios](skill-authoring/init-project-scenarios.md) - the five end-to-end scenarios (empty dir, existing codebase, re-run, 1.0.0 output, headless) and the `validate_output.py --self` gate a release must pass
 * [Destructive-step gates](skill-authoring/destructive-step-gates.md) - a skill whose last step destroys its input (vmdk-forensic-collector): the gate as a script, a fixed confirmation block the user types, acknowledgements only when asked, review bound by hashes, what three review rounds kept finding, stdlib-only parsers and what they do not read
 * [Kernel-made filesystem fixtures](skill-authoring/kernel-made-filesystem-fixtures.md) - testing a filesystem reader on images a real Linux kernel made in privileged Docker, with expected values from stat/sha256sum/xfs_logprint (the XFS reader of vmdk-forensic-collector 1.1.0)
+* [Records an agent keeps](skill-authoring/records-an-agent-keeps.md) - a skill whose product is a record others act on (incident-brief): one writer, a derived list the user accepts, a fenced reader for third-party text, an erase for secrets, and what two reviewers and the evals found
+* [Host-run collectors](skill-authoring/host-run-collectors.md) - code that a person runs on a suspected production host (incident-live-host-audit): fixed runner plus data file, values by reference, consent as digits in a file, computed results, and what the first end-to-end runs found that reviews and unit tests had missed
 
 # Decisions
 
