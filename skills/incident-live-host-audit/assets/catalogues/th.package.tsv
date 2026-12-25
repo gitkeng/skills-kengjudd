@@ -1,0 +1,512 @@
+key	text
+card.access.rules	ไม่ใช้ agent forwarding · ไม่ต่อ drive หรือ clipboard · ดึงไฟล์จากเครื่องของคุณเท่านั้น ห้ามส่งออกจากเครื่องเป้าหมาย
+card.access.su	เข้าเครื่องด้วย account {account} ({kind}) แล้วใช้ su · ห้ามใช้ account ที่กำลังถูกตรวจสอบ
+card.access.sudo	เข้าเครื่องด้วย account {account} ({kind}) แล้วใช้ sudo · ห้ามใช้ account ที่กำลังถูกตรวจสอบ
+card.account.created-for-this-audit	สร้างสำหรับงานนี้
+card.account.domain-administrator	ผู้ดูแลระดับ domain
+card.account.existing-dedicated	มีอยู่แล้วสำหรับงานแบบนี้
+card.account.shared-privileged	สิทธิ์สูง ใช้ร่วมกัน
+card.accounts.do	ถามเจ้าของระบบว่า คัดลอกไฟล์ account และสำเนาสำรองเก็บไว้ก่อนสร้าง account แล้วหรือยัง
+card.accounts.go	ทำแล้ว · ถ้ายัง: หยุด
+card.accounts.see	คำตอบว่าทำแล้ว
+card.admin.do	ดึงผลกลับ บนเครื่องของคุณ:
+card.approver	ผู้อนุมัติ: {owner} (เจ้าของระบบ) · {consents} ให้ไว้ครั้งแรก {first} ยืนยันล่าสุด {now}
+card.approver.unknown	ไม่รู้จักชื่อนี้: หยุด แล้วถาม {analyst} (ผู้ตรวจ) ทาง {channel}
+card.back.busy	เครื่องทำงานหนัก: ตัวเก็บรอเอง จอขึ้น {line} · รอรวมไม่เกิน {wait} วินาที แล้วข้ามขั้นนั้น · ตอนจบให้รายงาน {skipped}
+card.back.dropped	session หลุด หรือเครื่องหายจากเครือข่าย: โทรหาทีม monitoring ก่อน เมื่อเขาตกลงจึง login ใหม่
+card.back.dropped-not	ไม่มีโฟลเดอร์ผล: ยังไม่ได้รันอะไร พิมพ์บรรทัดเริ่มในข้อ {step} ได้อีกหนึ่งครั้ง
+card.back.dropped-ran	มีโฟลเดอร์ {folder}: ห้ามเริ่มซ้ำ พิมพ์บรรทัด pack ใต้ข้อ {step}
+card.back.failed	ตัวเก็บเริ่มไม่ได้: ส่งภาพหน้าจอ ห้ามลองวิธีอื่นเอง
+card.back.failed-late	FAILED: ขึ้นหลังมีโฟลเดอร์ {folder}: ตัวเก็บรวมไฟล์เอง package นี้ใช้แล้ว ห้ามเริ่มซ้ำ
+card.back.hand	ตัวเก็บเริ่มไม่ได้และผู้ตรวจตกลงแล้ว: ใช้ใบรายการคำสั่งพิมพ์มือ ชื่อ bundle {tag}
+card.back.incomplete	{line} — run จบไม่ครบ ส่งผลกลับตามปกติ และแจ้งผู้ตรวจ
+card.back.kill	ห้ามใช้ pkill หรือ killall · เลยเวลา {line} แล้วยังไม่จบ: กด Ctrl-C หนึ่งครั้ง
+card.back.left	{line} — ห้าม kill เอง แจ้งเลข process และปล่อยโฟลเดอร์ไว้ คำสั่ง pack อาจไม่ทำงานจนกว่า process นั้นจะจบ
+card.back.no-gate	ไม่มีบรรทัด GATE และ sudo แจ้งว่ารัน env ไม่ได้: กฎ sudo ห้ามเริ่มโปรแกรมต่อ (noexec)
+card.back.no-sha256	ไม่มีทั้งสองอย่าง: ข้อ {step} เหลือบรรทัดเดียว ใช้บรรทัดที่เครื่องมี เทียบกับค่าใต้บรรทัดนั้น
+card.back.no-sha256-gate	ไฟล์ของ kit ไม่ได้ถูกตรวจบนเครื่องนี้ · รายงานบรรทัด {line}
+card.back.openssl	ไม่มี sha256sum แต่มี openssl: ข้อ {step} เหลือบรรทัดนี้ เทียบกับ SHA-256 ด้านหน้า
+card.back.own-mac	เครื่องของคุณเป็น macOS: ในข้อ {step} ใช้ {mac} แทน sha256sum
+card.back.own-windows	เครื่องของคุณเป็น Windows: ในข้อ {step} ใช้บรรทัดนี้ใน PowerShell
+card.back.own-windows-see	SHA256SUMS ต้องตรงกับค่าตรวจ · อีก {count} ไฟล์ต้องตรงกับใบแจ้งรายละเอียดหัวข้อ 6 · ไม่มีไฟล์อื่น
+card.back.refused	ระบบไม่ยอมรับบรรทัดเริ่ม: หยุด รายงาน ไม่พิมพ์อย่างอื่น
+card.back.spare	root อ่าน home ของคุณไม่ได้ (home อยู่บน server อื่น): ใช้บรรทัดเหล่านี้แทนข้อ {first} และข้อ {second} · scp พิมพ์บนเครื่องของคุณ
+card.back.spare-absent	พิมพ์ {line} เฉพาะเมื่อเห็น {absent}
+card.back.spare-see	ต้องเห็น: scp ไม่มี error บรรทัดอื่นไม่มีข้อความ · mkdir แจ้งว่ามีแล้ว: หยุด คนอื่นสร้างไว้ก่อน
+card.back.stop	ต้องหยุดจริง ๆ: กด Ctrl-C หนึ่งครั้ง แล้วรอ · package นี้จะใช้ซ้ำไม่ได้ อย่ากดเพียงเพราะเครื่องทำงานหนัก
+card.back.sudo-form	เครื่องไม่มี sudo: หยุด ห้ามเปิด root shell เอง ขอใบแบบ su จากผู้ตรวจ
+card.back.tar	archive ชื่อ {tar} (ไม่มี .gz): หยุดที่ข้อ {step} แล้วขอบรรทัดใหม่จากผู้ตรวจ
+card.back.title	ใบขั้นตอน — ด้านหลัง: เมื่อมีปัญหา · เครื่อง {host} · ขั้น {stage} · package {package}
+card.back.window	หน้าต่างหายไป: รอจนเลยเวลา {line} หรือจนมีไฟล์ {file} แล้วพิมพ์บรรทัด pack ใต้ข้อ {step}
+card.channels	ช่องทางส่งไฟล์: ขาเข้า {way_in} (เข้ารหัส: {enc_in}) · ขากลับ {way_back} (เข้ารหัส: {enc_back})
+card.channels.c16	ช่องทางที่ไม่เข้ารหัสมีความยินยอม C16 เมื่อ {at}
+card.clock.do	เมื่อ HOSTCLOCK บรรทัดแรกขึ้น: จดเวลาจากนาฬิกาที่เชื่อถือได้ทันที ถ่ายภาพจอกับนาฬิกาด้วยกันดีที่สุด
+card.clock.go	จดแล้ว
+card.clock.see	บรรทัด HOSTCLOCK แล้วบรรทัด END BY:
+card.clock.send	เวลาที่จด
+card.close.account	ค) ให้เจ้าของระบบเปลี่ยนรหัสผ่านหรือ key ของ {account} หรือปิด account
+card.close.do	ปิดงาน
+card.close.exit	ง) ออกจาก root shell
+card.close.go	แจ้งผู้ตรวจครบ
+card.close.kit	ข) ลบ package และสำเนา
+card.close.out	ก) เจ้าของระบบย้าย {out} ทั้งโฟลเดอร์ไปที่เก็บของตนแล้ว จึงลบ
+card.close.send	ทำแล้วหรือยัง ทีละข้อ
+card.copy-in.absent	พิมพ์บรรทัดนี้เฉพาะเมื่อเห็น {absent}
+card.copy-in.both	พิมพ์บรรทัดเหล่านี้ทั้งสองกรณี
+card.copy-in.do	บนเครื่องเป้าหมาย: สร้างโฟลเดอร์งาน คัดลอกเข้า แล้วลบโฟลเดอร์พัก
+card.copy-in.go	พิมพ์ครบ · mkdir แจ้งว่ามีโฟลเดอร์แล้ว: หยุด แจ้งผู้ตรวจ
+card.copy-in.word	บนเครื่องเป้าหมาย: ดูว่ามีโฟลเดอร์งานอยู่แล้วหรือไม่
+card.end.do.later	รอจนจบ รอบนี้ยังไม่รวมไฟล์
+card.end.do.packs	รอจนจบ ตัวเก็บรวมผลเป็นไฟล์เดียวเอง
+card.end.do.whole	รอจนจบ รอบนี้ไม่รวมไฟล์บนเครื่อง
+card.end.go	ไม่มี FAILED: INCOMPLETE: หรือ LEFT RUNNING:
+card.end.see	HOSTCLOCK บรรทัดที่สอง และบรรทัด {line} ที่มี hash
+card.end.send	ทั้งบรรทัด {line} และบรรทัด skipped (load):
+card.failed.audit	audit ของเครื่องเข้มกว่าที่เจ้าของระบบแจ้ง หรืออาจหยุดเครื่อง
+card.failed.ended	run จบก่อนถึงปลายทาง
+card.failed.environment	shell ส่งตัวแปรที่ไม่ควรมีเข้ามา
+card.failed.host-busy	เกินเกณฑ์ห้ามเริ่มของเจ้าของระบบ ({floor}) ยังไม่ได้รันอะไร รายงานบรรทัดนี้ แล้วเริ่มข้อ {step} ใหม่ภายหลังได้
+card.failed.hostname	ชื่อเครื่องไม่ตรงกับ ticket
+card.failed.noexec	mount ของโฟลเดอร์งานห้ามรันโปรแกรม ต้องมีความยินยอม C6 ก่อน
+card.failed.out-exists	มีโฟลเดอร์ผลของ package นี้อยู่แล้ว
+card.failed.package-folder	โฟลเดอร์ของ package มีไฟล์แปลกปลอม หรือเจ้าของไฟล์ไม่ใช่ root
+card.failed.preload	เครื่องบังคับโหลด library ที่ไม่ได้แจ้งไว้ หรือไฟล์ถูกเปลี่ยน
+card.failed.second-runner	มีตัวเก็บอีกตัวรันอยู่
+card.failed.space-type	ชนิด filesystem หรือพื้นที่ว่างใช้ไม่ได้
+card.failed.spec	รายการขั้นไม่ผ่านการตรวจ
+card.failed.ticket	ticket หรือไฟล์ไม่ตรงกับ hash หรือขาดความยินยอม C5
+card.failed.ticket-late	หรือนาฬิกาของเครื่องอยู่นอกช่วงเวลาที่เริ่มได้
+card.failed.workdir	คนอื่นเขียนโฟลเดอร์งานหรือโฟลเดอร์เหนือขึ้นไปได้
+card.floor.none	package นี้ไม่ได้ตั้ง
+card.floor.set	ตั้งไว้
+card.front.title	ใบขั้นตอน — ด้านหน้า: การรัน
+card.gate.audit	บรรทัดนี้ขึ้นได้สามครั้ง
+card.gate.clock	probe: outside ไม่ทำให้หยุด · ขั้นอื่น: ตัวเก็บหยุดเอง
+card.gate.core	ขึ้นต้นด้วย | : เครื่องเริ่มโปรแกรมนั้นเมื่อมีโปรแกรมล้ม
+card.gate.hostname	host= ต้องเป็น {hostname}
+card.gate.kit	ขึ้นเฉพาะเครื่องที่ไม่มีเครื่องมือ SHA-256
+card.gate.loader-vars	-
+card.gate.logind	yes หรือ unknown: เปิด session ค้างไว้จนจบ
+card.gate.preload	-
+card.gate.running-as	-
+card.gate.sessions	other เป็นเลขอื่น: หยุด ถามว่าใคร login อยู่ · other=unknown: รายงาน
+card.gate.timer	sleep: เริ่มโปรแกรม sleep เพิ่มหนึ่งครั้งต่อโปรแกรม
+card.gate.title	บรรทัด GATE · ค่าไม่ตรง: หยุด ไม่รันอะไรต่อ ไม่ log off ส่งภาพหน้าจอ
+card.gate.workdir	-
+card.gates.do	เทียบบรรทัด GATE กับตารางด้านหลัง
+card.gates.go	ตรง · ไม่ตรง: หยุด ดูด้านหลัง
+card.gates.load	GATE load: รายงานทั้งบรรทัด ไม่ต้องเทียบ · over=load, over=mem หรือ over=both: รายงานแล้วให้รันต่อ ตัวเก็บข้ามขั้นที่อ่านมากเอง และยังนำข้อมูลที่หายเร็วกลับมา
+card.gates.see	ตรงทุกบรรทัดที่กำหนดค่าไว้
+card.gates.send	ค่าที่ตารางเขียนว่า รายงาน
+card.history	ทุก root shell ที่เปิด ให้พิมพ์บรรทัดนี้ก่อน:
+card.history.message	ถ้ามีข้อความขึ้น: จดไว้รายงาน แล้วทำต่อ
+card.id	{kit} · เครื่อง {host} · ขั้น {stage} ({kind}) · package {package}
+card.kit	kit ของ release {version}
+card.mux.do	ถ้าเครื่องมี tmux หรือ screen ให้เปิดก่อน · ช่วยเมื่อการเชื่อมต่อหลุด เฉพาะเมื่อ GATE logind เป็น kill-user-processes=no
+card.mux.go	เปิดแล้ว หรือเครื่องไม่มี
+card.next	ไปต่อเมื่อ
+card.no-error	ไม่มีข้อความ error
+card.none	—
+card.nothing	ไม่มีข้อความใด ๆ
+card.operator.do	ดึงผลกลับ บนเครื่องเป้าหมาย:
+card.operator.other	นำโฟลเดอร์ {folder} มาที่เครื่องของคุณทาง {channel} แล้วพิมพ์บนเครื่องของคุณ
+card.operator.own	บนเครื่องของคุณ:
+card.operator.space	เลขใต้ Available ต้องไม่น้อยกว่าเลขแรกบวก {plain} ({kib} KiB) · น้อยกว่า: หยุดตรงนี้ แจ้งผู้ตรวจ
+card.own.do	บนเครื่องของคุณ: เปิดโฟลเดอร์ของ package แล้วพิมพ์ ก่อนคัดลอก
+card.own.go	ครบ · ถ้าไม่ครบ: หยุด แจ้งผู้ตรวจ
+card.own.see	บรรทัดแรกตรงกับค่าตรวจ SHA-256 · คำสั่งที่สอง {first} บรรทัดพอดี · คำสั่งที่สาม {second} บรรทัดพอดี · ทุกบรรทัดลงท้าย {word} ไม่มีบรรทัดอื่น
+card.pack.do	รวมไฟล์ด้วยบรรทัดนี้
+card.pack.more	เจ้าของระบบเก็บผลบางขั้นไว้: ใช้บรรทัดนี้แทน แล้วต่อท้ายด้วย step id ที่เจ้าของระบบบอก
+card.pack.only	บรรทัด pack: พิมพ์เฉพาะเมื่อด้านหลังบอกให้ใช้ · ขั้นที่ระงับผลไว้: {withheld}
+card.pack.see	ตาราง WITHHELD: และบรรทัด MANIFEST ที่มี hash
+card.pack.send	ทั้งบรรทัด MANIFEST
+card.place	ผลอยู่ใต้ {work} เท่านั้น ห้ามใช้ /tmp, /dev/shm หรือ network share · package นี้ใช้โฟลเดอร์ใหม่ {folder}
+card.report	รายงาน
+card.report.do	แจ้งผู้ตรวจทาง {channel} ห้ามใช้ทางเดียวกับไฟล์
+card.report.go	ผู้ตรวจยืนยันว่าได้รับ
+card.report.send	ตามรายการข้างบน
+card.report.what	รหัส {tag} · บรรทัด hash จากข้อ {end} · เวลาจากข้อ {clock} · ชื่อของคุณ
+card.retrieve.go	ค่าตรง · ไม่ตรง: หยุด แจ้งผู้ตรวจ
+card.retrieve.see	ค่าเดียวกับ hash ในบรรทัด {line} ของข้อ {step}
+card.retrieve.send	ไฟล์ผล ให้ผู้ตรวจทาง {channel}
+card.root	ค่าตรวจ: hash ของไฟล์ SHA256SUMS ใน package · ค่าที่ถูกคือค่าบนใบนี้ (SHA-256)
+card.route	ใบนี้ไม่ได้มากับ package · ห้ามคัดลอกไปไว้บนเครื่องเป้าหมาย · ใบนี้ไม่ใช่หลักฐานการอนุญาต
+card.see	ต้องเห็น
+card.send	ส่งกลับ
+card.size.admin	ขนาด: ผลไม่เกิน {mib} MiB และ archive ไม่เกินเท่ากัน
+card.size.operator	ขนาด: ผลไม่เกิน {mib} MiB, archive ไม่เกินเท่ากัน และสำเนา archive อีกชุดจนกว่าจะลบ
+card.size.stay	ขนาด: ผลไม่เกิน {mib} MiB และ archive ไม่เกินเท่ากัน
+card.size.stream	ขนาด: ผลไม่เกิน {mib} MiB
+card.staging.do	บนเครื่องเป้าหมาย ด้วย account {account}: สร้างโฟลเดอร์พัก
+card.staging.go	คัดลอกครบ · mkdir แจ้งว่ามีโฟลเดอร์แล้ว: หยุด · scp: No such file: ใช้ scp -O -r
+card.staging.other	คัดลอก kit, spec, ticket และ SHA256SUMS ทาง {channel} ไปที่ {folder}
+card.staging.own	บนเครื่องของคุณ ในโฟลเดอร์ของ package: คัดลอก
+card.start.alarm	ระบบ monitoring แสดงว่าเครื่องกำลัง alarm: อย่าเริ่ม แจ้งผู้ตรวจ · เริ่มภายหลังได้จนถึงเวลาด้านบนของใบ
+card.start.clock	เตรียมนาฬิกาที่เชื่อถือได้ไว้ข้างจอก่อนเริ่ม
+card.start.do	เริ่มตัวเก็บด้วยบรรทัดข้างล่าง พิมพ์ให้ตรงทุกตัว
+card.start.floor	เจ้าของระบบตั้งเกณฑ์ห้ามเริ่มไว้ ตัวเก็บอาจขึ้น FAILED: host-busy
+card.start.go	เห็นบรรทัด GATE · อย่างอื่น: ดูด้านหลัง
+card.start.see	บรรทัดที่ขึ้นต้นด้วย GATE
+card.stay.do	ไม่มีไฟล์ออกจากเครื่อง อ่านสรุปจากจอ
+card.stay.go	ผู้ตรวจได้รับแล้ว
+card.stay.see	บรรทัด GATE, HOSTCLOCK และ MANIFEST
+card.stay.send	ภาพหน้าจอ
+card.steps	ขั้นตอน
+card.stream.do	ดึงผลกลับ บนเครื่องของคุณ:
+card.stream.password	sudo แจ้งว่าต้องใช้รหัสผ่าน: หยุด แจ้งผู้ตรวจ ห้ามลองวิธีอื่น
+card.su.do	เปิด root shell แล้วเปิดไว้จนถึงขั้นสุดท้าย
+card.su.go	อยู่ใน root shell
+card.su.price	ไฟล์เริ่มต้นของ root จะรันก่อนตัวเก็บ
+card.su.see	su ถามรหัสผ่านของ root แล้วไม่มีข้อความอื่น
+card.su.send	ข้อความหลัง unset HISTFILE ถ้ามี
+card.time	เวลา: ไม่เกิน {minutes} นาทีนับจากเริ่ม (เพดาน {wall} นาที ที่เหลือคือขั้นปิดท้าย) · เวลาจบอยู่ที่บรรทัด END BY:
+card.until	เริ่มได้ถึง: {thai} เวลาไทย ({utc} UTC)
+card.verify.do	บนเครื่องเป้าหมาย: ตรวจอีกครั้ง
+card.verify.go	ตรงทั้งหมด · ถ้าไม่ตรง: ไฟล์เสียระหว่างทาง หยุด
+card.verify.see	ค่าเดียวกับข้อ {step} · {first} บรรทัด · {second} บรรทัด · ทุกบรรทัดลงท้าย {word}
+decl.c1	การอนุญาตของเจ้าของระบบ (C1): {owner} · เลขอ้างอิง {reference} · สิ้นสุด {end}
+decl.c2	change control (C2): เลขอ้างอิง {reference}
+decl.c2.not-told	change control (C2): ไม่ได้แจ้ง เพราะ {why}
+decl.collected.category	หมวด
+decl.collected.class	ชั้นข้อมูล
+decl.collected.steps	ขั้น
+decl.collected.title	สิ่งที่เก็บ
+decl.compare	เทียบค่านี้กับค่าที่ประกาศพร้อม release {version} ได้
+decl.detect.account	account: {account} แล้วเป็น root ด้วย {privilege}
+decl.detect.alerts	alert ที่คาดไว้: root shell รัน script จากโฟลเดอร์ใหม่ · อ่าน /proc จำนวนมาก · อ่านไฟล์ account, key และประวัติคำสั่ง · คำนวณ hash ของโปรแกรมที่รันอยู่ · auditctl · mkfifo · renice · สร้าง archive · unset HISTFILE ใน root shell ซึ่งดูเหมือนการลบร่องรอย แต่เราแจ้งไว้ที่นี่
+decl.detect.exception	ถ้าจะเพิ่มข้อยกเว้น แนะนำให้จำกัดด้วย hash ของไฟล์ ชื่อเครื่อง และช่วงเวลา · การตัดสินใจเป็นของทีม monitoring และจะถูกบันทึก · เราไม่ขอให้ปิดระบบป้องกัน
+decl.detect.file	ไฟล์
+decl.detect.files	SHA-256 ของทุกไฟล์ใน package · ไฟล์ที่รันได้คือ kit/lha-collect.sh
+decl.detect.image	รอบนี้มีการคัดลอกข้อมูลที่ต้องขอความยินยอม C10 ด้วย
+decl.detect.kit	hash ของ kit (SHA-256 ของ kit/SHA256SUMS): {hash}
+decl.detect.path	ไฟล์ที่รัน: {runner} · ผล: {out}
+decl.detect.programs	โปรแกรมที่อาจเห็น: {programs}
+decl.detect.title	การ์ดตรวจจับสำหรับทีม monitoring
+decl.detect.tree	ลำดับ process ของ {account}: {tree} → โปรแกรมข้างล่าง
+decl.detect.window	ช่วงเวลา: {first_thai} ถึง {last_thai} เวลาไทย ({first_utc} ถึง {last_utc} UTC)
+decl.dimension.language_mode	นโยบายของ script
+decl.dimension.role	หน้าที่ของเครื่อง
+decl.dimension.security_product	ระบบป้องกันที่ใช้
+decl.dimension.session_kind	ชนิดของ session
+decl.dimension.shell	รุ่นของ shell
+decl.dimension.ui_language	ภาษาและรูปแบบภูมิภาค
+decl.earlier	โฟลเดอร์ของรอบก่อนที่ไม่อยู่ใน ticket: {folders}
+decl.effects.intro	ตัวเก็บไม่ตั้งใจแก้ไขอะไรบนเครื่อง แต่การอ่านก็ทิ้งร่องรอย
+decl.effects.title	ผลข้างเคียงและร่องรอย
+decl.expires.1	memory ของ process และแผนที่ memory
+decl.expires.10	ข้อความของ kernel ที่ถูกดันออกจาก buffer แล้ว
+decl.expires.11	ทุกอย่างที่อยู่ใน memory image เท่านั้น
+decl.expires.2	environment ของ process อื่น นอกจากชื่อตัวแปรและค่าในรายการที่กำหนด
+decl.expires.3	รายการ connection tracking เก็บเฉพาะจำนวน
+decl.expires.4	Unix-domain socket นอกจากที่เห็นจาก descriptor
+decl.expires.5	เนื้อหาไฟล์ในโฟลเดอร์ชั่วคราวและโฟลเดอร์ใน memory เก็บรายชื่อ และ hash เท่าที่เพดานให้
+decl.expires.6	ไฟล์เช่นนั้นที่ใหญ่กว่า 1 MiB หรือเกิน 24 ไฟล์แรก ไม่มีแม้แต่ hash
+decl.expires.7	โปรแกรมที่ถูกลบแต่ยังรันอยู่ เมื่อไม่มี C8 และ C10 หรือใหญ่เกินเพดาน เก็บเฉพาะ hash; เกิน 256 MiB ไม่มีแม้แต่ hash
+decl.expires.8	โปรแกรม BPF ที่โหลดอยู่และไม่ได้ pin
+decl.expires.9	command line และ environment ของ process ที่ทำให้ผู้อ่านค้าง
+decl.expires.title	สิ่งที่จะหายไปเอง และรุ่นนี้ไม่ได้เก็บ (expires and is not taken in v1)
+decl.load.title	ภาระต่อเครื่อง
+decl.never	ไม่เก็บ: รหัสผ่าน, hash ของรหัสผ่าน, private key
+decl.not-authorisation	ใบนี้ไม่ใช่หนังสืออนุญาต (This sheet is not an authorisation.) ตรวจสอบสองข้อนี้ได้ทางช่องทางของคุณเอง:
+decl.owner.copy-accounts	ก่อนสร้าง account: คัดลอกไฟล์ account และสำเนาสำรองไว้ในที่ที่คุณอ่านได้คนเดียว · สำเนามี hash ของรหัสผ่าน เก็บไว้กับคุณ ห้ามส่งมากับ bundle
+decl.owner.existing-account	งานนี้ใช้ {account} ที่มีอยู่แล้ว ไม่สร้าง account ใหม่
+decl.owner.no-change	ระหว่างรอบ ขอให้ไม่ restart ไม่ลง update และไม่ลบไฟล์ โดยไม่แจ้งผู้ตรวจก่อน · ถ้าต้อง restart ให้รัน probe ก่อน
+decl.owner.title	ถึงเจ้าของระบบ
+decl.status.draft	ตารางทดสอบยังไม่มีแถวของ kit นี้กับ OS รุ่นของเครื่องนี้บนเครื่องจริง
+decl.status.draft-later	รอบนี้อาศัย probe ที่จบครบบนเครื่องนี้แล้ว และต้องมีความยินยอม C7
+decl.status.draft-probe	รอบนี้เป็น probe ที่เพดานต่ำสุด และต้องมีความยินยอม C7
+decl.status.not-tried	ยังไม่เคยลองในชุดค่านี้ (not tried in this combination): {what}
+decl.status.row	ทดสอบบน {release} เมื่อ {day}
+decl.status.tested	ทดสอบแล้ว
+decl.status.title	สถานะการทดสอบ: {state}
+decl.title	ใบแจ้งรายละเอียด — เครื่อง {host} · ขั้น {stage} ({kind}) · package {package}
+decl.traces.intro	ร่องรอยที่รอบนี้ทิ้งไว้ได้ (ยังไม่ได้วัดทุกข้อ)
+effect.executes-audited-binary	เริ่มโปรแกรมที่กำลังถูกตรวจ ({templates})
+effect.leaves-host	อาจถามเครื่องอื่นในเครือข่าย ({templates})
+effect.loads-module	ใช้เฉพาะเมื่อ module ของ kernel โหลดอยู่แล้ว มิฉะนั้นข้ามขั้นนั้น ({templates})
+effect.measured	วัดแล้ว
+effect.not-measured	ยังไม่ได้วัด
+effect.opens-processes	อ่านสถานะและ link ของทุก process ({templates})
+effect.security-product-may-act	antivirus หรือ EDR อาจ scan หรือกักไฟล์ต้นฉบับที่ถูกอ่าน ({templates})
+effect.starts-service	อาจทำให้ service เริ่มทำงาน ({templates})
+effect.talks-to-daemon	ถาม service ที่ทำงานอยู่แล้ว ไม่เริ่ม service ใด ({templates})
+effect.writes-into-log	การ login และการใช้สิทธิ์ root เพิ่มบรรทัดใน log ({templates})
+effect.writes-outside	เขียนไฟล์ lock หรือ cache ของโปรแกรมนั้นเองนอกโฟลเดอร์ผล ({templates})
+hand.after	แล้วกลับไปทำข้อดึงผล รายงาน และปิดงานกับผู้ตรวจ
+hand.how	พิมพ์ใน root shell ทีละบรรทัดตามลำดับ ให้ตรงทุกตัว
+hand.see.0	ไม่มีข้อความ · ถ้ามี: จดไว้รายงาน แล้วทำต่อ
+hand.see.1	{tag} แล้ว {folder}
+hand.see.10	ตัวเลข
+hand.see.11	ตัวเลขสองตัว แล้วผลรวม
+hand.see.12	ตัวเลข
+hand.see.13	ตัวเลข
+hand.see.14	2
+hand.see.15	2 · 1 หรือ 0: เครื่องไม่มีไฟล์นั้น จดตัวเลขไว้
+hand.see.16	ตัวเลขสามตัว แล้วผลรวม
+hand.see.17	ไฟล์ manifest หนึ่งไฟล์ที่ไม่ว่าง, hash หนึ่งบรรทัด และเวลา · ถ่ายภาพไว้
+hand.see.2	สองบรรทัด · จดเวลาจากนาฬิกาที่เชื่อถือได้ทันที
+hand.see.3	0 แล้ว {hostname} · อย่างอื่น: หยุด
+hand.see.4	PRELOAD-NONE · PRELOAD-FILE: หยุด ส่งภาพหน้าจอ
+hand.see.5	ตัวเลข 2 ขึ้นไป
+hand.see.6	ตัวเลข
+hand.see.7	ตัวเลข 1 ขึ้นไป
+hand.see.8	ตัวเลขมากกว่า 10 · บรรทัดนี้อาจค้นชื่อผู้ใช้
+hand.see.9	ตัวเลขใกล้เคียงกับข้อ 8
+hand.slow	คำสั่งไม่จบใน 60 วินาที: กด Ctrl-C หนึ่งครั้ง แล้วพิมพ์บรรทัดถัดไป
+hand.title	รายการคำสั่งพิมพ์มือ — เครื่อง {host} · package {package}
+hand.when	ใช้เมื่อตัวเก็บเริ่มไม่ได้และผู้ตรวจตกลงแล้วเท่านั้น · ต้องมีโฟลเดอร์งานจากใบขั้นตอนก่อน
+pk.block	คำตอบเดียวใช้กับทุกข้อด้านบน · ถ้าไม่ตกลงข้อใด บอกผู้ตรวจว่าข้อใด แล้วใบนี้จะใช้ไม่ได้
+pk.built.card	ใบขั้นตอนสำหรับผู้รัน ส่งคนละทางกับ package: {path}
+pk.built.declaration	ใบแจ้งรายละเอียดสำหรับเจ้าของระบบและทีม monitoring ส่งก่อนรัน: {path}
+pk.built.hand-typed	รายการคำสั่งพิมพ์มือ ใช้เมื่อตัวเก็บเริ่มไม่ได้และผู้ตรวจตกลงแล้วเท่านั้น: {path}
+pk.built.next	ขั้นต่อไป: หลังรัน ให้ผู้ที่ได้รับรายงานพิมพ์ block EXPECT {nonce} (receive.py expect)
+pk.built.package	ไฟล์ที่ส่งไปเครื่อง: {path}
+pk.c1	{owner} เจ้าของระบบ อนุญาตให้เก็บข้อมูลบนเครื่อง {host} สำหรับงาน {case} และให้นำผลออกไปที่เครื่องของผู้วิเคราะห์
+pk.c1.form	รูปแบบ: {form} · เลขอ้างอิง: {reference} · สิ้นสุด: {end}
+pk.c1.form.message	เป็นข้อความ
+pk.c1.form.spoken	ด้วยวาจา
+pk.c1.form.written	เป็นหนังสือ
+pk.c1.no-record	{who} แจ้งว่าได้รับอนุญาตแล้ว ไม่มีเอกสารอ้างอิง
+pk.c1.relayed	{who} เป็นผู้ส่งต่อคำอนุญาตนี้ (reported)
+pk.c1.scope	ขอบเขต: {scope}
+pk.c10	เก็บข้อมูลชั้นที่ต้องขอความยินยอมก่อน:
+pk.c10.step	{step}: {cls}
+pk.c12.agreed	ผู้ตกลงฝั่งเจ้าของระบบ: {who}
+pk.c12.all	ให้ {service} บนเครื่อง {machine} อ่านเนื้อหาของ bundle ได้ทั้งหมด (all)
+pk.c12.masked	ให้ {service} บนเครื่อง {machine} อ่านเนื้อหาของ bundle ได้ โดยปิดค่าที่ดูเหมือนรหัสลับ (masked)
+pk.c12.scripts-only	ให้ {service} บนเครื่อง {machine} เห็นเฉพาะตารางที่ script สร้าง ไม่เห็นเนื้อหา (scripts-only)
+pk.c12.transcripts	บันทึกบทสนทนาของเครื่องมือ AI มีสิ่งที่ AI เปิดอ่าน และเก็บไว้ {days} วัน
+pk.c16.back	bundle เดินทางกลับทาง {channel} ซึ่งไม่เข้ารหัส · bundle เป็นข้อมูลจำกัดผู้อ่านทั้งชุด
+pk.c16.in	package เดินทางไปเครื่องทาง {channel} ซึ่งไม่เข้ารหัส · ticket และ spec บอกได้ว่าเรากำลังหาอะไร
+pk.c2.halts	เครื่องนี้หยุดทำงานเองเมื่อระบบ audit เขียนไม่ได้ (halt) · การรันเพิ่ม record ใน audit · ยืนยันว่ารับความเสี่ยงนี้
+pk.c2.halts-unknown	ไม่ทราบว่าเครื่องตั้งให้หยุดทำงานเมื่อเขียน audit log ไม่ได้หรือไม่ · ถ้าตั้งไว้ ตัวเก็บจะหยุดเอง
+pk.c2.no-records	เจ้าของระบบแจ้งว่าเครื่องนี้ไม่ได้บันทึก audit ทุกครั้งที่โปรแกรมเริ่ม · ถ้าไม่จริง ตัวเก็บจะหยุดเอง
+pk.c2.not-told	ฝ่าย change control และทีม monitoring ยังไม่ทราบ · เหตุผล: {why}
+pk.c2.records	เครื่องนี้บันทึก audit ทุกครั้งที่โปรแกรมเริ่ม · คาดว่าจะมี record เพิ่มจากโปรแกรมไม่เกิน {n} ครั้ง
+pk.c2.records-unknown	ไม่ทราบว่าเครื่องบันทึก audit ทุกครั้งที่โปรแกรมเริ่มหรือไม่ · ถ้าบันทึก ตัวเก็บจะหยุดเอง
+pk.c2.told	ฝ่าย change control และทีม monitoring รับทราบแล้ว · เลขอ้างอิง {reference} · {contact} จะได้รับการ์ดตรวจจับก่อนรัน
+pk.c3.created-for-this-audit	ใช้ account {account} ที่สร้างสำหรับงานนี้ · เจ้าของระบบคัดลอกไฟล์ account และสำเนาสำรองเก็บไว้ก่อนแล้ว
+pk.c3.domain-administrator	ใช้ account {account} ซึ่งเป็นผู้ดูแลระดับ domain
+pk.c3.exception	ข้อยกเว้นและสิ่งที่ต้องทำชดเชย: {text}
+pk.c3.existing-dedicated	ใช้ account {account} ที่มีอยู่แล้วสำหรับงานแบบนี้
+pk.c3.home	home ของ account นี้ถือว่าเป็น {home} เพราะยังไม่มีผู้ตอบ
+pk.c3.path-su	ได้สิทธิ์ root ด้วย su ธรรมดา · ห้ามใช้ account ที่กำลังถูกตรวจสอบ
+pk.c3.path-sudo	ได้สิทธิ์ root ด้วย sudo · ห้ามใช้ account ที่กำลังถูกตรวจสอบ
+pk.c3.shared-privileged	ใช้ account {account} ซึ่งเป็น account สิทธิ์สูงที่ใช้ร่วมกัน
+pk.c4	รันโดยยังไม่มีสำเนาเครื่องแบบที่แนะนำ · ที่แนะนำ: {wanted} · ที่มี: {have}
+pk.c4.before-the-probe	สำเนานี้จะทำก่อนรัน probe แต่ยังไม่ได้ทำ
+pk.c4.expires	สิ่งที่จะหายไปเอง และรุ่นนี้ไม่ได้เก็บ:
+pk.c4.items	ข้อที่ต้องดูจากนอกเครื่อง และจะเป็น not-verified จนกว่าจะมีหลักฐานนั้น: {items}
+pk.c4.later	ทุกครั้งที่รัน สิ่งที่กู้คืนจาก disk image ภายหลังได้จะน้อยลง
+pk.c4.no-memory	เมื่อไม่มีสำเนา memory สิ่งที่กำลังรัน การเชื่อมต่อ และ code หรือ key ที่อยู่ใน memory เท่านั้น จะไม่มีเก็บไว้ที่ใด
+pk.c4.not-known-good	snapshot ของเครื่องที่ถูกบุกรุกไม่ใช่ต้นฉบับที่เชื่อถือได้ ใช้เทียบสองมุมมองได้ แต่ไม่ได้บอกว่าไฟล์ใดดี
+pk.c4.taken	สำเนานี้ทำไว้แล้ว
+pk.c5	เขียนผลไว้ที่ {path} บน volume ของระบบเอง หรือบน filesystem ที่มี log อยู่ด้วย
+pk.c5.audit	audit daemon ตามที่อ่านครั้งล่าสุด: {actions} · space_left={left} · admin_space_left={admin}
+pk.c5.database-unknown	ไม่ทราบว่า volume นี้มีข้อมูลของฐานข้อมูลหรือไม่
+pk.c5.database-yes	เจ้าของระบบแจ้งว่า volume นี้มีข้อมูลหรือ log ของฐานข้อมูล · การดึงแบบสายข้อมูล (--retrieve stream) เขียนลดลงครึ่งหนึ่ง
+pk.c5.image	การเขียนใช้พื้นที่ว่างของ disk ซ้ำ จึงลบสิ่งที่ disk image ภายหลังอาจกู้คืนได้
+pk.c5.may-refuse	ถ้า audit daemon ของเครื่องตั้งให้หยุดเครื่องเมื่อพื้นที่เต็ม ตัวเก็บจะไม่รัน และความยินยอมข้อนี้ยกเว้นให้ไม่ได้
+pk.c5.need	พื้นที่ที่ต้องเหลือไว้อย่างน้อย {floor} MiB · ต้องว่างก่อนเริ่มอย่างน้อย {need} MiB · ว่างอยู่ {free} MiB · บน disk ใหญ่ ตัวเก็บคิดเป็นร้อยละของขนาดเองแล้วอาจต้องการมากกว่านี้
+pk.c5.not-read	ชนิดของ filesystem, พื้นที่ว่าง และการตั้งค่าของ audit daemon: ยังไม่ได้อ่าน เพราะยังไม่เคยรัน probe
+pk.c5.place	{mount} ({type}) ว่าง {free} MiB, inode ว่าง {inodes} · บน filesystem นี้มี: {holds} · อ่านเมื่อ {at}
+pk.c5.stream-chosen	รอบนี้เลือกดึงแบบสายข้อมูล จึงเขียนลงเครื่องเพียงครั้งเดียว
+pk.c5.stream-offered	ทางเลือก: ดึงแบบสายข้อมูลโดยไม่รวมไฟล์บนเครื่อง เขียนเพียงครั้งเดียว · รอบนี้ไม่ได้เลือก
+pk.c5.writes	รอบนี้เขียนไม่เกิน {mib} MiB รวม archive · ประมาณ {files} ไฟล์ · ทั้งงานเขียนไปแล้ว {so_far} จากเพดาน {most} MiB
+pk.c6	รัน script ผ่านโปรแกรม bash บน mount ที่ห้ามรันโปรแกรม (noexec) · package {package} รายงาน FAILED: workdir noexec
+pk.c7.kit	ใช้ตัวเก็บที่ยังเป็น DRAFT · kit {version} hash {hash} · OS ของเครื่อง: {release}
+pk.c7.manifest	hash ของ manifest: {hash}
+pk.c7.probe	รอบนี้เป็น probe ซึ่งใช้เพดานต่ำสุด · ใช้ได้ทั้งบนเครื่องทดสอบและเครื่อง production
+pk.c7.release-unknown	ยังไม่ทราบรุ่นที่แน่นอน ผู้ใช้แจ้งว่า {stated}
+pk.c7.relies	อาศัยผลของ probe ก่อนหน้าบนเครื่องนี้: bundle {bundle} ของ package {package}
+pk.c7.same	hash ของ kit: {hash} · OS: {release}
+pk.c7.state	{step} จบด้วย {status} · ยอมรับว่าเป็นสภาพของเครื่องนี้เอง (accepted as a state of this host)
+pk.c7.tried	เคยลองบนเครื่องที่ไม่ใช่ production ในกลุ่มที่แจ้งไว้ด้วย: งาน {audit} · กลุ่ม {group} · manifest {manifest} · {day} · เป็นข้อมูลประกอบเท่านั้น
+pk.c8	ให้ package พาค่าในหัวข้อ "สิ่งที่ package นี้เผยให้ผู้ที่เฝ้าดูเครื่องเห็น" ไปด้วย: {n} ค่า
+pk.c8.delcopy	และให้มีขั้น p-delcopy ซึ่งทำให้ผู้เฝ้าดูรู้ว่าเราสนใจโปรแกรมที่ถูกลบแต่ยังรันอยู่
+pk.channel.back	ขากลับ: {channel} (เข้ารหัส: {encrypts})
+pk.channel.in	ขาเข้า: {channel} (เข้ารหัส: {encrypts})
+pk.class-of.answer	คำตอบที่บันทึกไว้
+pk.class-of.incident	มาจากสิ่งที่เรารู้เกี่ยวกับเหตุการณ์
+pk.class-of.observed	เห็นจาก bundle ก่อนหน้า
+pk.class-of.setting	ค่าที่เครื่องตั้งไว้เอง
+pk.class.access	ไฟล์ที่กำหนดสิทธิ์
+pk.class.cmdline	command line ของ process
+pk.class.config	ค่าที่ตั้งไว้
+pk.class.container	รายละเอียดของ container
+pk.class.env	environment ของ process
+pk.class.general	ข้อมูลทั่วไปของเครื่อง
+pk.class.history	ประวัติคำสั่ง
+pk.class.log	log
+pk.class.persistence	สิ่งที่เริ่มทำงานเอง
+pk.class.private-key	private key
+pk.class.secret	อายุของรหัสผ่าน ไม่มีตัว hash
+pk.class.suspect-file	สำเนาของไฟล์ต้องสงสัยหรือโปรแกรมที่ถูกลบ
+pk.class.trust	key สาธารณะและไฟล์ความเชื่อถือ
+pk.consent-only	เก็บเมื่อมีความยินยอม C10 เท่านั้น: {steps}
+pk.consents.audit	ความยินยอมระดับงานตรวจ — ยืนยันซ้ำทุก package
+pk.consents.package	ความยินยอมเฉพาะ package นี้
+pk.cost.title	ภาระต่อเครื่อง
+pk.default	ค่าตั้งต้น {value}
+pk.effects.title	ผลข้างเคียงบนเครื่อง
+pk.encrypts.no	ไม่
+pk.encrypts.none	ไม่มีไฟล์เดินทาง
+pk.encrypts.yes	ใช่
+pk.floor.none	ไม่ได้ตั้งเกณฑ์ห้ามเริ่ม: รอบนี้เริ่มไม่ว่าเครื่องหนักแค่ไหน (stop floor: none — the run starts whatever the load)
+pk.floor.set	เกณฑ์ห้ามเริ่มของเจ้าของระบบ: stop-load-pct={load} · stop-mem-avail-pct={mem} · ถ้าเกินตอนเริ่ม ตัวเก็บจะไม่รันอะไรเลย
+pk.gap	ticket บอกว่าอีก {days} วัน (gap-days) · ไม่มีวันที่ในไฟล์ที่ส่งไปเครื่อง
+pk.gap.default	นี่คือค่าตั้งต้น เพราะยังไม่มีผู้ตอบคำถามนี้
+pk.gate.again	ขั้นที่ถูกข้ามจะลองอีกหนึ่งครั้งหลังขั้นสุดท้าย
+pk.gate.high	ด้วยค่านี้ เกณฑ์ load จะให้รอเฉพาะเมื่อเครื่องรับภาระเกินกำลังแล้วเท่านั้น (at this value the load half holds a step only on an overloaded host)
+pk.gate.later	ขั้นที่รอได้: {steps} · ขั้นประจำของตัวเก็บรันเสมอ
+pk.gate.memory-off	ปิดเกณฑ์ memory (memory half: off)
+pk.gate.never-waits	รอบนี้ไม่รอเลย ขั้นที่เริ่มไม่ได้จะถูกข้ามทันที และบันทึกเป็น skipped (load)
+pk.gate.not-again	ขั้นที่ถูกข้ามจะไม่ลองซ้ำในรอบนี้
+pk.gate.probe	ขั้นที่รอได้มีเฉพาะการสำรอง log ปริมาณมาก: {steps} · ขั้นอื่นของ probe รันเสมอ
+pk.gate.waits	รอไม่เกิน {one} วินาทีต่อขั้น และไม่เกิน {all} วินาทีทั้งรอบ ภายในเพดานเวลาข้างบน · ขั้นที่ยังเริ่มไม่ได้จะถูกข้าม และบันทึกเป็น skipped (load)
+pk.gate.when	ก่อนขั้นเหล่านี้ ตัวเก็บรอเมื่อ load หนึ่งนาที (หัก 1.00 ของตัวเก็บเอง) เกิน {pct} % ของจำนวน processor หรือ memory ว่างต่ำกว่า {mem} % และต่ำกว่า 1 GiB
+pk.gate.when-load	ก่อนขั้นเหล่านี้ ตัวเก็บรอเมื่อ load หนึ่งนาที (หัก 1.00 ของตัวเก็บเอง) เกิน {pct} % ของจำนวน processor
+pk.given	(ให้ไว้ครั้งแรก {at})
+pk.heavy.by-host	ขั้นที่อาจหนักบนบางเครื่อง และรันภายใต้เพดานของมันโดยไม่ต้องเลือกเปิด: {steps}
+pk.heavy.full	ชุดนี้ไม่ค้นหาไฟล์ set-uid และ set-gid · การค้นหานั้นเป็นขั้นหนักของ package แบบ gap
+pk.heavy.left-out	ไม่ได้ใส่ {step} เพราะไม่มีผู้เลือกเปิด · {serves} จึงยังไม่ได้เก็บ: not-collected (heavy-not-opted-in)
+pk.heavy.logs-no	log ส่วนใดใหญ่เกิน {kib} KiB (max-log-kib) ตัวเก็บจะเก็บเท่าที่ไม่เกินค่านี้ · ส่วนที่เหลืออาจถูกเขียนทับก่อนรอบถัดไป · ยังไม่มีผู้ตอบให้เก็บทั้งหมด (heavy-probe-logs)
+pk.heavy.logs-yes	เก็บ log ส่วนใหญ่ได้ถึง {kib} KiB (max-log-kib) เพราะ {who} ตอบให้เก็บ (heavy-probe-logs)
+pk.heavy.none	package นี้ไม่มีขั้นหนัก
+pk.heavy.step	{step}: อ่าน {reads} · ผลไม่เกิน {mib} MiB · เวลาไม่เกิน {seconds} วินาที · ผู้เลือกเปิด: {who}
+pk.holds.audit-log	log ของ audit
+pk.holds.system	ไฟล์ของระบบ
+pk.hours	เครื่องเป้าหมาย: {hostname} · โฟลเดอร์บนเครื่อง: {folder} · เริ่มได้ภายใน {hours} ชั่วโมงหลังสร้าง package
+pk.kit	kit รุ่น {version} · hash {hash} · {state}
+pk.kit.draft	DRAFT — ยังไม่เคยทดสอบบนเครื่องจริงที่ใช้ OS รุ่นตรงกับเครื่องนี้
+pk.kit.tested	ทดสอบบนเครื่องจริงที่ใช้ OS รุ่นเดียวกันแล้ว
+pk.no-deadline	{steps} · อ่านจากตารางของ kernel ภายในตัวเก็บเอง ไม่เริ่มโปรแกรม
+pk.none	ไม่มี
+pk.preserve	เริ่มโปรแกรมได้ไม่เกิน {starts} ครั้ง พอสำหรับ log ประมาณ {parts} ส่วน · ขนาดไม่เกิน {mib} MiB · เวลาไม่เกิน {seconds} วินาที
+pk.preserve.order	ลำดับ: log การ login ก่อน แล้ว log ของ audit แล้ว log ตามหน้าที่ของเครื่อง แล้ว log อื่น · ในแต่ละกลุ่ม log ที่จะถูกเขียนทับก่อนมาก่อน · log ที่เก็บไม่ทัน ตัวเก็บพิมพ์ชื่อไว้และผลตรวจจะบอก
+pk.priority	ตัวเก็บลดลำดับความสำคัญด้าน CPU และ I/O ของตัวเองก่อนขั้นแรกที่รอได้ และคืนค่า CPU ก่อนขั้นปิดท้าย · เป็นการให้ทางผู้อื่น ไม่ใช่การคุมภาระ
+pk.priority.limits	ค่า I/O มีผลเฉพาะเมื่อ disk ใช้ scheduler แบบ bfq หรือ cfq · ค่า CPU มีผลน้อยต่อ session อื่นเมื่อ kernel จัดกลุ่มตาม session · ถ้าคืนค่า CPU ไม่ได้ ขั้นปิดท้ายบนเครื่องที่ processor ไม่ว่างเลยอาจใช้เวลาถึงสิบเท่า และการรวมไฟล์อาจจบด้วย timeout
+pk.reads	ไม่เกิน {mib} MiB · ตัวเก็บลดเพดานนี้เองถ้าเครื่องมี memory น้อย
+pk.reads.cache	การอ่านผ่าน page cache: ข้อมูลที่เครื่อง cache ไว้อาจถูกดันออกได้ถึง {mib} MiB
+pk.reads.sockets	ขั้นที่รันเสมอไม่ว่าเครื่องหนักแค่ไหน และใช้แรงตามจำนวน process และ socket: {steps}
+pk.restricted	เก็บและจำกัดผู้อ่าน: {steps}
+pk.retrieve.admin	ดึง archive โดย login เป็น root จากเครื่องของผู้รัน
+pk.retrieve.operator	ผู้รันทำสำเนา archive ไว้ในโฟลเดอร์ของตัวเอง แล้วดึงจากเครื่องของผู้รัน
+pk.retrieve.stay	ไม่มีไฟล์ออกจากเครื่อง อ่านสรุปจากจอเท่านั้น
+pk.retrieve.stream	ไม่รวมไฟล์บนเครื่อง ดึงทั้งโฟลเดอร์เป็นสายข้อมูลเดียว
+pk.rights.su	root shell ผ่าน su ธรรมดา หลังจาก login ด้วย account {account}
+pk.rights.sudo	root shell ผ่าน sudo ของ account {account}
+pk.row.busy	เมื่อเครื่องกำลังทำงานหนัก
+pk.row.channels	ช่องทางส่งไฟล์
+pk.row.heavy	ขั้นหนัก (heavy)
+pk.row.next-visit	รอบถัดไป
+pk.row.no-deadline	ขั้นที่ไม่มีเวลาจำกัด
+pk.row.preserve	การสำรอง log
+pk.row.reads	ข้อมูลที่อ่านจาก disk
+pk.row.restricted	ข้อมูลที่ต้องระวัง
+pk.row.rights	สิทธิ์ที่ใช้
+pk.row.services	service ที่ทำงานแทนตัวเก็บ
+pk.row.starts	จำนวนโปรแกรมที่ตัวเก็บเริ่ม
+pk.row.steps	ขั้นที่รัน
+pk.row.time	เวลา
+pk.row.withheld	ผลที่เจ้าของระบบเก็บไว้เอง
+pk.row.writes	ข้อมูลที่เขียนลงเครื่อง
+pk.service.auditctl	ระบบ audit ของ kernel
+pk.service.fwd-zones	firewalld
+pk.service.unit-states	service manager (systemd)
+pk.services	{names}
+pk.set.full	ชุด full baseline ที่มากับ kit
+pk.set.gap	ชุดที่ประกอบขึ้นสำหรับรอบนี้
+pk.set.probe	ชุด probe ที่มากับ kit
+pk.set.quick	ชุด quick baseline ที่มากับ kit
+pk.shows.no-other	ไม่มีค่าอื่นนอกจากนี้
+pk.shows.nothing	ไม่มีค่าใดนอกจากค่าที่มากับ kit (no value outside the shipped sets)
+pk.shows.ticket	ticket
+pk.shows.title	สิ่งที่ package นี้เผยให้ผู้ที่เฝ้าดูเครื่องเห็น
+pk.snapshot.disk-image	image ของ disk ไม่มี memory
+pk.snapshot.disk-not-quiesced	snapshot ของ disk ที่ไม่ quiesce ไม่มี memory
+pk.snapshot.disk-quiesced	snapshot ของ disk แบบ quiesce ไม่มี memory
+pk.snapshot.memory-capture	สำเนา memory ไม่มี disk
+pk.snapshot.memory-not-quiesced	snapshot ที่มี memory และไม่ quiesce (บน Hyper-V คือ standard checkpoint)
+pk.snapshot.memory-quiesced	snapshot แบบ quiesce ซึ่งไม่มี memory จริง
+pk.snapshot.none	ไม่มี
+pk.snapshot.unknown	ไม่ทราบ
+pk.starts.budget	งบของรอบนี้ {budget} ครั้ง (จำนวนข้างบนบวกอีกหนึ่งในสี่) · เพดานของขั้นนี้ {ceiling}
+pk.starts.pack	ตอนรวมไฟล์เริ่มเพิ่มได้อีกไม่เกิน {n} ครั้ง นับแยก
+pk.starts.sum	ไม่เกิน {total} ครั้ง = ขั้นประจำ {fixed} + ขั้นของชุดหลัก {steps} + อ่านเวลาไฟล์ {stat} + ตรวจพื้นที่ว่าง {space} · นับจากแบบ ยังไม่ได้วัด
+pk.steps	{total} ขั้น = เตรียมตัว {start} + ภาพรวมเครื่อง {prelude} + ชุดหลัก {spec} + สำรอง log {preserve} + ปิดท้าย {end} · {set}
+pk.stop-continued	บันทึกหยุดงาน {stop} ยังเปิดอยู่ · งานทำต่อได้ตามความยินยอม C13 ที่ให้ไว้เมื่อ {at}
+pk.time.measured	เคยวัดบนเครื่องที่ใช้ OS รุ่นนี้: {seconds} วินาที
+pk.time.most	นานที่สุด {total} วินาที (ไม่เกิน {minutes} นาที) = เพดานเวลา {wall} + ปิดท้าย {epilogue} + manifest {manifest} + รวมไฟล์ {pack} + ช่วงรอให้โปรแกรมจบ {graces}
+pk.time.not-measured	ยังไม่เคยวัด
+pk.timers	ตัวจับเวลา นับแยก: แบบ fifo {fifo} ครั้ง · แบบ sleep ไม่เกิน {sleep} ครั้ง (เพดาน {ceiling}) · ตัวเก็บเลือกแบบเองตอนเริ่ม
+pk.title	ใบขอความยินยอม — package {package} · เครื่อง {host} · ขั้น {stage} ({kind})
+pk.traces	ร่องรอย: บันทึกการ login · เวลาที่ไฟล์ถูกอ่าน · โฟลเดอร์พักและโฟลเดอร์งาน · สำเนาที่ backup ของเครื่องอาจเก็บไป · รายการเต็มอยู่ในใบแจ้งรายละเอียด
+pk.withheld	{steps}
+pk.writes	ยังไม่เคยวัด · โฟลเดอร์ผลไม่เกิน {mib} MiB · รวม archive อีกหนึ่งชุดไม่เกิน {twice} MiB · ประมาณไม่เกิน {files} ไฟล์
+pk.writes.copy	ระหว่างดึงผลกลับ มีสำเนา archive อีกหนึ่งชุดในโฟลเดอร์ของผู้รัน · ใบขั้นตอนให้ตรวจพื้นที่ว่างก่อนทำสำเนา
+pk.writes.once	รอบนี้ไม่สร้าง archive บนเครื่อง จึงเขียนเพียงครั้งเดียว
+pv.around	รอบการอ่านไฟล์ ตัวเก็บอ่านเวลาของไฟล์ด้วย stat ก่อนและหลัง และตรวจพื้นที่ว่างเป็นระยะ
+pv.dirs	หาโปรแกรมเฉพาะในโฟลเดอร์เหล่านี้ ตามลำดับ: {dirs}
+pv.own	คำสั่งของตัวเก็บเอง
+pv.sets	ชุดของไฟล์ที่คำสั่งข้างบนอ้างถึง
+pv.title	คำสั่งทั้งหมดที่ package {package} เริ่มได้บนเครื่อง — ขั้น {stage} ({kind})
+pv.values	ค่าในวงเล็บแหลมเติมบนเครื่องโดยตัวเก็บ · ชื่อโปรแกรมที่คั่นด้วย | คือทางเลือก ใช้ตัวแรกที่มี
+trace.access-times	เวลาเข้าถึงของไฟล์และโฟลเดอร์ที่อ่าน
+trace.account	account ชั่วคราว: บรรทัดในไฟล์ account และสำเนาสำรอง, home, และการลบสิ่งเหล่านี้
+trace.accounting	record ของ process accounting ถ้าเปิดไว้
+trace.archive-copy	สำเนา archive ใน {folder} จนกว่าจะลบ
+trace.audit-records	audit record ของโปรแกรมที่เริ่ม ไม่เกิน {n} ครั้ง
+trace.backup	backup, snapshot หรือ file index ของเครื่องอาจเก็บ kit และผลไปด้วย
+trace.beside	ไฟล์ทำงานของตัวเก็บในโฟลเดอร์ผล ลบพร้อมโฟลเดอร์
+trace.blocked	ระบบป้องกันอาจหยุดตัวเก็บหรือตัดเครื่องออกจากเครือข่าย
+trace.caches	page cache โตขึ้น และข้อความเก่าของ kernel อาจถูกดันออก
+trace.core	ไม่คาดว่าจะมี core file
+trace.denials	record การปฏิเสธของ SELinux หรือ AppArmor
+trace.diag-modules	module ของ ss ใช้เฉพาะเมื่อโหลดอยู่แล้ว
+trace.firewall-modules	module ของ firewall ใช้เฉพาะเมื่อโหลดอยู่แล้ว
+trace.first-use	การใช้ account ครั้งแรกสร้างไฟล์เครื่องหมายของระบบ
+trace.kit-and-output	{folder} และ {out} จนกว่าจะลบ
+trace.left-child	โปรแกรมที่หยุดไม่ได้อาจค้างอยู่ (LEFT RUNNING:)
+trace.logon	การ login เพิ่ม record ใน wtmp, lastlog และ utmp
+trace.mounts	ไม่ทำให้เกิด mount ใหม่ เพราะอ่านตาราง mount ก่อน
+trace.nice	ลำดับความสำคัญของตัวเก็บเปลี่ยนระหว่างรัน
+trace.parents	เวลาของโฟลเดอร์แม่เปลี่ยน
+trace.root-history	ถ้า unset HISTFILE ใช้ไม่ได้ root shell จะเขียนประวัติคำสั่งของ root ใหม่และตัดให้สั้นลง
+trace.rpm	ไฟล์ lock ใต้ /var/lib/rpm บนระบบเก่า
+trace.scanner	ระบบป้องกันอาจ scan หรือกักไฟล์ต้นฉบับ
+trace.session	บรรทัดของ SSH และ login manager ใน log และ journal; ไฟล์ session ใต้ /run
+trace.shell-history	บรรทัดเริ่มอยู่ในประวัติคำสั่งของผู้รัน
+trace.staging	โฟลเดอร์พัก {folder} จนกว่าจะลบ
+trace.su	บรรทัด log ของ su; ไฟล์เริ่มต้นของ root รันก่อน
+trace.sudo	บรรทัด log และไฟล์เวลาของ sudo
+trace.telemetry	telemetry ของ EDR หรือระบบเฝ้าไฟล์
+trace.working-copies	สำเนาทำงานใต้ {folder} · หลังลบ เนื้อหายังค้างในพื้นที่ว่างของ disk จึงอาจพบไฟล์ที่ไม่เคยอยู่บน disk นั้น
+trace.xtables	ไฟล์ lock ของ xtables
+trace.zones	ไฟล์ cache ของ firewall-cmd
+fx.kit	ชุดไฟล์ที่ถูกแก้: DRAFT (แก้หน้างานครั้งที่ {n}) แก้จากรุ่น {version}; hash {hash} ค่านี้ไม่ใช่ค่าที่ประกาศไว้
+fx.c7	รันตัวเก็บที่ถูกแก้ระหว่างงานนี้: ชุดไฟล์ที่ถูกแก้ DRAFT (แก้หน้างานครั้งที่ {chain}) hash {hash} — {counts}
+fx.c7.programs	โปรแกรมที่ไม่มีในรุ่นใด: {names}
+fx.c7.notrun	แถวที่ probe ซึ่งใช้อ้างอิงยังไม่เคยรัน: {rows}
+fx.c7.first	คำตอบของใบนี้รวมการแก้ตัวเก็บข้อมูลตามใบนี้ด้วย: {file}
+fx.c7.later	ใบการแก้ครั้งที่ {n} ยืนยันแล้วเมื่อ {day}
+fx.decl	ตัวเก็บนี้ไม่ใช่รุ่นที่ออกจริง สิ่งที่แก้ระหว่างงานนี้: {counts} จึงนำค่า hash ที่ประกาศของรุ่น {version} มาเทียบไม่ได้
+fx.title	การแก้ตัวเก็บหน้างานครั้งที่ {chain} — เครื่อง {host}
+fx.what	ตัวเก็บถูกแก้เพื่องานนี้ กรุณาอ่านสิ่งที่เปลี่ยนด้านล่างก่อนตกลงให้รัน ยังไม่มีใครนอกงานนี้เคยลองใช้
+fx.why	เหตุผลที่แก้
+fx.sources	แหล่งอ้างอิงตามที่ agent แจ้ง
+fx.files	ไฟล์ที่เปลี่ยน
+fx.runner	ตัวเก็บ
+fx.regions	ส่วนที่เปลี่ยน: {names}
+fx.status	ตรรกะของคำสถานะเปลี่ยน (status logic changed): {word}
+fx.tokens	คำที่ไม่มีในบรรทัดใดของรุ่นที่ออกจริง:
+fx.removed	การตรวจที่ถูกเอาออก:
+fx.miss	รายการนี้อาจไม่ครบ ถ้าค่าถูกประกอบขึ้นตอนที่ตัวเก็บรัน
+fx.table	ตารางคำสั่ง
+fx.program	{name}: ไม่มีในรุ่นใด ไม่มีอะไรยืนยันว่าโปรแกรมนี้อ่านอย่างเดียว
+fx.failure	สิ่งที่จะไม่นับเป็นความล้มเหลวอีกต่อไป:
+fx.effects	ผลข้างเคียงของแถวใหม่และแถวที่เปลี่ยน: ยังไม่ได้วัด
+fx.seen	คำในส่วนที่แก้ ซึ่งพบในข้อมูลที่เก็บจากเครื่องด้วย:
+fx.lint	การตรวจชุดไฟล์: ไม่พบข้อผิด; {rows} แถว, {lines} บรรทัด
+fx.hash	hash ของชุดไฟล์ที่ถูกแก้: {hash}
+fx.diff	สิ่งที่เปลี่ยนทั้งหมด

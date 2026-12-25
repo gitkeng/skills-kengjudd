@@ -1,0 +1,40 @@
+# Sources the designs cite. kind web: a page opened on the day given. kind experience: a lesson from practice, no page.
+# JUDGEMENT marks a choice no opened source prescribes.
+source	kind	name	url	opened
+NIST-800-40R4	web	NIST SP 800-40 Rev. 4, Guide to Enterprise Patch Management Planning	https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-40r4.pdf	2026-12-22
+NIST-800-41R1	web	NIST SP 800-41 Rev. 1, Guidelines on Firewalls and Firewall Policy	https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-41r1.pdf	2026-12-22
+NIST-800-53R5	web	NIST SP 800-53 Rev. 5, Security and Privacy Controls	https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53r5.pdf	2026-12-22
+NIST-800-53A	web	NIST SP 800-53A Rev. 5, Assessing Security and Privacy Controls	https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53Ar5.pdf	2026-12-22
+NIST-800-61R3	web	NIST SP 800-61 Rev. 3, Incident Response Recommendations	https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-61r3.pdf	2026-12-22
+NIST-800-86	web	NIST SP 800-86, Integrating Forensic Techniques into Incident Response	https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-86.pdf	2026-12-22
+NIST-800-92	web	NIST SP 800-92, Guide to Computer Security Log Management	https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-92.pdf	2026-12-22
+NIST-800-115	web	NIST SP 800-115, Technical Guide to Information Security Testing and Assessment	https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-115.pdf	2026-12-22
+NIST-800-184	web	NIST SP 800-184, Guide for Cybersecurity Event Recovery	https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-184.pdf	2026-12-22
+NISTIR-7966	web	NISTIR 7966, Security of Interactive and Automated Access Management Using SSH	https://nvlpubs.nist.gov/nistpubs/ir/2015/NIST.IR.7966.pdf	2026-12-22
+CISA-AA20-245A	web	AA20-245A, Technical Approaches to Uncovering and Remediating Malicious Activity	https://www.cisa.gov/news-events/cybersecurity-advisories/aa20-245a	2026-12-22
+CISA-AR21-134A	web	AR21-134A, Eviction Guidance	https://www.cisa.gov/news-events/analysis-reports/ar21-134a	2026-12-22
+CISA-PLAYBOOKS	web	CISA Incident and Vulnerability Response Playbooks	https://www.cisa.gov/sites/default/files/2024-08/Federal_Government_Cybersecurity_Incident_and_Vulnerability_Response_Playbooks_508C.pdf	2026-12-22
+CISA-RANSOMWARE	web	#StopRansomware Guide	https://www.cisa.gov/stopransomware/ransomware-guide	2026-12-22
+SSVC-DEPLOYER	web	CERT/CC SSVC, deployer decision model	https://certcc.github.io/SSVC/howto/deployer_tree/	2026-12-22
+NSA-WEBSHELL-CSI	web	NSA and ASD, Detect and Prevent Web Shell Malware (third-party mirror)	https://archive.orkl.eu/37fa6061b337131904e4ab9bb14edd3281adf083.pdf	2026-12-22
+MS-PLAN-COMPROMISE	web	Microsoft Learn, Planning for compromise	https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/planning-for-compromise	2026-12-22
+MS-REVOKE	web	Microsoft Learn, Revoke user access in an emergency	https://learn.microsoft.com/en-us/entra/identity/users/users-revoke-access	2026-12-22
+ATTACK-TACTICS	web	MITRE ATT&CK, Enterprise tactics	https://attack.mitre.org/tactics/enterprise/	2026-12-22
+ATTACK-TA0003	web	MITRE ATT&CK, Persistence (TA0003)	https://attack.mitre.org/tactics/TA0003/	2026-12-22
+ATTACK-T1014	web	MITRE ATT&CK T1014 Rootkit	https://attack.mitre.org/techniques/T1014/	2026-12-22
+ATTACK-T1098-004	web	MITRE ATT&CK T1098.004 SSH Authorized Keys	https://attack.mitre.org/techniques/T1098/004/	2026-12-22
+ATTACK-T1490	web	MITRE ATT&CK T1490 Inhibit System Recovery	https://attack.mitre.org/techniques/T1490/	2026-12-22
+ATTACK-T1505-003	web	MITRE ATT&CK T1505.003 Web Shell	https://attack.mitre.org/techniques/T1505/003/	2026-12-22
+ATTACK-T1552-001	web	MITRE ATT&CK T1552.001 Credentials In Files	https://attack.mitre.org/techniques/T1552/001/	2026-12-22
+ATTACK-T1552-003	web	MITRE ATT&CK T1552.003 Shell History	https://attack.mitre.org/techniques/T1552/003/	2026-12-22
+NMAP-PORTS	web	Nmap Reference Guide, Port Scanning Basics	https://nmap.org/book/man-port-scanning-basics.html	2026-12-22
+FIREWALLD-RUNTIME	web	firewalld documentation, Runtime versus Permanent	https://firewalld.org/documentation/configuration/runtime-versus-permanent.html	2026-12-22
+MAN-SYSTEMCTL	web	systemctl(1)	https://man7.org/linux/man-pages/man1/systemctl.1.html	2026-12-22
+SSHD-CONFIG	web	sshd_config(5), OpenBSD manual	https://man.openbsd.org/sshd_config.5	2026-12-23
+SHADOW-5	web	shadow(5), shadow-utils 4.19.0	https://man7.org/linux/man-pages/man5/shadow.5.html	2026-12-23
+FIELD-CONTROL-OFF	experience	A firewall's rules read as blocking while the firewall itself was switched off: rules count only when the control is shown to be on	-	-
+FIELD-LOG-REACH	experience	'No log was cleared' was printed from a log that reached back half an hour: an absence holds only for the period the log covers	-	-
+FIELD-PATCH-LOADED	experience	An update was installed while processes started before it still ran the old library	-	-
+FIELD-NOTHING-SEARCHED	experience	'Not found' was printed after a search of nothing: the number searched stands beside every absence	-	-
+FIELD-KNOWN-SOFTWARE	experience	Old files of a vendor's own software were reported as the intruder's: location alone is no evidence without a baseline or a change time	-	-
+JUDGEMENT	judgement	A design choice of this skill; no opened source prescribes it	-	-

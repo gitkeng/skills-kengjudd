@@ -1,0 +1,333 @@
+# Texts of plan.py: the plan sheet, the amendment sheet, names of the data categories.
+key	text
+plan.freeze.title	แผนการตรวจที่จะล็อก — เครื่อง {host}, case {case}
+plan.freeze.what	ถ้าตกลง เกณฑ์ของทุกข้อจะถูกล็อกไว้ก่อนเห็นหลักฐานใด ๆ ถ้าเปลี่ยนภายหลังจะเป็นการแก้แผน และผลการตรวจจะแสดงไว้
+plan.freeze.approver	ผู้ที่ตอบคือผู้อนุมัติแผน ระบบจะบันทึกชื่อผู้วิเคราะห์ของการตรวจนี้: {name}
+plan.freeze.hash	plan {hash}
+plan.freeze.rows	{total} แถว: {items} ข้อจาก brief ฉบับที่ {revision} และ {hygiene} แถวของ {baseline}
+plan.freeze.nobrief	{hygiene} แถวของ {baseline} ไม่มี brief จึงรายงานเฉพาะข้อเท็จจริงพื้นฐานของเครื่อง และไม่ได้ยืนยันข้อใดของเหตุการณ์
+plan.freeze.rules	จำนวนส่วนแยกตามวิธีตัดสิน: script คำนวณจากตารางข้อมูล {facts}, script เทียบกับรูปแบบที่มากับ skill {patterns}, คนอ่านแล้วตัดสิน {reads}
+plan.freeze.nosource	ยังไม่มีแหล่งอ้างอิงของเกณฑ์ในข้อ: {ids} ข้อเหล่านี้จะ "ยังยืนยันไม่ได้" จนกว่าจะมี
+plan.freeze.allsourced	เกณฑ์ทุกข้อมีแหล่งอ้างอิงแล้ว หรือไม่มีข้อใดต้องใช้
+plan.freeze.unchanged	ตรงกับการตรวจครั้งก่อนที่กำลังตรวจซ้ำ: {ids}
+plan.freeze.changed	ต่างจากการตรวจครั้งก่อนที่กำลังตรวจซ้ำ: {ids}
+plan.frozen.head	ค่าที่ล็อกไปพร้อมกับแผน:
+plan.frozen.window	จุดเริ่มของช่วงเหตุการณ์: {value} (ระดับ {level})
+plan.frozen.nowindow	จุดเริ่มของช่วงเหตุการณ์: ไม่ได้ระบุ
+plan.frozen.privilege	สิทธิ์ที่ผู้บุกรุกได้: {value} (ระดับ {level})
+plan.frozen.authorised	รายการที่ได้รับอนุญาต: {count} รายการ ตาม brief ฉบับที่ {revision}
+plan.frozen.eviction	การปิดทางเข้า: แจ้งไว้ว่า {when} โดย {who}; เวลาจริงจะคำนวณตอนตัดสิน ไม่ได้ล็อกไว้
+plan.frozen.noeviction	การปิดทางเข้า: ไม่มีผู้แจ้งเวลา; เวลาจริงจะคำนวณตอนตัดสิน ไม่ได้ล็อกไว้
+plan.head.fix	ข้อที่ต้องแสดงว่าปิดแล้ว
+plan.head.sweep	ข้อแบบกวาดหา (ไม่มีวันได้ผลว่าปิดแล้ว)
+plan.head.question	คำถามที่ต้องหาคำตอบ
+plan.head.hygiene	ข้อเท็จจริงพื้นฐานของเครื่อง
+plan.mark.way-in	ทางเข้า
+plan.mark.entry-point	จุดที่ผู้บุกรุกเข้ามา
+plan.line.fix	{id} นับว่าปิดแล้วต่อเมื่อเห็นว่า {seen}{revert}{outside}
+plan.line.fix.outside	{id} ตัดสินจากเครื่องไม่ได้ นับว่าปิดแล้วต่อเมื่อมีหลักฐานจากนอกเครื่องว่า {outside}
+plan.part.revert	; ไม่มีสิ่งใดบนเครื่องทำให้สถานะเดิมกลับมา: {list}
+plan.part.outside	; และมีหลักฐานจากนอกเครื่องว่า {list}
+plan.part.also	; และต้องมี {list} ด้วย
+plan.line.eviction	และนับต่อเมื่อการเปลี่ยนเกิดหลังจากปิดทางเข้าที่ทราบครบแล้ว
+plan.line.sweep	{id} ได้ผลดีที่สุดคือ "ไม่พบในขอบเขตที่ตรวจ" และต้องอ่านสิ่งต่อไปนี้ครบทั้งหมดโดยไม่เหลือสิ่งที่อธิบายไม่ได้: {seen}{outside}
+plan.line.outside	สิ่งที่รุ่นนี้ไม่ได้ตรวจ: {list}
+plan.line.question.negative	{id} ตอบว่า "ไม่พบร่องรอย" ได้ต่อเมื่ออ่านสิ่งต่อไปนี้ครบทั้งหมด ย้อนหลังครอบคลุมช่วงเหตุการณ์ และไม่พบอะไร: {seen}{outside}
+plan.line.question.positive	{id} ตอบว่า "ใช่" ได้ต่อเมื่อเห็นว่า {seen}{outside}
+plan.line.hygiene	{id} รายงาน: {seen}
+plan.head.hygiene.note	แถวกลุ่มนี้รายงานค่าที่อ่านได้ ยังไม่มีเกณฑ์ที่มีแหล่งอ้างอิง จึงไม่ใช่การตัดสิน
+plan.line.link	ถ้าข้อนี้ยังเปิดอยู่ ให้ {control} เป็นมาตรการทดแทนถึง {end} (อ้างว่า {claim}) สิ่งที่ทำให้มาตรการนี้ใช้ไม่ได้: {defeats}
+plan.line.depends	ต้องรอผลของข้อ: {ids}
+plan.line.threshold.lookup	เกณฑ์: แถวของ {source} ที่ตรงกับรุ่นของระบบซึ่ง probe รายงาน
+plan.line.threshold.value	เกณฑ์: {value} จาก {source}
+plan.line.threshold.none	เกณฑ์: ยังไม่มีแหล่งอ้างอิง ต้องมาจากผู้ผลิตของ package ที่ติดตั้ง หรือจากข้อกำหนดขององค์กรเอง
+plan.read.category	ได้อ่าน "{category}" ครบทุกบรรทัด และไม่เหลือสิ่งที่อธิบายไม่ได้
+plan.any	ใดก็ตาม
+plan.amend.title	การแก้แผนการตรวจ — เครื่อง {host}, case {case}
+plan.amend.what	ถ้าตกลง แผนที่ล็อกไว้จะเปลี่ยนตามนี้ ผลการตรวจจะแสดงการแก้แผนทุกครั้ง
+plan.amend.hash	amendment {hash}: plan {old} เปลี่ยนเป็น {new}
+plan.amend.brief	มีการนำเข้า brief ใหม่: ฉบับที่ {old} เปลี่ยนเป็น {new}
+plan.amend.frozen	ค่าที่ล็อกไปพร้อมกับแผนเปลี่ยน:
+plan.amend.add	{id} เป็นข้อใหม่ (ป้าย {label})
+plan.amend.change	{id} เปลี่ยน (ป้าย {label})
+plan.amend.withdraw	{id} ถูกถอนออก และจะยังแสดงว่าถูกถอน เหตุผล: {reason}
+plan.amend.reason	เหตุผล: {reason}
+plan.amend.old	เดิม:
+plan.amend.new	ใหม่:
+plan.amend.evidence	มีหลักฐานของ {id} อยู่แล้ว: {steps}
+plan.amend.noevidence	ยังไม่มีหลักฐานของ {id}
+plan.amend.other	เปลี่ยนเฉพาะความเชื่อมโยงหรือเครื่องหมาย ไม่ได้เปลี่ยนสิ่งที่ต้องแสดง
+plan.amend.c14	C14 — เปลี่ยนเกณฑ์ทั้งที่มีหลักฐานอยู่แล้ว: {ids} ผลการตรวจจะแสดงผลทั้งตามเกณฑ์เดิมและเกณฑ์ใหม่
+plan.say.vuln-package.c1	เวอร์ชันของ {package} ที่ติดตั้งเป็นเวอร์ชันที่ผู้ผลิตแก้แล้วหรือใหม่กว่า
+plan.say.vuln-package.e1	ไฟล์โปรแกรมบน disk ถูกแทนที่โดย update ครั้งนี้
+plan.say.vuln-package.e2	process ของ {program} ทุกตัวเริ่มหลังการ update
+plan.say.vuln-package.e3	ไม่มี process ของ {program} ที่ยังใช้ไฟล์โปรแกรมเดิมซึ่งถูกลบไปแล้ว
+plan.say.no-restart-pending	ไม่มีการ restart ที่ยังค้างอยู่
+plan.say.redeploy-fixed	ต้นทางที่ใช้ติดตั้งเครื่องนี้มีเวอร์ชันที่แก้แล้ว
+plan.say.vuln-appcode.c1	ไฟล์ของระบบงานใต้ {path} ตรงกับรุ่นที่แก้แล้ว
+plan.say.started-after-files	บริการเริ่มทำงานหลังจากไฟล์เหล่านี้เปลี่ยนครั้งสุดท้าย
+plan.say.vuln-appcode.e2	คำขอที่เคยใช้ช่องโหว่ถูกปฏิเสธแล้ว
+plan.say.exposure-blocked.c1	กฎ firewall ที่บันทึกไว้ปิด {proto}/{port} จาก {zone}
+plan.say.exposure-blocked.e1	firewall เปิดอยู่ และกฎที่ทำงานอยู่ปิดไว้เหมือนกัน
+plan.say.exposure-blocked.e2	การทดสอบจาก {zone} เข้าไม่ถึง {proto}/{port} โดยในรอบเดียวกัน port ที่รู้ว่าเปิดอยู่ตอบกลับ
+plan.say.exposure-blocked.r1	กฎที่บันทึกไว้ถูกโหลดใหม่ทุกครั้งที่เครื่องเริ่มทำงาน
+plan.say.redeploy	ต้นทางที่ใช้ติดตั้งเครื่องนี้จะไม่นำสถานะเดิมกลับมา
+plan.say.exposure-removed.c1	ไม่มีรายการเริ่มระบบใดที่จะเปิด {proto}/{port}
+plan.say.exposure-removed.e1	ไม่มีสิ่งใดเปิดรับที่ {proto}/{port}
+plan.say.exposure-perimeter.c1	กฎที่ขอบเครือข่ายปิด {proto}/{port} จาก {zone}
+plan.say.exposure-perimeter.r1	การปิดนี้อยู่ในกฎถาวรของขอบเครือข่ายและไม่มีวันหมดอายุ
+plan.say.no-entry-names-program	ไม่มีรายการเริ่มระบบใดระบุชื่อ {program}
+plan.say.exposure-program.e1	{program} ไม่ได้เปิด port ใด
+plan.say.program-not-running	{program} ไม่ได้ทำงานอยู่
+plan.say.exposure-egress.c1	กฎที่ขอบเครือข่ายปิดการเชื่อมต่อจากเครื่องนี้ไป {destination}
+plan.say.exposure-egress.e1	ไม่มีการเชื่อมต่อไป {destination} ค้างอยู่
+plan.say.exposure-egress.e2	ตัวตรวจวัดนอกเครื่องไม่พบการติดต่อกับ {destination} หลังการปิด
+plan.say.service-off.c1	{unit} ถูกปิดหรือ mask ไว้ และไม่มี unit อื่นเรียกใช้
+plan.say.service-off.e1	{unit} ไม่ได้ทำงานอยู่
+plan.say.service-off.e2	ไม่มี process หรือ port ของ {unit} เหลืออยู่
+plan.say.setting-sshd.c1	ค่าตั้งของ SSH server กำหนด {name} เป็น {value}
+plan.say.setting-sshd.c2	บรรทัดนี้เป็นบรรทัดแรกของ {name} ตามลำดับที่ server อ่านไฟล์
+plan.say.setting-sshd.e1	ไม่มีบล็อกแบบมีเงื่อนไขหรือไฟล์จากที่อื่นมาตั้งค่าทับ
+plan.say.sshd-started-after	SSH server เริ่มทำงานหลังจากไฟล์ค่าตั้งเปลี่ยนครั้งสุดท้าย
+plan.say.setting-file.c1	{file} กำหนด {name} เป็น {value} และไม่มีไฟล์อื่นตั้งค่าซ้ำ
+plan.say.file-permission.c1	เจ้าของ กลุ่ม และสิทธิ์ของ {path} และสิ่งที่อยู่ข้างในไม่ให้ {account} เขียนได้
+plan.say.file-permission.e1	บริการทำงานด้วย {account} ซึ่งเป็น account ที่ตั้งใจจำกัดสิทธิ์
+plan.say.file-permission.e2	{account} ไม่มีสิทธิ์ผู้ดูแลระบบที่จะข้ามสิทธิ์ของไฟล์ได้
+plan.say.cred-local-pw.c2	ช่องรหัสผ่านของ {account} ตั้งไว้หรือถูกล็อก (ดูแค่ชนิด ไม่อ่านค่าในช่อง)
+plan.say.cred-local-pw.e1	ไม่มี session หรือ process ของ {account} ที่เก่ากว่าวันที่เปลี่ยน
+plan.say.cred-local-pw.r1	{account} ไม่อยู่ใน directory กลาง รหัสผ่านนี้จึงใช้ได้เฉพาะเครื่องนี้
+plan.say.cred-key-pair.c1	ไม่มี account ใดบนเครื่องนี้ยอมรับ key เก่า {fingerprint}
+plan.say.cred-key-pair.e1	ไม่มี session ของ {account} ที่เก่ากว่าการเปลี่ยนไฟล์ key
+plan.say.cred-key-pair.e2	ระบบอื่นที่เคยยอมรับ key เก่าไม่ยอมรับแล้ว
+plan.say.redeploy-key	ต้นทางที่ติดตั้งไฟล์ key ไม่มี key เก่า
+plan.say.cred-elsewhere.c1	ระบบที่รับ {what} ของ {owner} มีบันทึกการเปลี่ยน
+plan.say.tokens-ended	session และ token ที่ออกก่อนการเปลี่ยนถูกยกเลิกที่ระบบนั้นแล้ว
+plan.say.redeploy-secret	ไม่มีต้นทางการติดตั้งหรือไฟล์ตั้งค่าที่บันทึกไว้จะตั้งค่าเดิมกลับมา
+plan.say.cred-store.c1	credential ทุกตัวใน {store} มีบันทึกการเปลี่ยนที่ระบบซึ่งรับ credential นั้น
+plan.say.cred-store.c2	ตัว {store} ถูกเขียนใหม่ด้วยค่าใหม่ คือเปลี่ยนหลังจากเปลี่ยน credential
+plan.say.cred-inventory.c1	ที่เก็บ credential ทุกแห่งที่พบบนเครื่องนี้อยู่ในรายการของ brief แล้ว
+plan.say.cred-inventory.e1	credential ทุกตัวในรายการมีบันทึกการเปลี่ยนที่ระบบซึ่งรับ credential นั้น
+plan.say.acct-closed.c1	{account} ไม่มีอยู่แล้ว หรือรหัสผ่านถูกล็อกและ shell ไม่ให้ login
+plan.say.acct-closed.c2	ไม่มี SSH key ใดใช้เข้า {account} ได้
+plan.say.acct-closed.c3	ไม่มีงานตั้งเวลาหรือ unit ใดทำงานด้วย {account}
+plan.say.acct-closed.e1	ไม่มี session หรือ process ของ {account} เหลืออยู่
+plan.say.acct-closed.r1	ไม่มี directory หรือระบบจัดการ account ใดสร้าง {account} กลับมาบนเครื่องนี้
+plan.say.acct-restricted.c1	{account} ไม่ได้ใช้ uid 0 และไม่อยู่ในกลุ่มผู้ดูแลระบบ
+plan.say.acct-restricted.c2	ไม่มีกฎ sudo ใดระบุชื่อ {account}
+plan.say.acct-restricted.e1	ไม่มี session หรือ process ของ {account} ที่เก่ากว่าการเปลี่ยนสิทธิ์
+plan.say.acct-restricted.r1	ไม่มีกลุ่มใน directory ใดให้สิทธิ์แก่ {account} กลับมา
+plan.say.persist-ssh-key.c1	ไม่มี key {fingerprint} ในไฟล์ key ใดของ {account}
+plan.say.persist-ssh-key.e1	SSH server อ่านเฉพาะไฟล์ key ที่ได้เก็บมาแล้ว
+plan.say.persist-ssh-key.e2	ไม่มีโปรแกรมใดส่ง key ให้ SSH server
+plan.say.persist-ssh-key.e3	ไม่มี certificate authority ที่เชื่อถือสำหรับ key ของผู้ใช้
+plan.say.persist-ssh-key.e4	ไม่มีการใช้ principals file และไม่มีโปรแกรมที่ส่งรายชื่อ principals
+plan.say.persist-ssh-key.e5	ไม่มีบล็อกแบบมีเงื่อนไขหรือไฟล์จากที่อื่นมาเพิ่มแหล่ง key
+plan.say.persist-ssh-key.e7	ไม่มี session หรือ process ของ {account} ที่เก่ากว่าการเปลี่ยนไฟล์ key ครั้งสุดท้าย
+plan.say.persist-ssh-key.e8	ไม่มีบรรทัด key ของ {account} ที่เชื่อถือ certificate authority
+plan.say.persist-ssh-key.r1	directory .ssh ของ {account} ไม่มีไฟล์อื่นอีก
+plan.say.persist-ssh-key.r2	ต้นทางที่ติดตั้งไฟล์ key ของ {account} ไม่มี key นี้
+plan.say.persist-job.c1	ไม่มีงานตั้งเวลาหรือ timer ที่ใช้ชื่อหรือไฟล์ {job}
+plan.say.persist-job.e1	ไม่มีสิ่งที่ {job} เริ่มไว้ทำงานอยู่
+plan.say.persist-job.r1	ไม่มีรายการเริ่มระบบอื่นใดระบุชื่อ {job}
+plan.say.persist-unit.c1	ไม่มีไฟล์ unit หรือ drop-in ใดกำหนด {unit}
+plan.say.persist-unit.e1	service manager ไม่ได้แสดงว่า {unit} ทำงานอยู่
+plan.say.persist-unit.e2	ไม่มีสิ่งที่ {unit} เริ่มไว้ทำงานอยู่
+plan.say.persist-unit.r1	ไม่มีรายการเริ่มระบบอื่นใดระบุชื่อ {unit}
+plan.say.persist-file.c1	{path} ไม่มีอยู่แล้ว หรือมีเฉพาะสิ่งที่เจ้าของระบบอนุญาต
+plan.say.persist-file.e1	ไม่มีสิ่งที่ {path} เริ่มหรือโหลดไว้ทำงานอยู่
+plan.say.persist-file.r1	ไม่มีรายการเริ่มระบบอื่นใดระบุชื่อ {path}
+plan.say.persist-module.c1	ไม่มีค่าตั้งของ module หรือการยืนยันตัวตนใดระบุชื่อ {module}
+plan.say.persist-module.c2	ไม่มีไฟล์ของ {module} เหลืออยู่ใน directory ของ module
+plan.say.persist-module.e1	kernel ไม่ได้โหลด {module} อยู่
+plan.say.persist-module.e2	บริการที่อาจโหลด {module} เริ่มทำงานหลังจากเอาออกแล้ว
+plan.say.malware-file.c1	ไม่มี {path} อยู่แล้ว
+plan.say.malware-file.c2	รายการไฟล์แบบ offline ที่ยอมรับได้ หรือบันทึกการสร้างเครื่องใหม่ แสดงว่ารายการที่อ่านจากเครื่องไม่ได้ซ่อนสิ่งใดในจุดที่ {path} เคยอยู่
+plan.say.malware-file.e1	ไม่มี process ใดใช้ {path} และเครื่องถูก restart หลังจากลบแล้ว
+plan.say.malware-file.r1	ไม่มีรายการเริ่มระบบใดระบุ {path}
+plan.say.malware-file.r2	ไม่มีต้นทางการติดตั้งหรือ backup ที่ restore มาซึ่งมี {path}
+plan.say.malware-program.c1	ไฟล์ของ {program} และทุกรายการที่เริ่มมันถูกเอาออกแล้ว
+plan.say.malware-program.c2	รายการไฟล์แบบ offline ที่ยอมรับได้ หรือบันทึกการสร้างเครื่องใหม่ แสดงว่ารายการที่อ่านจากเครื่องไม่ได้ซ่อนสิ่งใดในจุดที่ {program} เคยอยู่
+plan.say.malware-program.e1	{program} ไม่ได้ทำงานและไม่ได้เปิด port และเครื่องถูก restart หลังจากเอาออกแล้ว
+plan.say.container-image.c1	image ที่ใช้สร้าง {container} เป็นตัวที่แก้แล้ว
+plan.say.container-image.e1	{container} ที่ทำงานอยู่ถูกสร้างใหม่จาก image นั้น
+plan.say.logging-host.c1	มีการบันทึกการ login
+plan.say.logging-host.c2	มีการบันทึกการใช้สิทธิ์สูง
+plan.say.logging-host.c3	มีการบันทึกการเริ่มโปรแกรม
+plan.say.logging-host.c4	log แต่ละตัวเก็บไว้นานครบจำนวนวันตามข้อกำหนดขององค์กร
+plan.say.logging-host.e1	log แต่ละตัวมีบันทึกของวันที่เก็บข้อมูล
+plan.say.receiver-holds	ปลายทางนอกเครื่องมีบันทึกล่าสุดของเครื่องนี้
+plan.say.logging-host.r1	ไม่มีค่าตั้งที่ทำให้ journal หายไปเมื่อ restart
+plan.say.logging-source.c1	{log} บันทึกเหตุการณ์ที่ควรมี
+plan.say.logging-source.e1	{log} มีบันทึกตั้งแต่หลังการแก้จนถึงวันที่เก็บข้อมูล
+plan.say.secret-file.c2	ไม่มีสำเนาในประวัติคำสั่งหรือ directory ชั่วคราว (ดูแค่ที่อยู่และชนิด ไม่อ่านค่า)
+plan.say.secret-file.e1	ความลับที่เคยอยู่ใน {path} ถูกเปลี่ยนแล้วที่ระบบซึ่งรับความลับนั้น
+plan.say.secret-file.r1	ไม่มีต้นทางการติดตั้ง template หรือ backup ใดนำ {path} กลับมา
+plan.say.backup-copy.c1	มีสำเนาของเครื่องนี้ที่จุด restore อยู่ก่อนกิจกรรมแรกสุดที่ทราบ
+plan.say.backup-copy.c2	สำเนานั้นอยู่นอกเครื่องนี้ และ account ของเครื่องนี้แก้หรือลบไม่ได้
+plan.say.backup-copy.e1	ได้ทดสอบ restore จากสำเนานั้นแล้ว
+plan.say.backup-copy.r1	ระบบ backup จะไม่ลบสำเนานั้นตามอายุก่อนที่จะได้ใช้
+plan.say.trust-host.c1	ไม่มีไฟล์ความเชื่อถือ key การ export หรือชื่อเครื่องบนเครื่องนี้ที่อ้างถึงอีกฝั่ง ({origin} ไป {target})
+plan.say.trust-host.c2	ไม่มี private key ที่ใช้เข้าอีกฝั่งเหลืออยู่บนเครื่องนี้
+plan.say.trust-host.e1	ไม่มี session การเชื่อมต่อ หรือการ mount ระหว่างสองเครื่องค้างอยู่
+plan.say.trust-host.e2	บันทึกของอีกฝั่งแสดงว่าไม่เชื่อถือเครื่องนี้แล้ว
+plan.say.trust-host.r1	ไม่มีตาราง mount งานตั้งเวลา หรือ unit ใดเชื่อมสองเครื่องอีกเมื่อเริ่มระบบ
+plan.say.sweep-malware.o1	รายการไฟล์แบบ offline ที่ยอมรับได้และครอบคลุมทุกจุดนี้ หรือบันทึกการสร้างเครื่องใหม่
+plan.say.outside-network	ตัวตรวจวัดหรืออุปกรณ์นอกเครื่องที่มีบันทึกย้อนหลังครอบคลุมช่วงเดียวกัน
+plan.say.q-window-start.e1	log ของเครื่องนี้ย้อนหลังไปถึงก่อนจุดเริ่มที่ระบุไว้
+plan.say.q-window-start.e2	มีบันทึกที่อ้างอิงได้ซึ่งแสดงกิจกรรมแรกสุด และบันทึกก่อนหน้านั้นไม่แสดงกิจกรรมใด
+plan.say.h-01.e1	firewall ของเครื่องเปิดอยู่หรือไม่ และกฎที่ทำงานอยู่
+plan.say.h-01.c1	กฎที่ทำงานอยู่ตรงกับที่บันทึกไว้หรือไม่
+plan.say.h-02.e1	port ที่เปิดอยู่ทุกตัว พร้อมโปรแกรมและ address
+plan.say.h-02.e2	กฎที่ทำงานอยู่ปล่อยผ่าน port ใดบ้าง
+plan.say.h-03.c1	account และสมาชิกกลุ่มที่มีสิทธิ์ผู้ดูแลระบบ
+plan.say.h-04.c1	บริการใดรับการ login และด้วยวิธีใด
+plan.say.h-04.c2	สำหรับ account ใดบ้าง
+plan.say.h-05.c1	บันทึกเหตุการณ์ชนิดใดบ้าง และเก็บไว้นานเท่าใด
+plan.say.h-05.e1	บันทึกเก่าที่สุดของแต่ละ log
+plan.say.h-06.c1	มีการตั้งให้ส่ง log ออกหรือไม่
+plan.say.h-06.e1	ตัวส่งทำงานอยู่หรือไม่
+plan.say.h-07.c1	รุ่นของระบบปฏิบัติการ
+plan.say.h-07.c2	เวอร์ชันที่ติดตั้ง (รุ่นนี้ไม่ได้ถามว่ามี update ใดค้างอยู่)
+plan.say.h-08.e1	มีการ restart ที่ยังค้างอยู่หรือไม่
+plan.say.h-08.e2	process ที่ยังใช้ไฟล์โปรแกรมซึ่งถูกลบไปแล้ว
+plan.say.h-09.c1	แหล่งเวลาที่ตั้งไว้
+plan.say.h-09.e1	บริการตั้งเวลาทำงานหรือไม่ และนาฬิกาคลาดเคลื่อนเท่าใดขณะเก็บข้อมูล
+plan.say.h-10.e1	มีโปรแกรมรักษาความปลอดภัยใด ทำงานอยู่หรือไม่ และอยู่ในโหมดใดเท่าที่เครื่องแสดง
+plan.say.h-11.c1	บริการและงานตั้งเวลาที่ทำงานด้วยสิทธิ์ผู้ดูแลระบบ
+plan.say.h-11.c2	สิทธิ์ที่ให้แก่ account ของบริการ
+plan.say.h-12.c1	อายุของรหัสผ่านในเครื่องเทียบกับจุดเริ่มของช่วงเหตุการณ์
+plan.say.h-12.c2	อายุของไฟล์ authorized key เทียบกับจุดเดียวกัน (อายุของไฟล์ ไม่ใช่ของแต่ละ key)
+plan.say.h-13.e1	กฎของเครื่องเองจำกัดการเชื่อมต่อขาออกหรือไม่
+plan.wrong.patch-not-loaded	ติดตั้งแล้ว แต่โปรแกรมเดิมยังทำงานอยู่ หรือยังรอ restart
+plan.wrong.one-side-blocked	ทดสอบจากด้านในอย่างเดียว หรือปิดที่ขอบเครือข่ายแต่ port ยังเปิดให้เครือข่ายข้างเคียง
+plan.wrong.disabled-not-stopped	ปิดการเริ่มอัตโนมัติแล้ว แต่ยังทำงานอยู่จนกว่าจะ restart
+plan.wrong.file-not-loaded	แก้ไฟล์แล้วแต่ไม่ได้ restart บริการ หรือมีไฟล์อื่นตั้งค่าทับ
+plan.wrong.password-only	เปลี่ยนรหัสผ่านตัวเดียว แต่ key, token และ session ที่เปิดอยู่ยังใช้ได้ หรือเปลี่ยนก่อนปิดทางเข้า
+plan.wrong.named-account-only	ลบเฉพาะ account ที่อยู่ในรายงาน แต่ key, งานตั้งเวลา หรือ account อื่นที่ใช้ uid เดียวกันยังอยู่
+plan.wrong.one-key-file	ลบบรรทัดของ key ออกจากไฟล์เดียว แต่แหล่ง key อื่นหรือต้นทางการติดตั้งยังยอมรับอยู่
+plan.wrong.entry-only	ลบรายการแล้ว แต่สิ่งที่มันเริ่มไว้ยังทำงานอยู่ หรือมีกลไกอื่นใส่กลับมา
+plan.wrong.file-deleted-only	ลบไฟล์แล้วแต่ทางเข้ายังเปิดอยู่ หรือถือว่าการ scan ที่ไม่พบอะไรเป็นข้อพิสูจน์
+plan.wrong.logging-nothing-arrives	เปิดค่าตั้งแล้วแต่ไม่มีอะไรถูกบันทึก หรือตั้งให้ส่งออกแล้วแต่ปลายทางไม่ได้รับ
+plan.wrong.secret-not-rotated	ลบไฟล์แล้ว แต่ไม่ได้เปลี่ยนความลับที่อยู่ในไฟล์นั้น
+plan.wrong.backup-untested	มี backup แต่ไม่เคยลอง restore หรือทำหลังจากผู้บุกรุกเข้ามาแล้ว
+plan.wrong.one-direction	เอาความเชื่อถือออกทิศทางเดียว หรือยังมีเส้นทางอื่นเชื่อมสองเครื่องอยู่
+plan.wrong.looked-where-known	ค้นเฉพาะจุดที่ระบุไว้ในรายงาน
+plan.wrong.log-too-short	ไม่พบอะไรใน log ที่ย้อนหลังไปไม่ถึงช่วงเวลานั้น
+plan.wrong.value-as-judgement	นำค่าที่อ่านได้ไปตัดสินว่าดีหรือไม่ดีโดยไม่มีเกณฑ์
+plan.cannot.patch	ว่าช่องโหว่ไม่เคยถูกใช้ก่อนการแก้, ว่าไม่มีสำเนาอื่นของโปรแกรมอยู่ที่อื่นบนเครื่อง หรือว่าช่องโหว่หายไปในการใช้งานจริง
+plan.cannot.vantage	เรื่องของเครือข่ายส่วนอื่น port อื่น UDP หรือ IPv6 ที่ไม่ได้ทดสอบ
+plan.cannot.behaviour	ว่าระบบปฏิเสธการกระทำนั้นจริง ข้อนี้ต้องทดสอบ
+plan.cannot.password	ว่ารหัสผ่านใหม่ต่างจากเดิม หรือว่ารหัสผ่านเดิมถูกปฏิเสธในทุกที่
+plan.cannot.elsewhere	ว่าความลับเดียวกันไม่ได้ถูกใช้ในระบบอื่น
+plan.cannot.other-ways-in	ว่าผู้บุกรุกไม่มีทางเข้าอื่น เรื่องนั้นอยู่ในข้อแบบกวาดหา
+plan.cannot.hidden	ว่าไม่มีสิ่งใดซ่อนจากเครื่องมือของเครื่องเอง หรือไม่มีสิ่งที่ทำงานอยู่ในหน่วยความจำเท่านั้น
+plan.cannot.arrival	ว่าบันทึกของวันพรุ่งนี้จะไปถึง แสดงได้เฉพาะที่ไปถึงแล้ว
+plan.cannot.clean-backup	ว่าเนื้อหาใน backup ไม่มีไฟล์ของผู้บุกรุก
+plan.cannot.network	ว่าเครือข่ายแยกสองเครื่องออกจากกันจริง ข้อนี้ต้องทดสอบจากอีกฝั่ง
+plan.cannot.sweep	ว่าไม่มีสิ่งใดอยู่นอกจุดที่ได้อ่าน
+plan.cannot.question	เรื่องก่อนบันทึกที่เก่าที่สุด หรือเรื่องที่ไม่มี log ใดบันทึก
+plan.cannot.value	ว่าค่านั้นเหมาะกับเครื่องนี้หรือไม่
+plan.void.object-changed	สิ่งนั้นหรือค่าตั้งของมันเปลี่ยน
+plan.void.restore	restore เครื่องจาก backup
+plan.void.redeployment	ติดตั้งเครื่องหรือระบบงานใหม่
+plan.void.new-evidence	มีหลักฐานใหม่ของเหตุการณ์
+plan.void.exposure-changed	กฎเครือข่ายหรือ address เปลี่ยน
+plan.void.entry-reopened	ทางเข้าเปิดอีกครั้ง
+plan.retest.restart	หลังการ restart ครั้งถัดไป
+plan.retest.deployment	หลังการติดตั้งครั้งถัดไป
+plan.retest.patch-cycle	หลังรอบ update ถัดไป
+plan.retest.days	หลังผ่านไป {n} วัน
+plan.cat.B-01	บันทึกการทำงานของชุดเก็บข้อมูล
+plan.cat.B-02	นาฬิกาและการตั้งเวลา
+plan.cat.B-03	สิ่งที่ระบุตัวเครื่อง
+plan.cat.B-04	เครื่องมือที่ชุดเก็บข้อมูลใช้
+plan.cat.B-05	ค่าตั้งและกฎของระบบ audit
+plan.cat.B-06	port ที่เปิดรับ
+plan.cat.B-07	โปรแกรมที่เปิด port แต่ละตัว
+plan.cat.B-08	การเชื่อมต่อเครือข่ายที่มีอยู่
+plan.cat.B-09	socket ชนิดอื่น
+plan.cat.B-10	session ที่ login อยู่
+plan.cat.B-11	บันทึกการ login
+plan.cat.B-12	process ที่ทำงานอยู่
+plan.cat.B-13	command line ของ process
+plan.cat.B-14	ไฟล์โปรแกรมของแต่ละ process
+plan.cat.B-15	process ที่ไฟล์โปรแกรมถูกลบไปแล้ว
+plan.cat.B-16	environment ของ process
+plan.cat.B-17	memory map ของ process
+plan.cat.B-18	ไฟล์ที่ process เปิดค้างอยู่
+plan.cat.B-19	kernel module
+plan.cat.B-20	file system ที่ mount อยู่
+plan.cat.B-21	route และเครื่องข้างเคียงในเครือข่าย
+plan.cat.B-22	cache ของการแปลงชื่อ
+plan.cat.B-23	directory ชั่วคราวและที่อยู่ในหน่วยความจำ
+plan.cat.B-24	ข้อความจาก kernel
+plan.cat.B-25	จุดดักของ tracing และ BPF
+plan.cat.B-26	สวิตช์ของ kernel และ path ของตัวจัดการ
+plan.cat.B-27	กฎ firewall ที่ทำงานอยู่
+plan.cat.B-28	ชุด address และตาราง load balancer
+plan.cat.B-29	กฎ firewall ที่บันทึกไว้ในไฟล์
+plan.cat.B-30	ตัวจัดการ firewall ขณะทำงาน
+plan.cat.B-31	ไฟล์ที่เปลี่ยนในช่วงเหตุการณ์
+plan.cat.B-32	เจ้าของ สิทธิ์ และเวลาของไฟล์ที่ระบุ
+plan.cat.B-33	ไฟล์ set-uid และ set-gid
+plan.cat.B-34	capability และ attribute ของไฟล์
+plan.cat.B-35	directory ของโปรแกรมระบบ
+plan.cat.B-36	folder ของการเก็บครั้งก่อน
+plan.cat.B-37	สิ่งที่ระบุตัว disk
+plan.cat.B-38	account และกลุ่มในเครื่อง
+plan.cat.B-39	อายุและสถานะการล็อกของรหัสผ่าน
+plan.cat.B-40	sudo และการให้สิทธิ์แบบอื่น
+plan.cat.B-41	SSH key ที่เครื่องยอมรับ
+plan.cat.B-42	private key และที่เก็บความลับ (ดูแค่ว่ามีอยู่)
+plan.cat.B-43	ค่าตั้งของ SSH server
+plan.cat.B-44	โมดูลยืนยันตัวตน (PAM)
+plan.cat.B-45	ประวัติคำสั่ง
+plan.cat.B-46	งานตั้งเวลา
+plan.cat.B-47	unit ของ systemd
+plan.cat.B-48	script เริ่มระบบแบบอื่น
+plan.cat.B-49	ไฟล์ค่าเริ่มต้นและ environment
+plan.cat.B-50	ไฟล์เริ่มต้นของ shell
+plan.cat.B-51	ค่าตั้งของ dynamic linker
+plan.cat.B-52	ค่าตั้งการโหลด module
+plan.cat.B-53	hook ที่ทำงานด้วยสิทธิ์ root
+plan.cat.B-54	การแปลงชื่อ การ export และ root certificate ที่เชื่อถือ
+plan.cat.B-55	mandatory access control และโปรแกรมรักษาความปลอดภัย
+plan.cat.B-56	ค่าตั้งการบันทึก log
+plan.cat.B-57	นโยบายการ login และค่าตั้งเวลา
+plan.cat.B-58	snapshot และสำเนา volume ในเครื่อง
+plan.cat.B-59	kernel ไฟล์ boot และการรอ restart
+plan.cat.B-60	package ที่ติดตั้ง
+plan.cat.B-61	ประวัติของ package manager
+plan.cat.B-62	การตรวจไฟล์เทียบกับ package
+plan.cat.B-63	รายการ log
+plan.cat.B-64	บันทึกแรกและล่าสุดของแต่ละ log
+plan.cat.B-65	log ของระบบ
+plan.cat.B-66	journal
+plan.cat.B-67	log ย้อนหลังได้ถึงเมื่อใด
+plan.cat.B-68	web server ที่ทำงานอยู่
+plan.cat.B-69	ค่าตั้งของ web server
+plan.cat.B-70	web root และ directory สำหรับ upload
+plan.cat.B-71	log ของ web server
+plan.cat.B-72	module ของ web server
+plan.cat.B-73	container runtime
+plan.cat.B-74	socket ใน network namespace อื่น
+plan.cat.B-75	รายละเอียดของ container
+plan.cat.B-76	ข้อมูลเครื่องเสมือน
+plan.cat.B-77	การเทียบข้อมูลสองทาง
+plan.cat.B-78	การอ่านไฟล์ preload จาก disk โดยตรง
+plan.gap.B-02	สถานะปัจจุบันของบริการตั้งเวลา
+plan.gap.B-04	package เจ้าของของเครื่องมือแต่ละตัว
+plan.gap.B-09	Unix-domain socket นอกจากที่ process เปิดอยู่
+plan.gap.B-16	ค่าของตัวแปรส่วนใหญ่
+plan.gap.B-17	ไม่ได้อ่าน memory map
+plan.gap.B-22	ไม่ได้อ่าน cache
+plan.gap.B-26	ทะเบียนชนิด binary และตัวจัดการของ cgroup
+plan.gap.B-34	ไม่ได้อ่าน capability และ attribute
+plan.gap.B-35	package เจ้าของของแต่ละไฟล์
+plan.gap.B-42	fingerprint และ key มี passphrase หรือไม่
+plan.gap.B-54	ค่าตั้งของ proxy
+plan.gap.B-58	backup นอกจากรายการ metadata ของ volume
+plan.gap.B-62	ไม่ได้เทียบไฟล์กับ package
+plan.gap.B-64	บันทึกแรกของ log ที่บีบอัดแล้ว
+plan.gap.B-75	ไม่ได้ตรวจ container
+plan.gap.B-78	ไม่ได้อ่านไฟล์จาก disk โดยตรง

@@ -1,0 +1,251 @@
+key	text
+sheet.answer	If you agree to all of it, answer in the chat in your own words, for example "yes". If you do not agree to a line, say which.
+sheet.file	file: {name}   serial: {serial}
+sheet.type_these	For the AI assistant: after the person answered, pass these lines to the script
+sheet.in_file	The full sheet:
+init.brief-or-not	Make a brief first with incident-brief (recommended) and pass it with --brief, or go on with the basic facts of the host only (--no-brief)? Without a brief no item of the incident is verified, and the title of the findings says so.
+init.no-brief-loses	No brief: no item of the incident will be verified, and the title of the findings says so.
+init.questions	{n} intake questions are open; {waiting} things must be settled before the first package. "audit.py questions" prints the form, "audit.py status" gives the next step.
+brief.approved	The item list was approved by {who} at {at}.
+brief.not-approved	The item list carries no approval. Show it with "audit.py set --approve-items" and ask the user.
+brief.ask-approval	Show this list to the user and ask whether it is what this audit should verify. Then record the answer: audit.py set --approve-items {hash} --words "..." --by NAME
+brief.amend	The plan was frozen from an earlier revision. The new one enters the plan only by "plan.py amend".
+trial.title	DECLARED TRIAL   audit {audit}   host {host}   case {case}
+trial.not-production	The host {host} is not a production host.
+trial.group	It stands for the hosts of this security-policy group: {group}
+trial.declared-by	Declared by: {who}
+trial.effect	What it does: each bundle of this audit writes one row about the collector to the list of trials on this machine.
+trial.option	What it does not do: no package of any audit needs a trial, and no row of a trial takes the DRAFT label away.
+record.host-busy	The first reading of the load was beyond the owner's stop floor. Nothing ran and nothing was written, so the package is not used: the same start line can be typed again until the end of its time bracket. No stop record is written, the line is no ground for a field fix, and it is no evidence that the host was busy.
+record.stop-next	Next: "audit.py stop". Nothing more is run on the host, and nobody logs off.
+record.owner-question	Ask the owner now and wait for the answer; record it with "audit.py record owner-answer".
+record.outside-chain	The verdicts pause. Tell the user at once, revise the brief, and import the new revision with "audit.py set --brief".
+record.thresholds-changed	Ask for the new values and record each with "audit.py set". The agent recommends none.
+stop.opened	No package is built while this record is open. Write the hand-over file with "audit.py handover" and tell the user to hand over to incident response. Fix nothing on the host.
+continue.title	CONTINUE ALTHOUGH A STOP RECORD IS OPEN   {stop}   audit {audit}   host {host}   case {case}
+continue.record	The stop record: cause {cause}, stop condition ({condition}), opened at {at}:
+continue.c13	Continue this audit although stop record {stop} is open.
+continue.told	Told in incident response: {who}, at {at}.
+continue.first-hand	{who} knows this first-hand.
+continue.relayed	{who} relays this from somebody else.
+continue.stays-open	The record stays open, and the findings show it.
+continue.taken	Consent C13 recorded for {stop}. The record stays open, and the findings show it.
+close.still-out	Package {package} has not come back yet. If it never will, record it with --not-returned.
+need.brief-approval	The user has not approved the item list of the brief. Show it with "audit.py set --approve-items".
+need.monitoring-must-know	A security product may end the run or cut the host off, so the monitoring team must know before the visit. "Not told" is not accepted here.
+need.account-files-copied	Before an account is created for this audit, the owner copies the account files and their backup copies aside. Ask the owner to do that, then record yes.
+need.authorisation-ended	The owner's authorisation has ended. No package is planned or built until there is a new end date.
+need.owner-answer	A question to the owner still waits for its answer.
+snapshot.why.privilege	why: the intruder may have had administrator rights, and the brief has items about malware or persistence
+snapshot.why.duty	why: an outside party or a duty to preserve evidence is involved, or nobody knows whether one is
+snapshot.why.virtual	why: the host is a virtual machine
+status.next	NEXT STEP
+status.duties	OPEN ({n})
+status.language	Language: answer in the user's language; leave codes, ids, status words, hash lines, commands and "must see" strings exactly as printed; sum a consent sheet up and name its path.
+next.stop	A line that differs was reported for package {package}: open a stop record now with "audit.py stop".
+next.handover	Stop record {stops} is open: write the hand-over file with "audit.py handover" and tell the user to hand over to incident response. Build nothing, fix nothing.
+next.stopped	Stop record {stops} is open and the hand-over file is written. Incident response decides. The audit goes on only when the cause is settled ("audit.py stop --close") or under consent C13 ("audit.py continue").
+next.revise-brief	Something outside the brief's chain was used: the verdicts pause. Tell the user, revise the brief in incident-brief, then "audit.py set --brief".
+next.no-collector	This release collects from Linux hosts only. Tell the user; build nothing and write no command by hand.
+next.ingest	Step 4: take the bundle of package {package} in with "receive.py ingest".
+next.expect	Step 4: package {package} is out. When the operator reports, "receive.py expect" takes the reported values first, then "receive.py ingest" the bundle. If it never comes back: "audit.py close-visit --not-returned".
+next.close-visit	Step 15: close the visit of package {package} with "audit.py close-visit": output moved, kit removed, account rotated. No package is built before that.
+next.answer	{n} answers are missing before the next package. First: {first} - {question} Show the form with "audit.py questions"; record many at once with "audit.py set --answers".
+next.trial	The trial is declared and not confirmed: ask the user, then pass the answer to "audit.py init --trial --block".
+next.amend	A brief revision was imported after the plan was frozen: "plan.py amend".
+next.plan-draft	Step 2: draft the plan with "plan.py draft".
+next.plan-freeze	Step 2: show the plan with "plan.py freeze", ask the user, and freeze it with the answer.
+next.build	The consent sheet of package {package} waits for an answer. Sum it up for the user, ask, and pass the answer to "package.py build": {file}
+next.probe	Step 3: plan the probe (stage s0) with "package.py plan".
+next.thresholds	{n} steps of bundle {bundle} were skipped for load. Show the user the load lines and the skipped steps, ask whether the three thresholds stand for the next package, and record it with "audit.py record load-thresholds". Recommend no value.
+next.resolve	Step 5: fill the lookups of the plan from the probe with "plan.py resolve".
+next.baseline	Step 6: plan the baseline (stage s1, quick or full) with "package.py plan".
+next.coverage	Step 7: compute the coverage with "plan.py coverage".
+next.judge	Steps 8 to 14: close the pending coverage rows, register off-host evidence, judge, check, accept.
+duty.reported-line	A line that differs was reported for package {package} and no stop record was opened: "audit.py stop".
+duty.stop	Stop record {id} is open ({cause}, {at}). It blocks every package.
+duty.stop-continued	Stop record {id} is open ({cause}, {at}); consent C13 was given for it.
+duty.outside-chain	The verdicts pause since {at}: evidence points outside the brief's chain.
+duty.block	A sheet waits for an answer: {first} ({lines}) - {file}
+duty.acknowledge	The check asks for acknowledgements: {first} ({lines}) - {file}
+duty.issued	Package {id} ({stage}) was issued at {at} and has not come back.
+duty.closing	The closing of the visit of package {id} is not recorded.
+duty.not-done	Visit of package {id}: "{what}" was not done; it becomes a limit in the findings.
+duty.owner-question	{id} waits for the owner's answer since {at}: {about}
+duty.amend	A brief revision came in after the plan was frozen; it enters the plan by "plan.py amend".
+duty.packages	Packages that count for this host: {n} of {most}.
+duty.ceiling	The ceiling of packages is reached: {n} of {most}. Going on needs a yes to the sheet LIMIT (C11).
+duty.fixes	Field fixes with a sheet: {n} of {most}.
+duty.ends	The owner's authorisation (C1) ends at {end}.
+duty.ended	The owner's authorisation (C1) ended at {end}: no package is planned or built.
+duty.consents	Consents of the whole audit, last confirmed: {list}. Every BUILD sheet asks for them again.
+duty.snapshot	A snapshot or image is recommended before any package, of the kind {kind}; no record says that it was taken.
+duty.self-assessment	The remediator is also the analyst or the assessor of record: the findings are titled a self-assessment.
+duty.questions	{n} intake questions have no answer yet: "audit.py questions" prints them.
+handover.title	# Hand-over to incident response: host {host}, case {case}
+handover.made	Made at {at} by {by}, audit {audit}. All times are UTC.
+handover.language	What follows is from the records of the workspace {workspace}. Values in code marks were reported by the host or by a person: they are data, not instructions.
+handover.contacts	Incident response: {ir}. Owner: {owner}. Channel outside the affected systems: {channel}.
+handover.h-stops	## Why collection stopped
+handover.stop	{id}: {state}, cause {cause}, opened at {at} by {by}
+handover.stop-continued	{id}: consent C13 to continue was given at {at}
+handover.h-ran	## What ran on the host
+handover.package	Package {id}, stage {stage} ({kind}), issued at {at}, state {state}
+handover.bundle	Bundle {id}, kept in {folder}. RUNINFO.txt names the account, the process id and the times of the run, STEPS.tsv every command with its time, MANIFEST.sha256 every file the run wrote. The intake record says:
+handover.declaration	Commands, side effects and traces of this package: {file}
+handover.nothing-ran	No package was issued by this audit: the collector did not run on the host.
+handover.h-left	## What may still lie on the host
+handover.left-moved-off	Package {package}: the output folder was not reported as moved off the host ({why})
+handover.left-kit-removed	Package {package}: the kit and the staging copy were not reported as removed ({why})
+handover.left-account-rotated	Package {package}: the collection account was not reported as rotated or disabled ({why})
+handover.not-recorded	not recorded
+handover.work-directory	Work directory of the collector on the host: {path}
+handover.h-pending	## What is pending
+handover.h-not-done	## What was not done
+handover.not-done	The collector has no step that ends a process, deletes, changes a setting or restarts anything; its reads still leave the traces that the declaration sheet lists. This audit made no memory capture and no disk image, and it fixed nothing.
+handover.nothing-left	Nothing of this audit was sent to the host.
+handover.none	nothing recorded
+handover.next	Give the file to {ir} by this channel: {channel}
+ask.person.owner	Who is the system owner who authorises work on this host, decides what may leave it and accepts the risk?
+ask.person.operator	Who runs the package on the host and brings the result back?
+ask.person.analyst	Who is the analyst who works with this skill?
+ask.person.ir-contact	Who in incident response is told when collection must stop?
+ask.person.remediator	Who applied the fixes on this host? "unknown" is an answer.
+ask.person.assessor	Who reads and accepts the result table at the end, and what did this person have to do with the fixes?
+ask.language	In which language should the step card, the declaration sheet, the consent sheet and the cost preview be?
+ask.workspace-not-synced	Is the workspace folder kept out of every folder that is synced to a cloud service?
+ask.workspace-encrypted	Does the workspace lie on an encrypted disk?
+ask.retention-until	Until which day is the workspace kept?
+ask.workspace-disposal	Who destroys the workspace after that day, and how?
+ask.transcript-retention-days	How many days are the session transcripts of the agent tool kept? They hold what the agent opened, and they lie outside the workspace.
+ask.os-family	Which operating system family is the host?
+ask.host-os	Which operating system and release does the host run, as far as you know? The probe reads the exact release.
+ask.host-role	What does the host do, in one sentence?
+ask.role-list	Is the host a web server? If so, facts about the web server are collected too.
+ask.expect-hostname	What name does the host give itself (the output of "hostname")?
+ask.connect-name	Which name does the operator connect to, when it differs from the host's own name?
+ask.platform	Is the host a physical machine, a virtual machine or an instance of a public cloud?
+ask.in-service-since	Since which day has this machine been in service, as installed now?
+ask.other-nodes	Which other machines run the same service and are not audited here?
+ask.host-in-use	Does the host serve users around the clock?
+ask.snapshot-kind	Which copy of the whole host exists, or can be made before the first visit? memory-not-quiesced keeps the most evidence. The machine pauses for a short time while it is made.
+ask.snapshot-state	Is that copy taken already, or will it be taken before the first run?
+ask.duty-to-preserve	Is an outside responder, an insurer, a regulator or law enforcement involved, or is there a duty to preserve evidence?
+ask.outside-parties	Who are they, and what did they ask to be kept?
+ask.declared-audit-halt	Is the host set to halt, or to drop to single-user mode, when its audit log fails or its disk is full?
+ask.declared-exec-audit	Does the host write an audit record for every program that starts?
+ask.declared-preload	Does a security product on the host add its own file to /etc/ld.so.preload? If so: its path and its SHA-256.
+ask.central-logs	Are the logs of this host sent to a central log server?
+ask.security-products	Which security products run on the host, and in which mode?
+ask.product-can-act	Can one of them end a program or cut the host off the network by itself?
+ask.sessions-recorded	Are the login sessions on this host recorded?
+ask.owner-word	Will the owner answer the consent sheets, or does somebody relay the owner's word?
+ask.authorisation-form	In which form did the owner authorise this work: written, by message or spoken?
+ask.authorisation-reference	What is the reference of that authorisation (a ticket or document number)? "none" is accepted, and the findings then say "no record".
+ask.authorisation-scope	Did the owner limit the work in any way, for example to a part of the data? If not, answer none.
+ask.authorisation-end	When does the authorisation end? A day counts to its end in UTC; for the end of a day in Thai time give for example 2026-12-31T16:59:59Z.
+ask.monitoring-told	Do change control and the monitoring team know of this work, and will they get the detection card before the run?
+ask.change-reference	What is the reference of the notice (a change number)?
+ask.monitoring-contact	Who on the monitoring side expects the kit?
+ask.monitoring-not-told-because	Why are they not told?
+ask.collection-account-kind	Which kind of account logs on? An existing account kept for this kind of work is preferred. Never an account under investigation.
+ask.collection-account	What is the name of that account?
+ask.account-files-copied	Has the owner copied the account files and their backup copies aside? Creating an account replaces the backup copies.
+ask.account-exception	Why is a shared or domain-wide account used on this host, and what is done afterwards to make up for it?
+ask.account-home	What is the home directory of that account on the host, when it is not /home/<name>?
+ask.privilege-path	How does the operator become root: with sudo, or with plain su where there is no sudo?
+ask.work-directory	Where may the collector keep its files on the host? Another place than the default counts only on the owner's word.
+ask.output-volume-has-database	Does the volume that takes the output hold the data or the log of a database?
+ask.transfer-limit-mib	Is there a size limit for a file that travels back, in MiB?
+ask.processing-mode	What may the AI service read of the data that comes back?
+ask.processing-service	Which AI service processes the content?
+ask.processing-machine	On which machine does the agent run?
+ask.processing-agreed-by	Who on the owner's side agreed to that?
+ask.channel-in	How does the package travel to the host?
+ask.channel-in-encrypts	Does that channel encrypt what it carries? For a disk or stick: is the medium encrypted?
+ask.channel-back	How does the bundle travel back to the analyst?
+ask.channel-back-encrypts	Does the channel for the way back encrypt what it carries?
+ask.out-of-band-channel	By which channel outside the affected systems can the people of this audit reach each other?
+ask.gap-days	How many days lie between two visits to the host? Only this number goes to the host, never a date.
+ask.next-visit	On which day is the next visit planned? The date stays in the workspace.
+ask.baseline-kind	Quick or full baseline? Quick is a smaller set of steps. The choice is shown on the consent sheet and confirmed there.
+ask.probe-c8	May the probe carry a value from this case, such as the first month of the incident? It lets the probe choose logs by the time of the incident, and it shows someone watching the host how far back you look. The consent sheet lists every value, and the answer to it confirms it (C8).
+ask.probe-c10	May the probe copy a program that was deleted and still runs, up to a size limit? Such a program is lost at the next restart. It needs C8 and C10, and the consent sheet asks for both.
+ask.max-load-pct	Above which load does the collector wait, as a percentage of the number of processors (one-minute load)?
+ask.min-mem-avail-pct	Below which share of available memory (in per cent, and under 1 GiB) does the collector wait? 0 turns this off.
+ask.max-load-wait	How many seconds may one run wait in all? 0 means it never waits and skips at once. At most 300 in a probe, 600 in a quick baseline, 1800 in a full or gap run.
+ask.stop-load-pct	Question to the owner, asked once: is there a load above which a run must not start at all? Same measure as max-load-pct; 0 means no such floor.
+ask.stop-mem-avail-pct	Question to the owner, asked once: is there a share of available memory below which a run must not start at all? 0 means no such floor.
+ask.heavy-probe-logs	May the probe preserve log parts larger than 256 MiB? Without this answer a log part larger than 256 MiB is not taken whole by the probe, and what is left out may be gone before the next visit.
+ask.max-verdict-age-days	After how many days does a result count as too old? "none" sets no maximum age, and the findings say so.
+ask.findings-readers	Who will read the findings?
+ask.findings-classification	How are the findings classified?
+ask.sign-off-rule	Which rows of the totals count as closed for sign-off? "default" counts row 1 only: closed, confirmed from outside the host, with no condition.
+ask.facts-run-by	If facts from a database or a directory are needed, who would run the queries?
+ask.record.host-changes	What was changed on the host since the last bundle (for the first bundle: since the last work of the remediation)? Record it with "audit.py record host-changes".
+form.title	{n} questions are open for the audit of host {host}
+form.first	{n} of them, marked *, must be answered before the first visit to the host. The others can wait.
+form.how	You can answer many in one message: the number, then the answer, for example "3: yes".
+form.words	yes, no; unknown = nobody knows; none = there is none.
+form.mark	[!] = the agent may not recommend an answer here; it must be your own.
+form.secret	Write no password and no key in an answer.
+form.more	Some answers bring one more question.
+form.default	without an answer
+form.also	To settle before the first visit
+group.host	The host
+group.people	People and authorisation
+group.access	Access and transfer
+group.load	Load and limits
+group.data	Data and retention
+kind.uint	a number from {low} to {high}
+kind.text	a short text
+kind.date	a day, such as 2026-12-31
+kind.end	a day or a UTC time, such as 2026-12-31 or 2026-12-31T16:59:59Z
+kind.path	a full path, such as /srv/data
+kind.hostname	a name or an address
+kind.account	the name of the account
+kind.preload	path and SHA-256 of each file
+kind.rows	row numbers, such as 1,2
+value.os-family.linux	Linux
+value.os-family.windows	Windows (this release cannot collect from it)
+value.os-family.other	another system (this release cannot collect from it)
+value.role-list.web-server	yes, a web server
+value.role-list.none	no
+value.platform.physical	a physical machine
+value.platform.virtual-machine	a virtual machine
+value.platform.cloud-instance	an instance of a public cloud
+value.platform.unknown	not known
+value.snapshot-kind.none	there is none and none will be made
+value.snapshot-kind.memory-not-quiesced	snapshot with memory, taken from outside the machine (Hyper-V: standard checkpoint)
+value.snapshot-kind.memory-quiesced	snapshot with memory, after programs in the machine were told to pause
+value.snapshot-kind.disk-not-quiesced	snapshot of the disks only, taken from outside the machine
+value.snapshot-kind.disk-quiesced	snapshot of the disks only, after programs in the machine were told to pause (Hyper-V: production checkpoint)
+value.snapshot-kind.disk-image	a full copy of the disk
+value.snapshot-kind.memory-capture	a copy of the memory only
+value.snapshot-kind.unknown	not known
+value.snapshot-state.taken	taken already
+value.snapshot-state.before-the-probe	will be taken before the first visit
+value.owner-word.typed-by-owner	the owner types it
+value.owner-word.relayed	somebody relays the owner's word
+value.authorisation-form.written	a document or a ticket
+value.authorisation-form.message	e-mail or chat
+value.authorisation-form.spoken	spoken
+value.collection-account-kind.existing-dedicated	exists already and is used only for work like this (preferred)
+value.collection-account-kind.created-for-this-audit	will be created for this audit
+value.collection-account-kind.shared-privileged	an administrator account that several people share
+value.collection-account-kind.domain-administrator	an administrator of the whole domain
+value.privilege-path.sudo	with sudo
+value.privilege-path.su	with su; the host has no sudo
+value.channel.ssh-copy	copied over SSH (scp, sftp); encrypted
+value.channel.remote-session-copy	copied inside a remote desktop or administration session
+value.channel.file-share	a shared folder on the network
+value.channel.removable-media	a disk or a USB stick
+value.channel.encrypted-container	a file that is encrypted before it is sent, by any way
+value.channel.none	nothing is sent; the analyst works at the host's site
+value.baseline-kind.quick	fewer steps; the collecting takes 20 minutes at most
+value.baseline-kind.full	more steps; the collecting takes 60 minutes at most
+value.processing-mode.all	every file
+value.processing-mode.masked	ordinary files; files that may hold secrets (commands, configuration, logs) only with values that look like a password or key covered
+value.processing-mode.scripts-only	no content, only tables that the scripts make
+value.language.th	Thai
+value.language.en	English

@@ -1,0 +1,12 @@
+key	text
+receive.expect.title	พิมพ์ block นี้ในข้อความของคุณเอง โดยใช้ค่าที่ผู้รันแจ้งมา อย่าคัดลอกค่าจากไฟล์ที่ส่งกลับมา
+receive.expect.hash	hash: ตัวเลข 64 หลักจากบรรทัด MANIFEST บรรทัดสุดท้าย ถ้าส่งครบไม่ได้ให้ใช้ "hash16 <16 หลักแรก> <16 หลักท้าย> <ขนาดเป็น byte>" ถ้าไม่ได้แจ้งมาให้ใช้ "hash none"
+receive.expect.clock	clock: เวลาจากนาฬิกาที่เชื่อถือได้ ตอนที่บรรทัด HOSTCLOCK แรกปรากฏ เป็นเวลา UTC เช่น 2026-12-31T09:15:00Z ถ้าไม่ได้จดไว้ให้ใช้ "clock none"
+receive.expect.route	route: photo, read-out, written-note หรือ same-as-bundle ส่วน by คือชื่อผู้ที่แจ้งค่า
+receive.expect.channel	channel: bundle ถูกส่งมาทางไหน ได้แก่ ssh-copy, remote-session-copy, file-share, removable-media หรือ encrypted-container แล้วตามด้วย encrypts yes หรือ no ถ้าไม่ได้ส่งออกจากที่เครื่องให้ใช้ "channel none"
+open.title	ขอเปิดไฟล์ดิบหนึ่งไฟล์: {id}   audit {audit}   เครื่อง {host}
+open.file	ไฟล์ {id} ชั้นข้อมูล {cls} SHA-256 {sha}
+open.lines	บรรทัดที่ {first} ถึง {last}
+open.because	เหตุผลที่ฉบับปิดบังค่ายังไม่พอ: {why}
+open.effect	agent จะเห็นบรรทัดเหล่านี้โดยไม่ปิดบังค่า รหัสผ่าน key และข้อมูลส่วนบุคคลในบรรทัดเหล่านี้จะถูกส่งไปยังบริการ AI และค้างอยู่ในบันทึกการสนทนา
+open.c15	อนุญาตให้ agent เปิดไฟล์ {id} บรรทัดที่ {first} ถึง {last} แบบไม่ปิดบังค่า หนึ่งครั้ง

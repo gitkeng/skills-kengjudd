@@ -1,0 +1,239 @@
+key	text
+plan.cat.B-05.win	audit policy (what the Security log records)
+plan.cat.B-08.win	current TCP connections with the program behind them
+plan.cat.B-09.win	named pipes and raw sockets
+plan.cat.B-11.win	logon events: Security log and Remote Desktop
+plan.cat.B-14.win	program file of each process, with hash and version
+plan.cat.B-15.win	processes whose program file is not there
+plan.cat.B-16.win	environment of processes
+plan.cat.B-19.win	drivers and whether they run
+plan.cat.B-20.win	volumes and mapped drives
+plan.cat.B-23.win	temporary, public and download folders
+plan.cat.B-24.win	kernel messages
+plan.cat.B-25.win	tracing sessions
+plan.cat.B-26.win	exploit-protection settings
+plan.cat.B-27.win	Windows Firewall as it runs: profiles and rules
+plan.cat.B-28.win	network address translation and port proxies
+plan.cat.B-29.win	firewall rules as they are stored, local and from policy
+plan.cat.B-30.win	state of the firewall profiles and their services
+plan.cat.B-32.win	owner, rights, times and hash of named files
+plan.cat.B-33.win	files that raise rights by themselves
+plan.cat.B-34.win	alternate data streams
+plan.cat.B-35.win	system program folders as a whole
+plan.cat.B-38.win	local accounts and groups
+plan.cat.B-39.win	age of local passwords, and accounts that are disabled
+plan.cat.B-40.win	administrative rights: group members and UAC settings
+plan.cat.B-41.win	SSH keys that are accepted (where OpenSSH is installed)
+plan.cat.B-42.win	private keys and credential stores
+plan.cat.B-43.win	remote access: Remote Desktop, WinRM, SMB, SSH server
+plan.cat.B-44.win	logon security packages (LSA) and credential protection
+plan.cat.B-45.win	PowerShell command histories
+plan.cat.B-46.win	scheduled tasks
+plan.cat.B-47.win	services
+plan.cat.B-48.win	programs that start at logon (Run keys and Startup folders)
+plan.cat.B-49.win	WMI event subscriptions
+plan.cat.B-50.win	logon shell, Winlogon and command-processor settings
+plan.cat.B-51.win	libraries loaded into every program (AppInit, AppCert)
+plan.cat.B-52.win	drivers that are installed
+plan.cat.B-53.win	other hooks: debuggers of programs, print monitors, netsh helpers, time providers, logon-screen programs
+plan.cat.B-54.win	hosts file, shared folders and trusted root certificates
+plan.cat.B-55.win	Microsoft Defender and other antivirus: state, exclusions, detections
+plan.cat.B-56.win	logging settings: PowerShell logging, command lines in process events, forwarding
+plan.cat.B-57.win	logon policy and time settings
+plan.cat.B-58.win	shadow copies
+plan.cat.B-59.win	pending restart
+plan.cat.B-60.win	Windows updates and installed programs
+plan.cat.B-61.win	when updates were installed
+plan.cat.B-62.win	check of system files against Windows
+plan.cat.B-63.win	list of event logs
+plan.cat.B-65.win	event logs: accounts, services, tasks, cleared logs
+plan.cat.B-66.win	PowerShell script records
+plan.cat.B-68.win	running IIS worker processes and what they started
+plan.cat.B-69.win	IIS settings: sites, pools, bindings, and what each web.config loads
+plan.cat.B-70.win	web roots of IIS: scripts and programs with their hash
+plan.cat.B-71.win	IIS logs: the files, and which pages were asked for, how often and from where
+plan.cat.B-72.win	IIS modules, filters and handlers
+plan.cat.B-78.win	raw-disk read
+plan.gap.B-04.win	programs of the host the collector relied on are not compared
+plan.gap.B-05.win	what a domain policy will set at its next refresh
+plan.gap.B-09.win	named pipes and raw sockets are not read
+plan.gap.B-14.win	digital signatures; the file of a protected process
+plan.gap.B-16.win	the environment of processes is not read
+plan.gap.B-18.win	open files are not read
+plan.gap.B-20.win	mapped drives of other users
+plan.gap.B-24.win	not read as such; the System log holds part of it
+plan.gap.B-25.win	tracing sessions are not read
+plan.gap.B-26.win	exploit-protection settings are not read
+plan.gap.B-28.win	only port proxies are read
+plan.gap.B-33.win	no such search is made
+plan.gap.B-34.win	alternate data streams are not read
+plan.gap.B-35.win	only files changed in the window are listed, in a full baseline
+plan.gap.B-36.win	not looked for; the collector refuses a folder that exists
+plan.gap.B-37.win	the volume serial only
+plan.gap.B-40.win	user rights assignments of the security policy
+plan.gap.B-42.win	private keys and credential stores are not listed
+plan.gap.B-43.win	listeners of WinRM in detail
+plan.gap.B-48.win	start-up keys of users who were not logged on
+plan.gap.B-54.win	share permissions and proxy settings
+plan.gap.B-55.win	settings of products other than Microsoft Defender
+plan.gap.B-58.win	asked for only where the shadow-copy service runs already
+plan.gap.B-60.win	programs installed for one user only
+plan.gap.B-61.win	removals and failed installations
+plan.gap.B-62.win	system files are not compared with Windows' own copies
+plan.gap.B-64.win	archived logs are listed and not read
+plan.gap.B-65.win	events outside the listed ids; whole logs come only with a probe
+plan.gap.B-66.win	empty where PowerShell script logging is off
+plan.gap.B-73.win	container runtimes are not examined
+plan.gap.B-74.win	sockets inside containers are not read
+plan.say.exposure-blocked.r1.win	the firewall service starts by itself, so the stored rules are in force after a restart
+plan.say.service-off.c1.win	{unit} is disabled, and no other service or task starts it
+plan.say.file-permission.c1.win	the owner and the access rights of {path} and of what lies in it give {account} no right to write
+plan.say.cred-local-pw.c2.win	{account} has a password, or is disabled (the password itself is never read)
+plan.say.cred-local-pw.e1.win	no logon session of {account} is older than the day of the change
+plan.say.acct-closed.c1.win	{account} is gone or disabled
+plan.say.acct-closed.c3.win	no service, task or start-up entry runs as {account}
+plan.say.acct-closed.e1.win	no logon session of {account} is left
+plan.say.acct-restricted.c1.win	{account} is no member of the group Administrators
+plan.say.persist-ssh-key.e1.win	the settings of the SSH server name no other key file, key program, certificate authority, Match block or included file
+plan.say.persist-ssh-key.e7.win	no logon session of {account} is older than the last change of its key file
+plan.say.persist-job.c1.win	no scheduled task has the name {job}
+plan.say.persist-unit.c1.win	no service has the name {unit}
+plan.say.persist-unit.e1.win	the service {unit} does not run
+plan.say.persist-module.c1.win	no driver has the name {module}
+plan.say.persist-module.c2.win	the file of {module} is gone
+plan.say.persist-module.e1.win	the driver {module} does not run
+plan.say.logging-host.c4.win	each of these logs is large enough to hold as many days as the organisation's own rule asks, by the times of its oldest and newest record
+plan.say.logging-host.r1.win	no policy turns these logs off or makes them smaller
+plan.say.trust-host.c1.win	no shared folder, accepted key or hosts entry of this host names the other side ({origin} to {target})
+plan.say.trust-host.r1.win	no service or task joins the two again at start-up
+plan.say.h-05.c1.win	which events the audit policy records
+plan.say.h-08.e2.win	the processes whose program file is not there
+next.no-collector.win	This release has no collector for this host. Tell the user; build nothing and write no command by hand.
+ask.declared-audit-halt.win	Is the host set to stop when it cannot write its Security log (CrashOnAuditFail)?
+ask.declared-exec-audit.win	Does the host record every program start in its Security log (event 4688)?
+ask.account-home.win	What is the profile folder of that account on the host, when it is not C:\Users\<name>?
+kind.path.win	a full path, such as C:\Data
+ask.privilege-path.win	Can the operator open PowerShell as administrator on the host? The answer is then elevated.
+value.privilege-path.elevated	in a PowerShell window opened as administrator
+card.access.elevated	Log on as {account} ({kind}), then open PowerShell as administrator. Never use an account under investigation.
+card.back.busy.win	The host is busy: the collector waits by itself and prints WAIT load. It waits at most {wait} s in all, then skips the step. At the end report {skipped}
+pk.rights.elevated	an administrator's PowerShell window, after a logon as {account}
+pk.c3.path-elevated	Administrator rights through a PowerShell window opened as administrator. Never an account under investigation.
+pk.c2.no-records.win	The owner says this host does not record program starts. The collector itself starts very few programs.
+pk.c2.records-unknown.win	It is not known whether this host records every program start. If it does, expect a record for each program the collector starts; there are very few.
+pk.c2.halts.win	This host stops when it cannot write its Security log. The run adds records to that log. This line confirms that risk.
+pk.c5.win	Write the output to {path}, on a volume of the system.
+pk.c5.not-read.win	Free space: the collector checks it before it writes, and refuses when there is less than twice the caps and 200 MiB.
+pk.c5.may-refuse.win	If this host stops when it cannot write its Security log, the collector refuses on the day unless the owner declared it.
+pk.c5.image.win	Writing reuses free disk space and file records that a later image could otherwise recover.
+pk.c5.stream-offered.win	The archive stands beside the folder on the host until both are removed.
+pk.time.most.win	at most {total} s ({minutes} minutes) = wall clock {wall} + closing
+pk.starts.sum.win	at most {total}, besides PowerShell itself: auditpol once. Everything else is read inside PowerShell.
+pk.starts.budget.win	A probe also starts wevtutil once for each event log it copies.
+pk.preserve.win	at most {parts} event logs, each copied whole by wevtutil; at most {mib} MiB
+pk.preserve.order.win	order: Security first, then the logs this run writes into, then the others. The run prints which logs were left out, and the findings say so.
+pk.reads.win	not measured; most of it is registry and system lists, no whole disk is read
+pk.reads.cache.win	A full baseline also walks the system, program and profile folders for files that changed in the window.
+pk.writes.copy.win	While the result is brought back there is one more copy of the archive in the operator's folder.
+pk.gate.later.win	Steps that can wait: {steps}. The others always run.
+pk.gate.probe.win	Steps that can wait: {steps}. The rest of the probe always runs.
+pk.gate.when.win	Before such a step it waits when the processors are more than {pct} % busy, or when available memory is below {mem} % and below 1 GiB.
+pk.gate.when-load.win	Before such a step it waits when the processors are more than {pct} % busy.
+pk.gate.waits.win	It waits at most {all} s in all, inside the wall clock. A step that still cannot start is recorded as skipped (load).
+pk.gate.again.win	A skipped step is not tried again in this run.
+pk.priority.win	The collector lowers its own CPU priority before it reads. That is a courtesy and no control.
+pk.priority.limits.win	A lower priority helps other programs only while the processors are full.
+pk.heavy.full.win	This set walks the folders of the system, of programs and of profiles for files changed in the window.
+pk.heavy.logs-no.win	max-log-kib={kib}: an event log larger than that is not copied; its listed events are read all the same.
+pk.traces.win	traces: logon records; access times of files; the staging folder and the work folder; PowerShell's own events. The full list is on the declaration sheet.
+effect.writes-into-log.win	the logon, PowerShell and WMI add lines to event logs ({templates})
+effect.opens-processes.win	reads the list of processes with their command lines ({templates})
+decl.detect.account.win	account: {account}, in a PowerShell window opened as administrator
+decl.detect.alerts.win	alerts to expect: powershell.exe running a script from a new folder with -ExecutionPolicy RemoteSigned; many WMI and registry reads; reads of all command lines; auditpol /get; wevtutil epl of whole logs; reads of the Security log; an archive being built
+decl.detect.files.win	SHA-256 of every file of the package. The executable one is kit/lha-collect.ps1.
+decl.expires.1.win	the memory of processes
+decl.expires.2.win	the environment of processes
+decl.expires.3.win	network connections that ended before the run
+decl.expires.4.win	named pipes and raw sockets
+decl.expires.5.win	the content of files in temporary folders: listed only
+decl.expires.6.win	files a process holds open
+decl.expires.7.win	modules a process has loaded, injected code included
+decl.expires.8.win	tracing sessions
+decl.expires.9.win	Kerberos tickets and other logon secrets in memory: never read
+decl.expires.10.win	events already overwritten in a full log
+pv.around.win	A step that says "built in" is read inside PowerShell and starts no program. The collector checks the free space before it writes.
+pv.sets.win	This kit names no sets of files.
+pv.own.win	The collector starts no other command.
+wc.window	Open Windows PowerShell with "Run as administrator" (the 64-bit one, not PowerShell 7 and not ISE). All host lines are typed there. First line:
+wc.window.message	An error in red after this line: report it, and go on.
+wc.own.do	On your own machine, in the package folder, before you copy, compare the check value:
+wc.own.see	the check value printed above
+wc.own.go	it is the same; if not, stop and tell the auditor
+wc.staging.do	On the host: make the staging folder.
+wc.staging.own	On your own machine, in the package folder: copy.
+wc.staging.other	Copy kit, spec, ticket and SHA256SUMS by {channel} into {folder}
+wc.staging.go	all four are there; an error that the folder exists: stop
+wc.work.first	On the host: make the work folder, for administrators only.
+wc.work.later	On the host: the work folder of the earlier visit. Only if the first line prints False, type the other three.
+wc.work.copy	Copy the package in and remove the staging folder.
+wc.work.see	"Successfully processed 1 files" after each icacls line, no error in red
+wc.work.go	all lines are typed; an error in red: stop and send the screen. Never open {work} in File Explorer: Windows would let your account in and the run refuses to start
+wc.verify.do	On the host: check again.
+wc.verify.see	the check value of step {step}, then {total} lines that each end in OK
+wc.verify.go	all of it is so; if not, the copy is damaged: stop
+wc.start.go	you see GATE lines; FAILED: see the back
+wc.gates.do	Compare the GATE lines with the table on the back. The run goes on by itself.
+wc.gates.see	every line that has a given value shows it
+wc.end.see	a second HOSTCLOCK line, a line MANIFEST with a hash, and a line ARCHIVE
+wc.end.send	the whole line MANIFEST, and the line skipped (load):. Copy or photograph the screen before you close this window
+wc.end.go	there is no FAILED: or INCOMPLETE:
+wc.back.do	Bring the result back. On the host, copy the archive into a folder of your own:
+wc.back.other	Bring {file} from {folder} to your own machine by {channel}, then type there:
+wc.back.stay	No file leaves the host. Photograph the screen from the first GATE line to the end.
+wc.close.out	a) After the owner moved or copied {out} to the owner's own storage, remove it:
+wc.close.kit	b) Remove the package and the copy:
+wc.stop	A value differs: press Ctrl-C once, run nothing more, do not log off, send the screen.
+wc.gate.hostname	host= is {hostname} and match=yes; the collector stops by itself when it is not
+wc.gate.elevation	elevated=yes; report the account
+wc.gate.engine	mode=FullLanguage; report version and policy
+wc.gate.audit	halt=no, unless the owner declared it
+wc.gate.inject	every figure is 0; another figure: something is loaded into programs. Send the line at once
+wc.gate.sessions	report the number
+wc.gate.load	report the whole line, compare nothing
+wc.gate.place	others=none
+wc.gate.clock	report the whole line
+wc.failed	FAILED: lines. Nothing was collected unless a GATE clock line stands above. Improvise nothing; send the screen.
+wc.failed.language	PowerShell is restricted on this host (AppLocker or WDAC): the collector cannot run; the hand-typed list is the way
+wc.failed.engine	PowerShell is older than 4.0
+wc.failed.bitness	this is the 32-bit PowerShell; open the 64-bit one and start again
+wc.failed.elevated	the window was not opened as administrator; open it so and start again
+wc.failed.place	the work folder is open to others (opening it in File Explorer does that), or lies elsewhere than the card says
+wc.failed.output	the output folder exists: this package ran before
+wc.failed.ticket	a file of the package does not fit its hash, or the package is past its time
+wc.failed.hostname	the host's name is not that of the ticket: wrong host
+wc.failed.audit	the host stops when it cannot write its Security log, and nobody declared it
+wc.failed.space	too little free space
+wc.failed.busy	beyond the owner's stop floor. Nothing ran; the start line may be typed again later
+wc.policy	"running scripts is disabled" or "not digitally signed": the host's policy forbids it. Change no policy; send the screen.
+wc.blocked	The security product stops the script or cuts the host off: stop, report it, switch nothing off.
+wc.dropped	The remote session drops: the run goes on in it. Log on again with the same account and look at the window. If the window is gone and {out} exists, do not start again; tell the auditor.
+wc.side	A line "side effect:" at the end: a service or driver started while the run went on, by itself or because it was asked. Report it.
+wc.incomplete	INCOMPLETE: the run did not reach its end. Bring the result back as usual and tell the auditor.
+wc.stopping	Ctrl-C ends the run and uses up this package. Do not press it only because the host is busy or the screen is still for some minutes.
+wc.click	Do not click into the window while it runs: selected text halts it. Press Esc once if you did.
+wc.hand.how	Type in a PowerShell window opened as administrator, one line at a time, in order, exactly as printed.
+wc.hand.count	a number above 0
+wc.hand.tag	{tag}
+wc.hand.name	{hostname}; anything else: stop
+wc.hand.clock	a time in UTC; note the clock you trust now
+wc.hand.any	a number; 0 is possible, note it
+wc.hand.last	one hash; photograph it
+wc.trace.staging	The staging folder {folder} and the work folder {work}, until they are removed.
+wc.trace.logon	Logon events of the operator, and session files of Remote Desktop where it is used.
+wc.trace.powershell	Events of PowerShell and WMI in their own logs; where script logging is on, the text of the collector itself.
+wc.trace.security	Records in the Security log for the program starts and reads that the audit policy asks for; older records may be pushed out.
+wc.trace.prefetch	Prefetch, Amcache and similar records of powershell.exe, auditpol.exe and wevtutil.exe.
+wc.trace.times	Access times of the files that are read, where the volume keeps them.
+wc.trace.scanner	A security product may scan, quarantine or report the collector and the files it reads.
+wc.trace.copy	A copy of the archive in {folder}, until it is removed.
+wc.trace.space	After removal the content of these folders lies in free disk space, and a later image can find it.

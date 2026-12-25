@@ -1,0 +1,380 @@
+# Elements of the designs. rule: fact-condition | shipped-pattern | assessor-read; grammar of condition: lha/criteria.py.
+# on_host: yes | no | after-restart (yes only when the host was restarted after the claimed fix, or the intruder's rights are bounded).
+# collect: template and parameters, as in links.tsv. offhost: kinds of off-host record; 'none' = no kind of this version shows it.
+design	el	part	claim	on_host	guard	rule	condition	say	categories	collect	privilege	offhost	paths	threshold	period	role
+vuln-package/1	c1	configured	state	yes	-	fact-condition	packages.version [name={package}] >= {threshold}	vuln-package.c1	B-60	pkg-rpm; rd-fixed set=pkg-dpkg	root	-	package-db,disk	sourced	-	-
+vuln-package/1	e1	effective	state	yes	-	assessor-read	-	vuln-package.e1	B-35,B-60	fs-list set=s-bin; pkg-rpm; rd-fixed set=pkg-dpkg	root	-	package-db,disk	-	-	-
+vuln-package/1	e2	effective	state	yes	-	fact-condition	processes.start [program={program}] > packages.installed [name={package}]	vuln-package.e2	B-12,B-60	ps-short; pkg-rpm	root	-	-	-	-	-
+vuln-package/1	e3	effective	state	yes	-	fact-condition	processes.deleted [program={program}] excludes yes	vuln-package.e3	B-14	ps-links view=links	root	-	-	-	-	-
+vuln-package/1	e4	effective	state	yes	-	assessor-read	-	no-restart-pending	B-59	fs-list set=s-boot; rd-fixed set=k-ident	root	-	-	-	-	-
+vuln-package/1	r1	revert	state	no	-	assessor-read	-	redeploy-fixed	-	-	-	deployment-source,change-log	-	-	-	-
+vuln-appcode/1	c1	configured	state	no	-	assessor-read	-	vuln-appcode.c1	-	-	-	known-good-reference,deployment-source	-	-	-	-
+vuln-appcode/1	e1	effective	state	yes	-	assessor-read	-	started-after-files	B-12,B-32	ps-short; fs-stat path	root	-	-	-	-	-
+vuln-appcode/1	e2	effective	behaviour	no	-	assessor-read	-	vuln-appcode.e2	-	-	-	none	-	-	-	-
+vuln-appcode/1	r1	revert	state	no	-	assessor-read	-	redeploy-fixed	-	-	-	deployment-source,change-log	-	-	-	-
+exposure-blocked/1	c1	configured	state	yes	-	assessor-read	-	exposure-blocked.c1	B-29	rd-access set=c-fw	root	-	stored,running	-	-	-
+exposure-blocked/1	e1	effective	state	yes	-	assessor-read	-	exposure-blocked.e1	B-27	nft-list; ipt-save fam=4; ipt-save fam=6	root	-	stored,running	-	-	-
+exposure-blocked/1	e2	effective	behaviour	no	-	assessor-read	-	exposure-blocked.e2	-	-	-	outside-port-test	-	-	-	-
+exposure-blocked/1	r1	revert	state	yes	-	assessor-read	-	exposure-blocked.r1	B-47	unit-states; rd-persist set=p-systemd	root	-	-	-	-	-
+exposure-blocked/1	r2	revert	state	no	-	assessor-read	-	redeploy	-	-	-	deployment-source,change-log	-	-	-	-
+exposure-removed/1	c1	configured	state	yes	-	assessor-read	-	exposure-removed.c1	B-47,B-48	unit-states; rd-persist set=p-systemd; rd-persist set=p-init	root	-	service-manager,process-table	-	-	-
+exposure-removed/1	e1	effective	state	yes	-	fact-condition	listeners.port [proto={proto}] excludes {port}	exposure-removed.e1	B-06,B-07	sock-listen set=k-tcp; rd-fixed set=k-udp; ps-links view=sock	root	-	service-manager,process-table	-	-	-
+exposure-removed/1	r2	revert	state	no	-	assessor-read	-	redeploy	-	-	-	deployment-source,change-log	-	-	-	-
+exposure-perimeter/1	c1	configured	state	no	-	assessor-read	-	exposure-perimeter.c1	-	-	-	perimeter-ruleset	-	-	-	-
+exposure-perimeter/1	e1	effective	behaviour	no	-	assessor-read	-	exposure-blocked.e2	-	-	-	outside-port-test	-	-	-	-
+exposure-perimeter/1	r1	revert	state	no	-	assessor-read	-	exposure-perimeter.r1	-	-	-	perimeter-ruleset,change-log	-	-	-	-
+exposure-program/1	c1	configured	state	yes	-	shipped-pattern	names-word [{program}] no-line	no-entry-names-program	B-44,B-46,B-47,B-48,B-50,B-51,B-52,B-53	rd-persist set=p-all	root	-	-	-	-	-
+exposure-program/1	e1	effective	state	yes	-	fact-condition	listeners.program excludes {program}	exposure-program.e1	B-06,B-07	sock-listen set=k-tcp; rd-fixed set=k-udp; ps-links view=sock	root	-	-	-	-	-
+exposure-program/1	e2	effective	state	yes	-	fact-condition	processes.program excludes {program}	program-not-running	B-12	ps-short	root	-	-	-	-	-
+exposure-program/1	r2	revert	state	no	-	assessor-read	-	redeploy	-	-	-	deployment-source,change-log	-	-	-	-
+exposure-egress/1	c1	configured	state	no	-	assessor-read	-	exposure-egress.c1	-	-	-	perimeter-ruleset	-	-	-	-
+exposure-egress/1	e1	effective	state	yes	-	assessor-read	-	exposure-egress.e1	B-08	rd-fixed set=k-tcp	root	-	-	-	-	-
+exposure-egress/1	e2	effective	state	no	-	assessor-read	-	exposure-egress.e2	-	-	-	monitoring-telemetry,log-receiver-export	-	-	-	-
+exposure-egress/1	r1	revert	state	no	-	assessor-read	-	exposure-perimeter.r1	-	-	-	perimeter-ruleset,change-log	-	-	-	-
+service-off/1	c1	configured	state	yes	-	assessor-read	-	service-off.c1	B-47	unit-states; rd-persist set=p-systemd; fs-list path	root	-	service-manager,process-table	-	-	-
+service-off/1	e1	effective	state	yes	-	fact-condition	persistence.active [kind=unit, name={unit}] excludes active	service-off.e1	B-47	unit-states	any	-	service-manager,process-table	-	-	-
+service-off/1	e2	effective	state	yes	-	assessor-read	-	service-off.e2	B-07,B-12	ps-short; ps-links view=sock	root	-	-	-	-	-
+service-off/1	r1	revert	state	no	-	assessor-read	-	redeploy	-	-	-	deployment-source,change-log	-	-	-	-
+setting-sshd/1	c1	configured	state	yes	-	shipped-pattern	sshd-setting [{name} {value}] a-line	setting-sshd.c1	B-43	cfg-get set=c-sshd,dset=sshd	root	-	-	-	-	-
+setting-sshd/1	c2	configured	state	yes	-	assessor-read	-	setting-sshd.c2	B-43	cfg-get set=c-sshd,dset=sshd	root	-	-	-	-	-
+setting-sshd/1	e1	effective	state	yes	yes	shipped-pattern	sshd-directive [Match] no-line; sshd-include-outside-set [c-sshd] no-line	setting-sshd.e1	B-43	cfg-get set=c-sshd,dset=sshd	root	-	-	-	-	-
+setting-sshd/1	e2	effective	state	yes	-	assessor-read	-	sshd-started-after	B-12,B-43	fs-stat set=c-sshd; ps-short	root	-	-	-	-	-
+setting-sshd/1	r1	revert	state	no	-	assessor-read	-	redeploy	-	-	-	deployment-source,change-log	-	-	-	-
+setting-file/1	c1	configured	state	yes	-	assessor-read	-	setting-file.c1	B-32,B-49,B-54,B-56,B-57,B-69	fs-stat path; cfg-get set=c-login,dset=login; cfg-get set=c-logging,dset=journald; cfg-get dset=httpd; cfg-get dset=nginx; cfg-get set=c-resolver,dset=resolver; fs-list set=c-env	root	-	-	-	-	-
+setting-file/1	e1	effective	state	yes	-	assessor-read	-	started-after-files	B-12,B-32	ps-short; fs-stat path	root	-	-	-	-	-
+setting-file/1	r1	revert	state	no	-	assessor-read	-	redeploy	-	-	-	deployment-source,change-log	-	-	-	-
+file-permission/1	c1	configured	state	yes	-	assessor-read	-	file-permission.c1	B-32	fs-stat path; fs-list path	root	-	-	-	-	-
+file-permission/1	e1	effective	state	yes	-	fact-condition	processes.account [account={account}] present	file-permission.e1	B-12	ps-short	root	-	-	-	-	-
+file-permission/1	e2	effective	state	yes	-	fact-condition	accounts-keys.admin [kind=account, account={account}] excludes yes	file-permission.e2	B-38,B-40	rd-fixed set=i-accounts; rd-access set=c-authz	root	-	-	-	-	-
+file-permission/1	r1	revert	state	no	-	assessor-read	-	redeploy	-	-	-	deployment-source,change-log	-	-	-	-
+cred-local-pw/1	c2	configured	state	yes	-	fact-condition	accounts-keys.hash_field_class [kind=password-age, account={account}] in (set, locked)	cred-local-pw.c2	B-39	pw-age	root	-	-	-	-	-
+cred-local-pw/1	e1	effective	state	yes	-	fact-condition	sessions.start [account={account}] > accounts-keys.last_change_day [kind=password-age, account={account}]; processes.start [account={account}] > accounts-keys.last_change_day [kind=password-age, account={account}]	cred-local-pw.e1	B-10,B-12,B-39	who; ps-short; pw-age	root	-	-	-	-	-
+cred-local-pw/1	r1	revert	state	no	-	assessor-read	-	cred-local-pw.r1	-	-	-	directory-record,identity-provider-record	-	-	-	-
+cred-key-pair/1	c1	configured	state	yes	-	fact-condition	accounts-keys.key_fp [kind=authorised-key] excludes {fingerprint}	cred-key-pair.c1	B-41	rd-trust set=t-homes-auth	root	-	-	-	-	-
+cred-key-pair/1	e1	effective	state	yes	-	fact-condition	sessions.start [account={account}] > accounts-keys.ctime [kind=key-file, account={account}]	cred-key-pair.e1	B-10,B-41	who; fs-stat set=t-homes-auth	root	-	-	-	-	-
+cred-key-pair/1	e2	effective	state	no	-	assessor-read	-	cred-key-pair.e2	-	-	-	directory-record,deployment-source,change-log	-	-	-	-
+cred-key-pair/1	r1	revert	state	no	-	assessor-read	-	redeploy-key	-	-	-	deployment-source,change-log	-	-	-	-
+cred-elsewhere/1	c1	configured	state	no	-	assessor-read	-	cred-elsewhere.c1	-	-	-	identity-provider-record,directory-record,change-log	-	-	-	-
+cred-elsewhere/1	e1	effective	state	no	-	assessor-read	-	tokens-ended	-	-	-	identity-provider-record,directory-record	-	-	-	-
+cred-elsewhere/1	r1	revert	state	no	-	assessor-read	-	redeploy-secret	-	-	-	deployment-source,change-log	-	-	-	-
+cred-store/1	c1	configured	state	no	-	assessor-read	-	cred-store.c1	-	-	-	identity-provider-record,directory-record,change-log	-	-	-	-
+cred-store/1	c2	configured	state	yes	-	assessor-read	-	cred-store.c2	B-32	fs-stat path	root	-	-	-	-	-
+cred-store/1	e1	effective	state	no	-	assessor-read	-	tokens-ended	-	-	-	identity-provider-record,directory-record	-	-	-	-
+cred-store/1	r1	revert	state	no	-	assessor-read	-	redeploy-secret	-	-	-	deployment-source,change-log	-	-	-	-
+cred-inventory/1	c1	configured	state	yes	-	assessor-read	-	cred-inventory.c1	B-41,B-42,B-45,B-49	fs-stat set=s-never; fs-list set=t-homes-ssh; rd-history set=h-admin; fs-list set=c-env	root	-	-	-	-	-
+cred-inventory/1	e1	effective	state	no	-	assessor-read	-	cred-inventory.e1	-	-	-	identity-provider-record,directory-record,change-log	-	-	-	-
+cred-inventory/1	r1	revert	state	no	-	assessor-read	-	redeploy-secret	-	-	-	deployment-source,change-log	-	-	-	-
+acct-closed/1	c1	configured	state	yes	-	fact-condition	accounts-keys.hash_field_class [kind=password-age, account={account}] not-in (set, empty); accounts-keys.login [kind=account, account={account}] excludes yes	acct-closed.c1	B-38,B-39	rd-fixed set=i-accounts; pw-age	root	-	-	-	-	-
+acct-closed/1	c2	configured	state	yes	-	fact-condition	accounts-keys.key_fp [kind=authorised-key, account={account}] absent	acct-closed.c2	B-41	rd-trust set=t-homes-auth	root	-	-	-	-	-
+acct-closed/1	c3	configured	state	yes	-	fact-condition	persistence.account excludes {account}	acct-closed.c3	B-46,B-47	rd-persist set=p-all; rd-persist set=p-homes-units	root	-	-	-	-	-
+acct-closed/1	e1	effective	state	yes	-	fact-condition	sessions.account excludes {account}; processes.account excludes {account}	acct-closed.e1	B-10,B-12	who; ps-short	root	-	-	-	-	-
+acct-closed/1	r1	revert	state	no	-	assessor-read	-	acct-closed.r1	-	-	-	directory-record,identity-provider-record,deployment-source	-	-	-	-
+acct-restricted/1	c1	configured	state	yes	-	fact-condition	accounts-keys.admin [kind=account, account={account}] excludes yes	acct-restricted.c1	B-38,B-40	rd-fixed set=i-accounts; rd-access set=c-authz	root	-	-	-	-	-
+acct-restricted/1	c2	configured	state	yes	-	shipped-pattern	names-word [{account}] no-line	acct-restricted.c2	B-40	rd-access set=c-authz	root	-	-	-	-	-
+acct-restricted/1	e1	effective	state	yes	-	assessor-read	-	acct-restricted.e1	B-10,B-12	who; ps-short	root	-	-	-	-	-
+acct-restricted/1	r1	revert	state	no	-	assessor-read	-	acct-restricted.r1	-	-	-	directory-record,identity-provider-record	-	-	-	-
+persist-ssh-key/1	c1	configured	state	yes	-	fact-condition	accounts-keys.key_fp [kind=authorised-key, account={account}] excludes {fingerprint}	persist-ssh-key.c1	B-41	rd-trust set=t-homes-auth	root	-	-	-	-	-
+persist-ssh-key/1	e1	effective	state	yes	-	shipped-pattern	sshd-keyfile-outside-set [t-homes-auth] no-line	persist-ssh-key.e1	B-43	cfg-get set=c-sshd,dset=sshd	root	-	-	-	-	-
+persist-ssh-key/1	e2	effective	state	yes	-	shipped-pattern	sshd-directive [AuthorizedKeysCommand] no-line	persist-ssh-key.e2	B-43	cfg-get set=c-sshd,dset=sshd	root	-	-	-	-	-
+persist-ssh-key/1	e3	effective	state	yes	-	shipped-pattern	sshd-directive [TrustedUserCAKeys] no-line	persist-ssh-key.e3	B-43	cfg-get set=c-sshd,dset=sshd	root	-	-	-	-	-
+persist-ssh-key/1	e4	effective	state	yes	-	shipped-pattern	sshd-directive [AuthorizedPrincipalsFile] no-line; sshd-directive [AuthorizedPrincipalsCommand] no-line	persist-ssh-key.e4	B-43	cfg-get set=c-sshd,dset=sshd	root	-	-	-	-	-
+persist-ssh-key/1	e5	effective	state	yes	yes	shipped-pattern	sshd-directive [Match] no-line; sshd-include-outside-set [c-sshd] no-line	persist-ssh-key.e5	B-43	cfg-get set=c-sshd,dset=sshd	root	-	-	-	-	-
+persist-ssh-key/1	e6	effective	state	yes	-	assessor-read	-	sshd-started-after	B-12,B-43	fs-stat set=c-sshd; ps-short	root	-	-	-	-	-
+persist-ssh-key/1	e7	effective	state	yes	-	fact-condition	sessions.start [account={account}] > accounts-keys.ctime [kind=key-file, account={account}]; processes.start [account={account}] > accounts-keys.ctime [kind=key-file, account={account}]	persist-ssh-key.e7	B-10,B-12,B-41	who; ps-short; fs-stat set=t-homes-auth	root	-	-	-	-	-
+persist-ssh-key/1	e8	effective	state	yes	yes	fact-condition	accounts-keys.options [kind=authorised-key, account={account}] excludes cert-authority	persist-ssh-key.e8	B-41	rd-trust set=t-homes-auth	root	-	-	-	-	-
+persist-ssh-key/1	r1	revert	state	yes	yes	fact-condition	accounts-keys.entries [kind=ssh-dir, account={account}] = 1	persist-ssh-key.r1	B-42	fs-list set=t-homes-ssh	root	-	-	-	-	-
+persist-ssh-key/1	r2	revert	state	no	-	assessor-read	-	persist-ssh-key.r2	-	-	-	deployment-source,change-log	-	-	-	-
+persist-job/1	c1	configured	state	yes	-	fact-condition	persistence.name [kind=cron] excludes {job}; persistence.file [kind=cron] excludes {job}; persistence.file [kind=at] excludes {job}; persistence.name [kind=timer] excludes {job}	persist-job.c1	B-46,B-47	rd-persist set=p-all; unit-states	root	-	-	-	-	-
+persist-job/1	e1	effective	state	yes	-	assessor-read	-	persist-job.e1	B-12,B-13,B-14	ps-short; ps-args; ps-links view=links	root	-	-	-	-	-
+persist-job/1	r1	revert	state	yes	-	shipped-pattern	names-word [{job}] no-line	persist-job.r1	B-44,B-46,B-47,B-48,B-50,B-51,B-52,B-53	rd-persist set=p-all	root	-	-	-	-	-
+persist-job/1	r2	revert	state	no	-	assessor-read	-	redeploy	-	-	-	deployment-source,change-log	-	-	-	-
+persist-unit/1	c1	configured	state	yes	-	fact-condition	persistence.name [kind=unit] excludes {unit}	persist-unit.c1	B-47	rd-persist set=p-all; rd-persist set=p-homes-units; fs-list set=p-systemd-vendor	root	-	stored,running	-	-	-
+persist-unit/1	e1	effective	state	yes	-	fact-condition	persistence.active [kind=unit, name={unit}] excludes active	persist-unit.e1	B-47	unit-states	any	-	stored,running	-	-	-
+persist-unit/1	e2	effective	state	yes	-	assessor-read	-	persist-unit.e2	B-12,B-13,B-14	ps-short; ps-args; ps-links view=links	root	-	-	-	-	-
+persist-unit/1	r1	revert	state	yes	-	shipped-pattern	names-word [{unit}] no-line	persist-unit.r1	B-44,B-46,B-47,B-48,B-50,B-51,B-52,B-53	rd-persist set=p-all	root	-	-	-	-	-
+persist-unit/1	r2	revert	state	no	-	assessor-read	-	redeploy	-	-	-	deployment-source,change-log	-	-	-	-
+persist-file/1	c1	configured	state	yes	-	assessor-read	-	persist-file.c1	B-44,B-46,B-47,B-48,B-50,B-51,B-52,B-53,B-32	rd-persist set=p-all; fs-stat path	root	-	-	-	-	-
+persist-file/1	e1	effective	state	yes	-	assessor-read	-	persist-file.e1	B-12,B-13,B-14	ps-short; ps-args; ps-links view=links	root	-	-	-	-	-
+persist-file/1	r1	revert	state	yes	-	shipped-pattern	names-word [{path}] no-line	persist-file.r1	B-44,B-46,B-47,B-48,B-50,B-51,B-52,B-53	rd-persist set=p-all	root	-	-	-	-	-
+persist-file/1	r2	revert	state	no	-	assessor-read	-	redeploy	-	-	-	deployment-source,change-log	-	-	-	-
+persist-module/1	c1	configured	state	yes	-	shipped-pattern	names-word [{module}] no-line	persist-module.c1	B-44,B-52	rd-persist set=p-all	root	-	-	-	-	-
+persist-module/1	c2	configured	state	yes	-	assessor-read	-	persist-module.c2	B-35,B-52	fs-list set=p-kmod-extra; fs-list set=s-bin	root	-	-	-	-	-
+persist-module/1	e1	effective	state	yes	-	shipped-pattern	loaded-module [{module}] no-line	persist-module.e1	B-19	rd-fixed set=k-mods	root	-	-	-	-	-
+persist-module/1	e2	effective	state	yes	-	assessor-read	-	persist-module.e2	B-12,B-32	ps-short; fs-list path	root	-	-	-	-	-
+persist-module/1	r1	revert	state	no	-	assessor-read	-	redeploy	-	-	-	deployment-source,change-log	-	-	-	-
+malware-file/1	c1	configured	state	yes	-	assessor-read	-	malware-file.c1	B-32	fs-stat path; fs-list path	root	-	-	-	-	-
+malware-file/1	c2	configured	state	no	-	assessor-read	-	malware-file.c2	-	-	-	cross-view-listing,rebuild-record	-	-	-	-
+malware-file/1	e1	effective	state	after-restart	-	fact-condition	processes.path excludes {path}	malware-file.e1	B-12,B-14	ps-short; ps-links view=links	root	rebuild-record	-	-	-	-
+malware-file/1	r1	revert	state	yes	-	shipped-pattern	names-path [{path}] no-line	malware-file.r1	B-44,B-46,B-47,B-48,B-50,B-51,B-52,B-53	rd-persist set=p-all	root	-	-	-	-	-
+malware-file/1	r2	revert	state	no	-	assessor-read	-	malware-file.r2	-	-	-	deployment-source,change-log	-	-	-	-
+malware-program/1	c1	configured	state	yes	-	assessor-read	-	malware-program.c1	B-44,B-46,B-47,B-48,B-50,B-51,B-52,B-53,B-60	rd-persist set=p-all; pkg-rpm; rd-fixed set=pkg-dpkg	root	-	-	-	-	-
+malware-program/1	c2	configured	state	no	-	assessor-read	-	malware-program.c2	-	-	-	cross-view-listing,rebuild-record	-	-	-	-
+malware-program/1	e1	effective	state	after-restart	-	fact-condition	processes.program excludes {program}; listeners.program excludes {program}	malware-program.e1	B-07,B-12	ps-short; ps-links view=sock	root	rebuild-record	-	-	-	-
+malware-program/1	r1	revert	state	yes	-	shipped-pattern	names-word [{program}] no-line	no-entry-names-program	B-44,B-46,B-47,B-48,B-50,B-51,B-52,B-53	rd-persist set=p-all	root	-	-	-	-	-
+malware-program/1	r2	revert	state	no	-	assessor-read	-	redeploy	-	-	-	deployment-source,change-log	-	-	-	-
+container-image/1	c1	configured	state	no	-	assessor-read	-	container-image.c1	-	-	-	deployment-source	-	-	-	-
+container-image/1	e1	effective	state	no	-	assessor-read	-	container-image.e1	-	-	-	rebuild-record,deployment-source	-	-	-	-
+container-image/1	r1	revert	state	no	-	assessor-read	-	redeploy	-	-	-	deployment-source,change-log	-	-	-	-
+logging-host/1	c1	configured	state	yes	-	fact-condition	log-coverage.recorded [class=logon] excludes no; log-coverage.recorded [class=logon] contains yes	logging-host.c1	B-05,B-56	cfg-get set=c-audit,dset=auditd; auditctl q=rules; cfg-get set=c-logging,dset=journald	root	-	-	-	-	-
+logging-host/1	c2	configured	state	yes	-	fact-condition	log-coverage.recorded [class=privilege] excludes no; log-coverage.recorded [class=privilege] contains yes	logging-host.c2	B-05,B-56	cfg-get set=c-audit,dset=auditd; auditctl q=rules; cfg-get set=c-logging,dset=journald	root	-	-	-	-	-
+logging-host/1	c3	configured	state	yes	-	fact-condition	log-coverage.recorded [class=program-start] excludes no; log-coverage.recorded [class=program-start] contains yes	logging-host.c3	B-05	cfg-get set=c-audit,dset=auditd; auditctl q=rules	root	-	-	-	-	-
+logging-host/1	c4	configured	state	yes	-	fact-condition	log-coverage.keep_days >= {threshold}	logging-host.c4	B-05,B-56,B-64	cfg-get set=c-logging,dset=logrotate; cfg-get set=c-logging,dset=journald; cfg-get set=c-audit,dset=auditd	root	-	-	sourced	-	-
+logging-host/1	e1	effective	state	yes	-	assessor-read	-	logging-host.e1	B-64,B-65,B-66	log-edge edge=last; log-edge edge=first; jr-meta q=header	root	-	-	-	-	-
+logging-host/1	e2	effective	state	no	-	assessor-read	-	receiver-holds	-	-	-	log-receiver-export	-	-	-	-
+logging-host/1	r1	revert	state	yes	-	shipped-pattern	journald-storage [volatile] no-line; journald-storage [none] no-line	logging-host.r1	B-56	cfg-get set=c-logging,dset=journald	root	-	-	-	-	-
+logging-host/1	r2	revert	state	no	-	assessor-read	-	redeploy	-	-	-	deployment-source,change-log	-	-	-	-
+logging-source/1	c1	configured	state	yes	-	fact-condition	log-coverage.recorded [log={log}] contains yes	logging-source.c1	B-05,B-56	cfg-get set=c-audit,dset=auditd; auditctl q=rules; cfg-get set=c-logging,dset=journald; cfg-get set=c-logging,dset=logrotate	root	-	-	-	-	-
+logging-source/1	e1	effective	state	yes	-	assessor-read	-	logging-source.e1	B-63,B-64	fs-list set=log-dirs; log-edge edge=last	root	-	-	-	-	-
+logging-source/1	e2	effective	state	no	-	assessor-read	-	receiver-holds	-	-	-	log-receiver-export	-	-	-	-
+logging-source/1	r1	revert	state	no	-	assessor-read	-	redeploy	-	-	-	deployment-source,change-log	-	-	-	-
+secret-file/1	c1	configured	state	yes	-	assessor-read	-	malware-file.c1	B-32,B-42	fs-stat path; fs-stat set=s-never	root	-	-	-	-	-
+secret-file/1	c2	configured	state	yes	-	assessor-read	-	secret-file.c2	B-23,B-45	rd-history set=h-admin; fs-list set=vol-dirs	root	-	-	-	-	-
+secret-file/1	e1	effective	state	no	-	assessor-read	-	secret-file.e1	-	-	-	identity-provider-record,directory-record,change-log	-	-	-	-
+secret-file/1	r1	revert	state	no	-	assessor-read	-	secret-file.r1	-	-	-	deployment-source,backup-record,change-log	-	-	-	-
+backup-copy/1	c1	configured	state	no	-	assessor-read	-	backup-copy.c1	-	-	-	backup-record	-	-	-	-
+backup-copy/1	c2	configured	state	no	-	assessor-read	-	backup-copy.c2	-	-	-	backup-record	-	-	-	-
+backup-copy/1	e1	effective	behaviour	no	-	assessor-read	-	backup-copy.e1	-	-	-	backup-record	-	-	-	-
+backup-copy/1	r1	revert	state	no	-	assessor-read	-	backup-copy.r1	-	-	-	backup-record	-	-	-	-
+trust-host/1	c1	configured	state	yes	-	assessor-read	-	trust-host.c1	B-40,B-41,B-54	rd-trust set=t-homes-auth; rd-access set=c-authz; cfg-get set=c-resolver,dset=resolver	root	-	-	-	-	-
+trust-host/1	c2	configured	state	yes	-	assessor-read	-	trust-host.c2	B-42	fs-stat set=s-never; fs-list set=t-homes-ssh	root	-	-	-	-	-
+trust-host/1	e1	effective	state	yes	-	assessor-read	-	trust-host.e1	B-08,B-10,B-20	rd-fixed set=k-tcp; who; rd-fixed set=k-mounts	root	-	-	-	-	-
+trust-host/1	e2	effective	state	no	-	assessor-read	-	trust-host.e2	-	-	-	directory-record,perimeter-ruleset,deployment-source,change-log	-	-	-	-
+trust-host/1	r1	revert	state	yes	-	assessor-read	-	trust-host.r1	B-46,B-47,B-54	rd-persist set=p-all; rd-persist set=p-homes-units; rd-config set=c-mounts	root	-	-	-	-	-
+trust-host/1	r2	revert	state	no	-	assessor-read	-	redeploy	-	-	-	deployment-source,change-log	-	-	-	-
+sweep-initial-access/1	k06	effective	state	yes	-	fact-condition	anomalies.open [category=B-06] = 0	cat.B-06	B-06	sock-listen set=k-tcp; rd-fixed set=k-udp	root	-	-	-	-	-
+sweep-initial-access/1	k07	effective	state	yes	-	fact-condition	anomalies.open [category=B-07] = 0	cat.B-07	B-07	ps-links view=sock	root	-	-	-	-	-
+sweep-initial-access/1	k27	effective	state	yes	-	assessor-read	-	cat.B-27	B-27	nft-list; ipt-save fam=4; ipt-save fam=6	root	-	-	-	-	-
+sweep-initial-access/1	k29	configured	state	yes	-	assessor-read	-	cat.B-29	B-29	rd-access set=c-fw	root	-	-	-	-	-
+sweep-initial-access/1	k38	configured	state	yes	-	fact-condition	anomalies.open [category=B-38] = 0	cat.B-38	B-38	rd-fixed set=i-accounts; cfg-get set=c-resolver,dset=resolver	root	-	-	-	-	-
+sweep-initial-access/1	k39	configured	state	yes	-	assessor-read	-	cat.B-39	B-39	pw-age	root	-	-	-	-	-
+sweep-initial-access/1	k41	configured	state	yes	-	fact-condition	anomalies.open [category=B-41] = 0	cat.B-41	B-41	rd-trust set=t-homes-auth; fs-stat set=t-homes-auth	root	-	-	-	-	-
+sweep-initial-access/1	k43	configured	state	yes	-	assessor-read	-	cat.B-43	B-43	cfg-get set=c-sshd,dset=sshd; fs-stat set=c-sshd	root	-	-	-	-	-
+sweep-initial-access/1	k57	configured	state	yes	-	assessor-read	-	cat.B-57	B-57	cfg-get set=c-login,dset=login	root	-	-	-	-	-
+sweep-initial-access/1	k60	configured	state	yes	-	assessor-read	-	cat.B-60	B-60	pkg-rpm	root	-	-	-	-	-
+sweep-initial-access/1	k68	effective	state	yes	-	assessor-read	-	cat.B-68	B-68	ps-args	root	-	-	-	-	web-server
+sweep-initial-access/1	k69	configured	state	yes	-	assessor-read	-	cat.B-69	B-69	cfg-get dset=httpd; fs-hash set=w-conf	root	-	-	-	-	web-server
+sweep-initial-access/1	k70	configured	state	yes	-	assessor-read	-	cat.B-70	B-70	fs-list path; fs-walk sel=since	root	-	-	-	-	web-server
+sweep-execution/1	k12	effective	state	yes	-	assessor-read	-	cat.B-12	B-12	ps-short	root	-	-	-	-	-
+sweep-execution/1	k13	effective	state	yes	-	assessor-read	-	cat.B-13	B-13	ps-args	root	-	-	-	-	-
+sweep-execution/1	k14	effective	state	yes	-	assessor-read	-	cat.B-14	B-14	ps-links view=links	root	-	-	-	-	-
+sweep-execution/1	k15	effective	state	yes	-	assessor-read	-	cat.B-15	B-15	px-hash set=x-deleted-exe	root	-	-	-	-	-
+sweep-execution/1	k23	effective	state	yes	-	assessor-read	-	cat.B-23	B-23	fs-list set=vol-dirs; fs-hash set=x-volfiles	root	-	-	-	-	-
+sweep-execution/1	k45	configured	state	yes	-	assessor-read	-	cat.B-45	B-45	rd-history set=h-admin; fs-stat set=h-all	root	-	-	-	-	-
+sweep-execution/1	k46	configured	state	yes	-	fact-condition	anomalies.open [category=B-46] = 0	cat.B-46	B-46	rd-persist set=p-all	root	-	-	-	-	-
+sweep-execution/1	k47	configured	state	yes	-	fact-condition	anomalies.open [category=B-47] = 0	cat.B-47	B-47	rd-persist set=p-all; rd-persist set=p-homes-units; unit-states; fs-list set=p-systemd-vendor	root	-	-	-	-	-
+sweep-execution/1	k48	configured	state	yes	-	fact-condition	anomalies.open [category=B-48] = 0	cat.B-48	B-48	rd-persist set=p-all; fs-list set=s-bin	root	-	-	-	-	-
+sweep-execution/1	k70	configured	state	yes	-	assessor-read	-	cat.B-70	B-70	fs-list path; fs-walk sel=since	root	-	-	-	-	web-server
+sweep-execution/1	k73	effective	state	yes	-	assessor-read	-	cat.B-73	B-73	ps-short; ps-links view=links	root	-	-	-	-	-
+sweep-persistence/1	k19	effective	state	yes	-	assessor-read	-	cat.B-19	B-19	rd-fixed set=k-mods; fs-list set=k-moddir	root	-	-	-	-	-
+sweep-persistence/1	k25	effective	state	yes	-	assessor-read	-	cat.B-25	B-25	rd-fixed set=k-trace; fs-list set=k-bpf	root	-	-	-	-	-
+sweep-persistence/1	k26	configured	state	yes	-	assessor-read	-	cat.B-26	B-26	rd-fixed set=k-harden	root	-	-	-	-	-
+sweep-persistence/1	k33	configured	state	yes	-	assessor-read	-	cat.B-33	B-33	fs-walk sel=suid	root	-	-	-	-	-
+sweep-persistence/1	k35	configured	state	yes	-	assessor-read	-	cat.B-35	B-35	fs-list set=s-bin	root	-	-	-	-	-
+sweep-persistence/1	k38	configured	state	yes	-	fact-condition	anomalies.open [category=B-38] = 0	cat.B-38	B-38	rd-fixed set=i-accounts; cfg-get set=c-resolver,dset=resolver	root	-	-	-	-	-
+sweep-persistence/1	k40	configured	state	yes	-	assessor-read	-	cat.B-40	B-40	rd-access set=c-authz	root	-	-	-	-	-
+sweep-persistence/1	k41	configured	state	yes	-	fact-condition	anomalies.open [category=B-41] = 0	cat.B-41	B-41	rd-trust set=t-homes-auth; fs-stat set=t-homes-auth	root	-	-	-	-	-
+sweep-persistence/1	k44	configured	state	yes	-	fact-condition	anomalies.open [category=B-44] = 0	cat.B-44	B-44	rd-persist set=p-all	root	-	-	-	-	-
+sweep-persistence/1	k46	configured	state	yes	-	fact-condition	anomalies.open [category=B-46] = 0	cat.B-46	B-46	rd-persist set=p-all	root	-	-	-	-	-
+sweep-persistence/1	k47	configured	state	yes	-	fact-condition	anomalies.open [category=B-47] = 0	cat.B-47	B-47	rd-persist set=p-all; rd-persist set=p-homes-units; unit-states; fs-list set=p-systemd-vendor	root	-	-	-	-	-
+sweep-persistence/1	k48	configured	state	yes	-	fact-condition	anomalies.open [category=B-48] = 0	cat.B-48	B-48	rd-persist set=p-all; fs-list set=s-bin	root	-	-	-	-	-
+sweep-persistence/1	k50	configured	state	yes	-	fact-condition	anomalies.open [category=B-50] = 0	cat.B-50	B-50	rd-persist set=p-all; fs-stat set=p-homes-shell	root	-	-	-	-	-
+sweep-persistence/1	k51	configured	state	yes	-	fact-condition	anomalies.open [category=B-51] = 0	cat.B-51	B-51	rd-persist set=p-all	root	-	-	-	-	-
+sweep-persistence/1	k52	configured	state	yes	-	fact-condition	anomalies.open [category=B-52] = 0	cat.B-52	B-52	rd-persist set=p-all; fs-list set=p-kmod-extra	root	-	-	-	-	-
+sweep-persistence/1	k53	configured	state	yes	-	fact-condition	anomalies.open [category=B-53] = 0	cat.B-53	B-53	rd-persist set=p-all; fs-list set=p-systemd-vendor	root	-	-	-	-	-
+sweep-persistence/1	k59	configured	state	yes	-	assessor-read	-	cat.B-59	B-59	fs-list set=s-boot; rd-fixed set=k-ident	root	-	-	-	-	-
+sweep-persistence/1	k72	configured	state	yes	-	assessor-read	-	cat.B-72	B-72	fs-list set=w-mods	root	-	-	-	-	web-server
+sweep-privilege-escalation/1	k19	effective	state	yes	-	assessor-read	-	cat.B-19	B-19	rd-fixed set=k-mods; fs-list set=k-moddir	root	-	-	-	-	-
+sweep-privilege-escalation/1	k26	configured	state	yes	-	assessor-read	-	cat.B-26	B-26	rd-fixed set=k-harden	root	-	-	-	-	-
+sweep-privilege-escalation/1	k33	configured	state	yes	-	assessor-read	-	cat.B-33	B-33	fs-walk sel=suid	root	-	-	-	-	-
+sweep-privilege-escalation/1	k35	configured	state	yes	-	assessor-read	-	cat.B-35	B-35	fs-list set=s-bin	root	-	-	-	-	-
+sweep-privilege-escalation/1	k38	configured	state	yes	-	fact-condition	anomalies.open [category=B-38] = 0	cat.B-38	B-38	rd-fixed set=i-accounts; cfg-get set=c-resolver,dset=resolver	root	-	-	-	-	-
+sweep-privilege-escalation/1	k40	configured	state	yes	-	assessor-read	-	cat.B-40	B-40	rd-access set=c-authz	root	-	-	-	-	-
+sweep-privilege-escalation/1	k44	configured	state	yes	-	fact-condition	anomalies.open [category=B-44] = 0	cat.B-44	B-44	rd-persist set=p-all	root	-	-	-	-	-
+sweep-privilege-escalation/1	k46	configured	state	yes	-	fact-condition	anomalies.open [category=B-46] = 0	cat.B-46	B-46	rd-persist set=p-all	root	-	-	-	-	-
+sweep-privilege-escalation/1	k47	configured	state	yes	-	fact-condition	anomalies.open [category=B-47] = 0	cat.B-47	B-47	rd-persist set=p-all; rd-persist set=p-homes-units; unit-states; fs-list set=p-systemd-vendor	root	-	-	-	-	-
+sweep-privilege-escalation/1	k51	configured	state	yes	-	fact-condition	anomalies.open [category=B-51] = 0	cat.B-51	B-51	rd-persist set=p-all	root	-	-	-	-	-
+sweep-privilege-escalation/1	k53	configured	state	yes	-	fact-condition	anomalies.open [category=B-53] = 0	cat.B-53	B-53	rd-persist set=p-all; fs-list set=p-systemd-vendor	root	-	-	-	-	-
+sweep-defence-impairment-and-stealth/1	k02	configured	state	yes	-	assessor-read	-	cat.B-02	B-02	clock; rd-fixed set=k-clock; cfg-get set=c-login,dset=login	root	-	-	-	-	-
+sweep-defence-impairment-and-stealth/1	k05	configured	state	yes	-	assessor-read	-	cat.B-05	B-05	cfg-get set=c-audit,dset=auditd; auditctl q=status; auditctl q=rules	root	-	-	-	-	-
+sweep-defence-impairment-and-stealth/1	k19	effective	state	yes	-	assessor-read	-	cat.B-19	B-19	rd-fixed set=k-mods; fs-list set=k-moddir	root	-	-	-	-	-
+sweep-defence-impairment-and-stealth/1	k25	effective	state	yes	-	assessor-read	-	cat.B-25	B-25	rd-fixed set=k-trace; fs-list set=k-bpf	root	-	-	-	-	-
+sweep-defence-impairment-and-stealth/1	k26	configured	state	yes	-	assessor-read	-	cat.B-26	B-26	rd-fixed set=k-harden	root	-	-	-	-	-
+sweep-defence-impairment-and-stealth/1	k27	effective	state	yes	-	assessor-read	-	cat.B-27	B-27	nft-list; ipt-save fam=4; ipt-save fam=6	root	-	-	-	-	-
+sweep-defence-impairment-and-stealth/1	k45	configured	state	yes	-	assessor-read	-	cat.B-45	B-45	rd-history set=h-admin; fs-stat set=h-all	root	-	-	-	-	-
+sweep-defence-impairment-and-stealth/1	k51	configured	state	yes	-	fact-condition	anomalies.open [category=B-51] = 0	cat.B-51	B-51	rd-persist set=p-all	root	-	-	-	-	-
+sweep-defence-impairment-and-stealth/1	k55	configured	state	yes	-	assessor-read	-	cat.B-55	B-55	rd-fixed set=k-mac; ps-short	root	-	-	-	-	-
+sweep-defence-impairment-and-stealth/1	k56	configured	state	yes	-	assessor-read	-	cat.B-56	B-56	cfg-get set=c-logging,dset=journald; cfg-get set=c-logging,dset=rsyslog-fwd; cfg-get set=c-logging,dset=logrotate	root	-	-	-	-	-
+sweep-defence-impairment-and-stealth/1	k63	configured	state	yes	-	assessor-read	-	cat.B-63	B-63	fs-list set=log-dirs; fs-stat set=l-derived	root	-	-	-	-	-
+sweep-defence-impairment-and-stealth/1	k64	configured	state	yes	-	assessor-read	-	cat.B-64	B-64	log-edge edge=first; log-edge edge=last; jr-meta q=boots	root	-	-	-	-	-
+sweep-defence-impairment-and-stealth/1	k66	configured	state	yes	-	assessor-read	-	cat.B-66	B-66	jr-export	root	-	-	-	-	-
+sweep-credential-access/1	k16	effective	state	yes	-	assessor-read	-	cat.B-16	B-16	p-env	root	-	-	-	-	-
+sweep-credential-access/1	k23	effective	state	yes	-	assessor-read	-	cat.B-23	B-23	fs-list set=vol-dirs; fs-hash set=x-volfiles	root	-	-	-	-	-
+sweep-credential-access/1	k39	configured	state	yes	-	assessor-read	-	cat.B-39	B-39	pw-age	root	-	-	-	-	-
+sweep-credential-access/1	k41	configured	state	yes	-	fact-condition	anomalies.open [category=B-41] = 0	cat.B-41	B-41	rd-trust set=t-homes-auth; fs-stat set=t-homes-auth	root	-	-	-	-	-
+sweep-credential-access/1	k42	configured	state	yes	-	assessor-read	-	cat.B-42	B-42	fs-stat set=s-never; fs-list set=t-homes-ssh	root	-	-	-	-	-
+sweep-credential-access/1	k44	configured	state	yes	-	fact-condition	anomalies.open [category=B-44] = 0	cat.B-44	B-44	rd-persist set=p-all	root	-	-	-	-	-
+sweep-credential-access/1	k45	configured	state	yes	-	assessor-read	-	cat.B-45	B-45	rd-history set=h-admin; fs-stat set=h-all	root	-	-	-	-	-
+sweep-credential-access/1	k49	configured	state	yes	-	assessor-read	-	cat.B-49	B-49	fs-list set=c-env	root	-	-	-	-	-
+sweep-credential-access/1	k69	configured	state	yes	-	assessor-read	-	cat.B-69	B-69	cfg-get dset=httpd; fs-hash set=w-conf	root	-	-	-	-	web-server
+sweep-lateral-movement/1	k08	effective	state	yes	-	assessor-read	-	cat.B-08	B-08	rd-fixed set=k-tcp	root	-	-	-	-	-
+sweep-lateral-movement/1	k10	effective	state	yes	-	assessor-read	-	cat.B-10	B-10	who; fs-list set=k-sessions	root	-	-	-	-	-
+sweep-lateral-movement/1	k20	effective	state	yes	-	assessor-read	-	cat.B-20	B-20	rd-fixed set=k-mounts	root	-	-	-	-	-
+sweep-lateral-movement/1	k21	effective	state	yes	-	assessor-read	-	cat.B-21	B-21	rd-fixed set=k-netcfg; ip obj=addr	root	-	-	-	-	-
+sweep-lateral-movement/1	k40	configured	state	yes	-	assessor-read	-	cat.B-40	B-40	rd-access set=c-authz	root	-	-	-	-	-
+sweep-lateral-movement/1	k41	configured	state	yes	-	fact-condition	anomalies.open [category=B-41] = 0	cat.B-41	B-41	rd-trust set=t-homes-auth; fs-stat set=t-homes-auth	root	-	-	-	-	-
+sweep-lateral-movement/1	k42	configured	state	yes	-	assessor-read	-	cat.B-42	B-42	fs-stat set=s-never; fs-list set=t-homes-ssh	root	-	-	-	-	-
+sweep-lateral-movement/1	k45	configured	state	yes	-	assessor-read	-	cat.B-45	B-45	rd-history set=h-admin; fs-stat set=h-all	root	-	-	-	-	-
+sweep-lateral-movement/1	k54	configured	state	yes	-	assessor-read	-	cat.B-54	B-54	cfg-get set=c-resolver,dset=resolver; rd-access set=c-authz; fs-list set=c-roots	root	-	-	-	-	-
+sweep-collection/1	k18	effective	state	yes	-	assessor-read	-	cat.B-18	B-18	ps-links view=fds	root	-	-	-	-	-
+sweep-collection/1	k23	effective	state	yes	-	assessor-read	-	cat.B-23	B-23	fs-list set=vol-dirs; fs-hash set=x-volfiles	root	-	-	-	-	-
+sweep-collection/1	k31	configured	state	yes	-	assessor-read	-	cat.B-31	B-31	fs-walk sel=since	root	-	-	-	-	-
+sweep-collection/1	k45	configured	state	yes	-	assessor-read	-	cat.B-45	B-45	rd-history set=h-admin; fs-stat set=h-all	root	-	-	-	-	-
+sweep-collection/1	k70	configured	state	yes	-	assessor-read	-	cat.B-70	B-70	fs-list path; fs-walk sel=since	root	-	-	-	-	web-server
+sweep-command-and-control/1	k06	effective	state	yes	-	fact-condition	anomalies.open [category=B-06] = 0	cat.B-06	B-06	sock-listen set=k-tcp; rd-fixed set=k-udp	root	-	-	-	-	-
+sweep-command-and-control/1	k07	effective	state	yes	-	fact-condition	anomalies.open [category=B-07] = 0	cat.B-07	B-07	ps-links view=sock	root	-	-	-	-	-
+sweep-command-and-control/1	k08	effective	state	yes	-	assessor-read	-	cat.B-08	B-08	rd-fixed set=k-tcp	root	-	-	-	-	-
+sweep-command-and-control/1	k09	effective	state	yes	-	assessor-read	-	cat.B-09	B-09	rd-fixed set=k-udp; rd-fixed set=k-netcfg	root	-	-	-	-	-
+sweep-command-and-control/1	k12	effective	state	yes	-	assessor-read	-	cat.B-12	B-12	ps-short	root	-	-	-	-	-
+sweep-command-and-control/1	k13	effective	state	yes	-	assessor-read	-	cat.B-13	B-13	ps-args	root	-	-	-	-	-
+sweep-command-and-control/1	k14	effective	state	yes	-	assessor-read	-	cat.B-14	B-14	ps-links view=links	root	-	-	-	-	-
+sweep-command-and-control/1	k21	effective	state	yes	-	assessor-read	-	cat.B-21	B-21	rd-fixed set=k-netcfg; ip obj=addr	root	-	-	-	-	-
+sweep-command-and-control/1	k27	effective	state	yes	-	assessor-read	-	cat.B-27	B-27	nft-list; ipt-save fam=4; ipt-save fam=6	root	-	-	-	-	-
+sweep-command-and-control/1	k46	configured	state	yes	-	fact-condition	anomalies.open [category=B-46] = 0	cat.B-46	B-46	rd-persist set=p-all	root	-	-	-	-	-
+sweep-command-and-control/1	k47	configured	state	yes	-	fact-condition	anomalies.open [category=B-47] = 0	cat.B-47	B-47	rd-persist set=p-all; rd-persist set=p-homes-units; unit-states; fs-list set=p-systemd-vendor	root	-	-	-	-	-
+sweep-command-and-control/1	k54	configured	state	yes	-	assessor-read	-	cat.B-54	B-54	cfg-get set=c-resolver,dset=resolver; rd-access set=c-authz; fs-list set=c-roots	root	-	-	-	-	-
+sweep-command-and-control/1	k74	effective	state	yes	-	assessor-read	-	cat.B-74	B-74	sock-listen set=x-netns-tcp; rd-fixed set=x-netns	root	-	-	-	-	-
+sweep-exfiltration/1	k08	effective	state	yes	-	assessor-read	-	cat.B-08	B-08	rd-fixed set=k-tcp	root	-	-	-	-	-
+sweep-exfiltration/1	k13	effective	state	yes	-	assessor-read	-	cat.B-13	B-13	ps-args	root	-	-	-	-	-
+sweep-exfiltration/1	k18	effective	state	yes	-	assessor-read	-	cat.B-18	B-18	ps-links view=fds	root	-	-	-	-	-
+sweep-exfiltration/1	k20	effective	state	yes	-	assessor-read	-	cat.B-20	B-20	rd-fixed set=k-mounts	root	-	-	-	-	-
+sweep-exfiltration/1	k23	effective	state	yes	-	assessor-read	-	cat.B-23	B-23	fs-list set=vol-dirs; fs-hash set=x-volfiles	root	-	-	-	-	-
+sweep-exfiltration/1	k46	configured	state	yes	-	fact-condition	anomalies.open [category=B-46] = 0	cat.B-46	B-46	rd-persist set=p-all	root	-	-	-	-	-
+sweep-exfiltration/1	k47	configured	state	yes	-	fact-condition	anomalies.open [category=B-47] = 0	cat.B-47	B-47	rd-persist set=p-all; rd-persist set=p-homes-units; unit-states; fs-list set=p-systemd-vendor	root	-	-	-	-	-
+sweep-exfiltration/1	k54	configured	state	yes	-	assessor-read	-	cat.B-54	B-54	cfg-get set=c-resolver,dset=resolver; rd-access set=c-authz; fs-list set=c-roots	root	-	-	-	-	-
+sweep-impact/1	k20	effective	state	yes	-	assessor-read	-	cat.B-20	B-20	rd-fixed set=k-mounts	root	-	-	-	-	-
+sweep-impact/1	k31	configured	state	yes	-	assessor-read	-	cat.B-31	B-31	fs-walk sel=since	root	-	-	-	-	-
+sweep-impact/1	k46	configured	state	yes	-	fact-condition	anomalies.open [category=B-46] = 0	cat.B-46	B-46	rd-persist set=p-all	root	-	-	-	-	-
+sweep-impact/1	k47	configured	state	yes	-	fact-condition	anomalies.open [category=B-47] = 0	cat.B-47	B-47	rd-persist set=p-all; rd-persist set=p-homes-units; unit-states; fs-list set=p-systemd-vendor	root	-	-	-	-	-
+sweep-impact/1	k58	configured	state	yes	-	assessor-read	-	cat.B-58	B-58	fs-list set=k-backup	root	-	-	-	-	-
+sweep-impact/1	k63	configured	state	yes	-	assessor-read	-	cat.B-63	B-63	fs-list set=log-dirs; fs-stat set=l-derived	root	-	-	-	-	-
+sweep-malware/1	k12	effective	state	yes	-	assessor-read	-	cat.B-12	B-12	ps-short	root	-	-	-	-	-
+sweep-malware/1	k13	effective	state	yes	-	assessor-read	-	cat.B-13	B-13	ps-args	root	-	-	-	-	-
+sweep-malware/1	k14	effective	state	yes	-	assessor-read	-	cat.B-14	B-14	ps-links view=links	root	-	-	-	-	-
+sweep-malware/1	k15	effective	state	yes	-	assessor-read	-	cat.B-15	B-15	px-hash set=x-deleted-exe	root	-	-	-	-	-
+sweep-malware/1	k18	effective	state	yes	-	assessor-read	-	cat.B-18	B-18	ps-links view=fds	root	-	-	-	-	-
+sweep-malware/1	k19	effective	state	yes	-	assessor-read	-	cat.B-19	B-19	rd-fixed set=k-mods; fs-list set=k-moddir	root	-	-	-	-	-
+sweep-malware/1	k23	effective	state	yes	-	assessor-read	-	cat.B-23	B-23	fs-list set=vol-dirs; fs-hash set=x-volfiles	root	-	-	-	-	-
+sweep-malware/1	k25	effective	state	yes	-	assessor-read	-	cat.B-25	B-25	rd-fixed set=k-trace; fs-list set=k-bpf	root	-	-	-	-	-
+sweep-malware/1	k31	configured	state	yes	-	assessor-read	-	cat.B-31	B-31	fs-walk sel=since	root	-	-	-	-	-
+sweep-malware/1	k33	configured	state	yes	-	assessor-read	-	cat.B-33	B-33	fs-walk sel=suid	root	-	-	-	-	-
+sweep-malware/1	k35	configured	state	yes	-	assessor-read	-	cat.B-35	B-35	fs-list set=s-bin	root	-	-	-	-	-
+sweep-malware/1	k46	configured	state	yes	-	fact-condition	anomalies.open [category=B-46] = 0	cat.B-46	B-46	rd-persist set=p-all	root	-	-	-	-	-
+sweep-malware/1	k47	configured	state	yes	-	fact-condition	anomalies.open [category=B-47] = 0	cat.B-47	B-47	rd-persist set=p-all; rd-persist set=p-homes-units; unit-states; fs-list set=p-systemd-vendor	root	-	-	-	-	-
+sweep-malware/1	k48	configured	state	yes	-	fact-condition	anomalies.open [category=B-48] = 0	cat.B-48	B-48	rd-persist set=p-all; fs-list set=s-bin	root	-	-	-	-	-
+sweep-malware/1	k50	configured	state	yes	-	fact-condition	anomalies.open [category=B-50] = 0	cat.B-50	B-50	rd-persist set=p-all; fs-stat set=p-homes-shell	root	-	-	-	-	-
+sweep-malware/1	k51	configured	state	yes	-	fact-condition	anomalies.open [category=B-51] = 0	cat.B-51	B-51	rd-persist set=p-all	root	-	-	-	-	-
+sweep-malware/1	k52	configured	state	yes	-	fact-condition	anomalies.open [category=B-52] = 0	cat.B-52	B-52	rd-persist set=p-all; fs-list set=p-kmod-extra	root	-	-	-	-	-
+sweep-malware/1	k53	configured	state	yes	-	fact-condition	anomalies.open [category=B-53] = 0	cat.B-53	B-53	rd-persist set=p-all; fs-list set=p-systemd-vendor	root	-	-	-	-	-
+sweep-malware/1	k70	configured	state	yes	-	assessor-read	-	cat.B-70	B-70	fs-list path; fs-walk sel=since	root	-	-	-	-	web-server
+sweep-malware/1	k72	configured	state	yes	-	assessor-read	-	cat.B-72	B-72	fs-list set=w-mods	root	-	-	-	-	web-server
+sweep-malware/1	o1	configured	state	no	-	assessor-read	-	sweep-malware.o1	-	-	-	cross-view-listing,rebuild-record	-	-	-	-
+sweep-account/1	k10	effective	state	yes	-	assessor-read	-	cat.B-10	B-10	who; fs-list set=k-sessions	root	-	-	-	-	-
+sweep-account/1	k11	configured	state	yes	-	assessor-read	-	cat.B-11	B-11	cp-log set=l-logins	root	-	-	-	-	-
+sweep-account/1	k38	configured	state	yes	-	fact-condition	anomalies.open [category=B-38] = 0	cat.B-38	B-38	rd-fixed set=i-accounts; cfg-get set=c-resolver,dset=resolver	root	-	-	-	-	-
+sweep-account/1	k39	configured	state	yes	-	assessor-read	-	cat.B-39	B-39	pw-age	root	-	-	-	-	-
+sweep-account/1	k40	configured	state	yes	-	assessor-read	-	cat.B-40	B-40	rd-access set=c-authz	root	-	-	-	-	-
+sweep-account/1	k41	configured	state	yes	-	fact-condition	anomalies.open [category=B-41] = 0	cat.B-41	B-41	rd-trust set=t-homes-auth; fs-stat set=t-homes-auth	root	-	-	-	-	-
+sweep-secret-leftover/1	k16	effective	state	yes	-	assessor-read	-	cat.B-16	B-16	p-env	root	-	-	-	-	-
+sweep-secret-leftover/1	k23	effective	state	yes	-	assessor-read	-	cat.B-23	B-23	fs-list set=vol-dirs; fs-hash set=x-volfiles	root	-	-	-	-	-
+sweep-secret-leftover/1	k42	configured	state	yes	-	assessor-read	-	cat.B-42	B-42	fs-stat set=s-never; fs-list set=t-homes-ssh	root	-	-	-	-	-
+sweep-secret-leftover/1	k45	configured	state	yes	-	assessor-read	-	cat.B-45	B-45	rd-history set=h-admin; fs-stat set=h-all	root	-	-	-	-	-
+sweep-secret-leftover/1	k49	configured	state	yes	-	assessor-read	-	cat.B-49	B-49	fs-list set=c-env	root	-	-	-	-	-
+sweep-secret-leftover/1	k69	configured	state	yes	-	assessor-read	-	cat.B-69	B-69	cfg-get dset=httpd; fs-hash set=w-conf	root	-	-	-	-	web-server
+q-initial-access/1	k06	effective	state	yes	-	fact-condition	anomalies.open [category=B-06] = 0	cat.B-06	B-06	sock-listen set=k-tcp; rd-fixed set=k-udp	root	-	-	-	-	-
+q-initial-access/1	k43	configured	state	yes	-	assessor-read	-	cat.B-43	B-43	cfg-get set=c-sshd,dset=sshd; fs-stat set=c-sshd	root	-	-	-	-	-
+q-initial-access/1	k61	configured	state	yes	-	assessor-read	-	cat.B-61	B-61	fs-list set=log-dirs	root	-	-	-	-	-
+q-initial-access/1	k11	configured	state	yes	-	assessor-read	-	cat.B-11	B-11	cp-log set=l-logins	root	-	-	-	window	-
+q-initial-access/1	k65	configured	state	yes	-	assessor-read	-	cat.B-65	B-65	z-log set=l-keep	root	-	-	-	window	-
+q-initial-access/1	k66	configured	state	yes	-	assessor-read	-	cat.B-66	B-66	jr-export	root	-	-	-	window	-
+q-initial-access/1	k71	configured	state	yes	-	assessor-read	-	cat.B-71	B-71	fs-list set=w-logs; z-log path	root	-	-	-	window	web-server
+q-execution/1	k05	configured	state	yes	-	assessor-read	-	cat.B-05	B-05	cfg-get set=c-audit,dset=auditd; auditctl q=status; auditctl q=rules	root	-	-	-	-	-
+q-execution/1	k45	configured	state	yes	-	assessor-read	-	cat.B-45	B-45	rd-history set=h-admin; fs-stat set=h-all	root	-	-	-	-	-
+q-execution/1	k65	configured	state	yes	-	assessor-read	-	cat.B-65	B-65	z-log set=l-keep	root	-	-	-	window	-
+q-execution/1	k66	configured	state	yes	-	assessor-read	-	cat.B-66	B-66	jr-export	root	-	-	-	window	-
+q-execution/1	k71	configured	state	yes	-	assessor-read	-	cat.B-71	B-71	fs-list set=w-logs; z-log path	root	-	-	-	window	web-server
+q-persistence/1	k46	configured	state	yes	-	fact-condition	anomalies.open [category=B-46] = 0	cat.B-46	B-46	rd-persist set=p-all	root	-	-	-	-	-
+q-persistence/1	k47	configured	state	yes	-	fact-condition	anomalies.open [category=B-47] = 0	cat.B-47	B-47	rd-persist set=p-all; rd-persist set=p-homes-units; unit-states; fs-list set=p-systemd-vendor	root	-	-	-	-	-
+q-persistence/1	k48	configured	state	yes	-	fact-condition	anomalies.open [category=B-48] = 0	cat.B-48	B-48	rd-persist set=p-all; fs-list set=s-bin	root	-	-	-	-	-
+q-persistence/1	k50	configured	state	yes	-	fact-condition	anomalies.open [category=B-50] = 0	cat.B-50	B-50	rd-persist set=p-all; fs-stat set=p-homes-shell	root	-	-	-	-	-
+q-persistence/1	k53	configured	state	yes	-	fact-condition	anomalies.open [category=B-53] = 0	cat.B-53	B-53	rd-persist set=p-all; fs-list set=p-systemd-vendor	root	-	-	-	-	-
+q-persistence/1	k61	configured	state	yes	-	assessor-read	-	cat.B-61	B-61	fs-list set=log-dirs	root	-	-	-	-	-
+q-persistence/1	k65	configured	state	yes	-	assessor-read	-	cat.B-65	B-65	z-log set=l-keep	root	-	-	-	window	-
+q-persistence/1	k66	configured	state	yes	-	assessor-read	-	cat.B-66	B-66	jr-export	root	-	-	-	window	-
+q-privilege-escalation/1	k05	configured	state	yes	-	assessor-read	-	cat.B-05	B-05	cfg-get set=c-audit,dset=auditd; auditctl q=status; auditctl q=rules	root	-	-	-	-	-
+q-privilege-escalation/1	k40	configured	state	yes	-	assessor-read	-	cat.B-40	B-40	rd-access set=c-authz	root	-	-	-	-	-
+q-privilege-escalation/1	k45	configured	state	yes	-	assessor-read	-	cat.B-45	B-45	rd-history set=h-admin; fs-stat set=h-all	root	-	-	-	-	-
+q-privilege-escalation/1	k65	configured	state	yes	-	assessor-read	-	cat.B-65	B-65	z-log set=l-keep	root	-	-	-	window	-
+q-privilege-escalation/1	k66	configured	state	yes	-	assessor-read	-	cat.B-66	B-66	jr-export	root	-	-	-	window	-
+q-defence-impairment-and-stealth/1	k02	configured	state	yes	-	assessor-read	-	cat.B-02	B-02	clock; rd-fixed set=k-clock; cfg-get set=c-login,dset=login	root	-	-	-	-	-
+q-defence-impairment-and-stealth/1	k05	configured	state	yes	-	assessor-read	-	cat.B-05	B-05	cfg-get set=c-audit,dset=auditd; auditctl q=status; auditctl q=rules	root	-	-	-	-	-
+q-defence-impairment-and-stealth/1	k56	configured	state	yes	-	assessor-read	-	cat.B-56	B-56	cfg-get set=c-logging,dset=journald; cfg-get set=c-logging,dset=rsyslog-fwd; cfg-get set=c-logging,dset=logrotate	root	-	-	-	-	-
+q-defence-impairment-and-stealth/1	k63	configured	state	yes	-	assessor-read	-	cat.B-63	B-63	fs-list set=log-dirs; fs-stat set=l-derived	root	-	-	-	-	-
+q-defence-impairment-and-stealth/1	k64	configured	state	yes	-	assessor-read	-	cat.B-64	B-64	log-edge edge=first; log-edge edge=last; jr-meta q=boots	root	-	-	-	window	-
+q-defence-impairment-and-stealth/1	k65	configured	state	yes	-	assessor-read	-	cat.B-65	B-65	z-log set=l-keep	root	-	-	-	window	-
+q-defence-impairment-and-stealth/1	k66	configured	state	yes	-	assessor-read	-	cat.B-66	B-66	jr-export	root	-	-	-	window	-
+q-credential-access/1	k05	configured	state	yes	-	assessor-read	-	cat.B-05	B-05	cfg-get set=c-audit,dset=auditd; auditctl q=status; auditctl q=rules	root	-	-	-	-	-
+q-credential-access/1	k42	configured	state	yes	-	assessor-read	-	cat.B-42	B-42	fs-stat set=s-never; fs-list set=t-homes-ssh	root	-	-	-	-	-
+q-credential-access/1	k45	configured	state	yes	-	assessor-read	-	cat.B-45	B-45	rd-history set=h-admin; fs-stat set=h-all	root	-	-	-	-	-
+q-credential-access/1	k65	configured	state	yes	-	assessor-read	-	cat.B-65	B-65	z-log set=l-keep	root	-	-	-	window	-
+q-credential-access/1	k66	configured	state	yes	-	assessor-read	-	cat.B-66	B-66	jr-export	root	-	-	-	window	-
+q-lateral-movement/1	k41	configured	state	yes	-	fact-condition	anomalies.open [category=B-41] = 0	cat.B-41	B-41	rd-trust set=t-homes-auth; fs-stat set=t-homes-auth	root	-	-	-	-	-
+q-lateral-movement/1	k45	configured	state	yes	-	assessor-read	-	cat.B-45	B-45	rd-history set=h-admin; fs-stat set=h-all	root	-	-	-	-	-
+q-lateral-movement/1	k11	configured	state	yes	-	assessor-read	-	cat.B-11	B-11	cp-log set=l-logins	root	-	-	-	window	-
+q-lateral-movement/1	k65	configured	state	yes	-	assessor-read	-	cat.B-65	B-65	z-log set=l-keep	root	-	-	-	window	-
+q-lateral-movement/1	k66	configured	state	yes	-	assessor-read	-	cat.B-66	B-66	jr-export	root	-	-	-	window	-
+q-collection/1	k23	effective	state	yes	-	assessor-read	-	cat.B-23	B-23	fs-list set=vol-dirs; fs-hash set=x-volfiles	root	-	-	-	-	-
+q-collection/1	k31	configured	state	yes	-	assessor-read	-	cat.B-31	B-31	fs-walk sel=since	root	-	-	-	-	-
+q-collection/1	k45	configured	state	yes	-	assessor-read	-	cat.B-45	B-45	rd-history set=h-admin; fs-stat set=h-all	root	-	-	-	-	-
+q-collection/1	k65	configured	state	yes	-	assessor-read	-	cat.B-65	B-65	z-log set=l-keep	root	-	-	-	window	-
+q-collection/1	k66	configured	state	yes	-	assessor-read	-	cat.B-66	B-66	jr-export	root	-	-	-	window	-
+q-command-and-control/1	k08	effective	state	yes	-	assessor-read	-	cat.B-08	B-08	rd-fixed set=k-tcp	root	-	-	-	-	-
+q-command-and-control/1	k54	configured	state	yes	-	assessor-read	-	cat.B-54	B-54	cfg-get set=c-resolver,dset=resolver; rd-access set=c-authz; fs-list set=c-roots	root	-	-	-	-	-
+q-command-and-control/1	k65	configured	state	yes	-	assessor-read	-	cat.B-65	B-65	z-log set=l-keep	root	-	-	-	window	-
+q-command-and-control/1	k66	configured	state	yes	-	assessor-read	-	cat.B-66	B-66	jr-export	root	-	-	-	window	-
+q-command-and-control/1	o1	effective	state	no	-	assessor-read	-	outside-network	-	-	-	monitoring-telemetry,log-receiver-export,perimeter-ruleset	-	-	window	-
+q-exfiltration/1	k08	effective	state	yes	-	assessor-read	-	cat.B-08	B-08	rd-fixed set=k-tcp	root	-	-	-	-	-
+q-exfiltration/1	k45	configured	state	yes	-	assessor-read	-	cat.B-45	B-45	rd-history set=h-admin; fs-stat set=h-all	root	-	-	-	-	-
+q-exfiltration/1	k65	configured	state	yes	-	assessor-read	-	cat.B-65	B-65	z-log set=l-keep	root	-	-	-	window	-
+q-exfiltration/1	k66	configured	state	yes	-	assessor-read	-	cat.B-66	B-66	jr-export	root	-	-	-	window	-
+q-exfiltration/1	k71	configured	state	yes	-	assessor-read	-	cat.B-71	B-71	fs-list set=w-logs; z-log path	root	-	-	-	window	web-server
+q-exfiltration/1	o1	effective	state	no	-	assessor-read	-	outside-network	-	-	-	monitoring-telemetry,log-receiver-export,perimeter-ruleset	-	-	window	-
+q-impact/1	k31	configured	state	yes	-	assessor-read	-	cat.B-31	B-31	fs-walk sel=since	root	-	-	-	-	-
+q-impact/1	k46	configured	state	yes	-	fact-condition	anomalies.open [category=B-46] = 0	cat.B-46	B-46	rd-persist set=p-all	root	-	-	-	-	-
+q-impact/1	k58	configured	state	yes	-	assessor-read	-	cat.B-58	B-58	fs-list set=k-backup	root	-	-	-	-	-
+q-impact/1	k65	configured	state	yes	-	assessor-read	-	cat.B-65	B-65	z-log set=l-keep	root	-	-	-	window	-
+q-impact/1	k66	configured	state	yes	-	assessor-read	-	cat.B-66	B-66	jr-export	root	-	-	-	window	-
+q-window-start/1	e1	effective	state	yes	yes	fact-condition	log-coverage.oldest < @window-start	q-window-start.e1	B-64	log-edge edge=first; jr-meta q=header	root	-	-	-	window	-
+q-window-start/1	e2	effective	state	yes	-	assessor-read	-	q-window-start.e2	B-11,B-65,B-66	cp-log set=l-logins; z-log set=l-keep; jr-export	root	-	-	-	window	-
+h-01/1	e1	effective	state	yes	-	assessor-read	-	h-01.e1	B-27,B-30	nft-list; ipt-save fam=4; ipt-save fam=6; fwd-zones	root	-	stored,running	-	-	-
+h-01/1	c1	configured	state	yes	-	assessor-read	-	h-01.c1	B-29	rd-access set=c-fw	root	-	stored,running	-	-	-
+h-02/1	e1	effective	state	yes	-	fact-condition	listeners.port present	h-02.e1	B-06,B-07	sock-listen set=k-tcp; rd-fixed set=k-udp; ps-links view=sock	root	-	-	-	-	-
+h-02/1	e2	effective	state	yes	-	assessor-read	-	h-02.e2	B-27	nft-list; ipt-save fam=4; ipt-save fam=6	root	-	-	-	-	-
+h-03/1	c1	configured	state	yes	-	fact-condition	accounts-keys.admin [kind=account] present	h-03.c1	B-38,B-40	rd-fixed set=i-accounts; rd-access set=c-authz	root	-	-	-	-	-
+h-04/1	c1	configured	state	yes	-	assessor-read	-	h-04.c1	B-43,B-44	cfg-get set=c-sshd,dset=sshd; rd-persist set=p-hooks	root	-	-	-	-	-
+h-04/1	c2	configured	state	yes	-	fact-condition	accounts-keys.login [kind=account] present	h-04.c2	B-38,B-41	rd-fixed set=i-accounts; rd-trust set=t-homes-auth	root	-	-	-	-	-
+h-05/1	c1	configured	state	yes	-	fact-condition	log-coverage.recorded present; log-coverage.keep_days present	h-05.c1	B-05,B-56	cfg-get set=c-audit,dset=auditd; auditctl q=rules; cfg-get set=c-logging,dset=journald; cfg-get set=c-logging,dset=logrotate	root	-	-	-	-	-
+h-05/1	e1	effective	state	yes	-	fact-condition	log-coverage.oldest present	h-05.e1	B-64	log-edge edge=first; jr-meta q=header	root	-	-	-	-	-
+h-06/1	c1	configured	state	yes	-	assessor-read	-	h-06.c1	B-56	cfg-get set=c-logging,dset=rsyslog-fwd	root	-	-	-	-	-
+h-06/1	e1	effective	state	yes	-	assessor-read	-	h-06.e1	B-12	ps-short	root	-	-	-	-	-
+h-07/1	c1	configured	state	yes	-	fact-condition	identity.release present	h-07.c1	B-03	rd-fixed set=k-ident	root	-	-	-	-	-
+h-07/1	c2	configured	state	yes	-	fact-condition	packages.version present	h-07.c2	B-60	pkg-rpm; rd-fixed set=pkg-dpkg	root	-	-	-	-	-
+h-08/1	e1	effective	state	yes	-	assessor-read	-	h-08.e1	B-59	fs-list set=s-boot; rd-fixed set=k-ident	root	-	-	-	-	-
+h-08/1	e2	effective	state	yes	-	fact-condition	processes.deleted present	h-08.e2	B-14	ps-links view=links	root	-	-	-	-	-
+h-09/1	c1	configured	state	yes	-	assessor-read	-	h-09.c1	B-57	cfg-get set=c-login,dset=login	root	-	-	-	-	-
+h-09/1	e1	effective	state	yes	-	assessor-read	-	h-09.e1	B-02,B-12	clock; ps-short	root	-	-	-	-	-
+h-10/1	e1	effective	state	yes	-	assessor-read	-	h-10.e1	B-12,B-55	rd-fixed set=k-mac; ps-short	root	-	-	-	-	-
+h-11/1	c1	configured	state	yes	-	fact-condition	persistence.account present	h-11.c1	B-46,B-47	rd-persist set=p-all; unit-states	root	-	-	-	-	-
+h-11/1	c2	configured	state	yes	-	assessor-read	-	h-11.c2	B-40	rd-access set=c-authz	root	-	-	-	-	-
+h-12/1	c1	configured	state	yes	-	fact-condition	accounts-keys.last_change_day [kind=password-age] present	h-12.c1	B-39	pw-age	root	-	-	-	-	-
+h-12/1	c2	configured	state	yes	-	fact-condition	accounts-keys.mtime [kind=key-file] present	h-12.c2	B-41	fs-stat set=t-homes-auth	root	-	-	-	-	-
+h-13/1	e1	effective	state	yes	-	assessor-read	-	h-13.e1	B-27	nft-list; ipt-save fam=4; ipt-save fam=6	root	-	-	-	-	-

@@ -1,0 +1,216 @@
+key	text
+fi.closed	closed
+fi.compensated	compensated: a named control reduces the risk, the cause remains
+fi.open	open
+fi.not-verified	not verified (counts as open)
+fi.not-applicable	does not concern this host
+fi.deviation-found	deviation found
+fi.none-found-in-scope	none found in the scope examined (not counted as closed)
+fi.answered	answered
+fi.unanswered	unanswered
+fi.meets	meets the criterion
+fi.does-not-meet	does not meet the criterion
+fi.observed	observed (no judgement)
+fi.host-untrusted	signs were found that the host reports falsely, so nothing it says can decide this
+fi.criterion-unsourced	no criterion with a source yet
+fi.cause-not-established	it is not known what the intruder used, so nothing can say that none is left
+fi.not-collected	not collected yet
+fi.withheld	kept back, not given to the examiner
+fi.unreadable	cannot be read from this host with the methods of this round
+fi.partial-coverage	not every member could be examined
+fi.out-of-window	the log does not reach back over the period
+fi.needs-test	cannot be decided on the host: needs a real test from outside
+fi.needs-off-host	cannot be decided on the host: needs evidence from outside
+fi.eviction-not-evidenced	no evidence that the change came after every way in was shut
+fi.dependency-open	waits for the result of another item
+fi.load	the host was busier than the threshold, so the collector skipped this step
+fi.over-max-log-kib	this log part is larger than the probe takes by default
+fi.heavy-not-opted-in	a heavy step, which runs only when the user opts in
+fi.not-packaged	this step was never put into a package
+fi.since-after-window	it looked back to a day after the start of the window only
+fi.runner-limit	a listing was longer or deeper than the step takes, so a part of it was not seen
+fi.budget	the budget of that run was used up
+fi.no-deviation-found	host side examined, no deviation from the criterion
+fi.partly	host side examined in part
+fi.not-examined	host side not examined
+fi.effective-outside	the running state is confirmed from outside the host
+fi.effective-outside-conditional	the running state is confirmed from outside; the settings and what could undo them are as the host reports (conditional)
+fi.host-reported	as the host reports
+fi.host-reported-conditional	as the host reports (conditional: true only as far as the host reports truthfully)
+fi.single-method	examined by one method only
+fi.asserted-element	some parts were read and judged by the examiner and cannot be re-computed by a script
+fi.criterion-after-evidence	the criterion was set or changed after evidence had been seen
+fi.authorised-after-evidence	an authorised entry was added after evidence had been seen
+fi.revert-path-not-examined	what could undo the fix was not examined
+fi.stored-off-host	stored off the host but produced by it, so it counts as host evidence
+fi.supplied-by-remediator	the evidence from outside came from the remediator alone
+fi.screenshot-record	the evidence from outside is a screenshot
+fi.custody-gap	for part of the way nothing shows that the files were not changed
+fi.weak-transfer-hash	the transfer hash is not SHA-256
+fi.incomplete-run	that collection did not reach its end
+fi.draft-collector	the collector was never tried on a host like this (DRAFT)
+fi.modified-collector	the collector was changed during this audit and is no release
+fi.tools-unverified	the host's own tools were not compared with the vendor's
+fi.preload-declared	a library is loaded into every program, as the owner declared
+fi.kit-unverified-on-host	the kit's files were not verified on the host, which has no SHA-256 tool
+fi.clock-outside-bracket	the host's clock is outside the expected time
+fi.clock-unknown	the error of the host's clock is not known
+fi.eviction-time-from-host	the time the ways in were shut is a time of the host
+fi.identity-as-declared	the machine is identified by what people said only
+fi.operator-is-remediator	the collector was run by the person who made the fix
+fi.collected-during-remediation	collected while the host was still being fixed
+fi.effective-rebuild	rebuilt from a trusted source (rebuild record)
+fi.condition.1	rebuilt from a trusted source
+fi.condition.2	not rebuilt; compromise bounded below admin
+fi.condition.3	not rebuilt; administrative compromise evidenced or not excluded
+fi.condition.4	host-untrusted
+fi.asof	results as of the collection dates {first} to {last}; re-test by {date}
+fi.no-opinion	this is not an opinion on the security of the host and certifies nothing
+fi.counts-open	counts as open
+fi.total	items for this host: {total}
+fi.signoff	not closed for sign-off (default rule): {n} of {m}
+fi.cond3	under host condition 3 a result that reads a configured or revert element on the host cannot count as closed by the default rule
+fi.sweeps	Sweeps cannot be closed: their best result is "none found in scope". That is by design, not unfinished work.
+fi.not-examined-places	known locations not examined in this version
+fi.shut-host	known access paths shut at {time} (as the host reports)
+fi.shut-outside	eviction evidenced at {time} [{source}]
+fi.evict-claimed	eviction claimed at {time} by {who}; not evidenced because: {why}
+fi.evict-paths	The eviction is computed from the known access paths only. Whether other means of access exist is the subject of the sweeps, whose results are listed separately.
+fi.rel.after-shut-host	changed after the known access paths were shut (as the host reports)
+fi.rel.after-shut	changed after the known access paths were shut
+fi.rel.after-claimed	changed after the claimed eviction; eviction not evidenced
+fi.rel.before	changed before the access paths were shut; the credential must be changed again
+fi.rel.same-day	changed on the day the access paths were shut; the host records this date in days: not decidable
+fi.rel.undated	the time of the change is not known
+fi.no-free	this audit does not state that the host is free of compromise
+fi.needed	to close the following items, this evidence is needed from these people:
+fi.elements	{n} elements computed, {m} asserted
+fi.not-again	not collected again in the latest bundle; a later change would not have been seen
+fi.nobody-watches	nobody watches for the events that void a result once the audit ends
+fi.no-age	no maximum age was set
+fi.correction-unknown	correction unknown
+fi.not-evaluated	not evaluated in this run
+fi.final	FINAL
+fi.draft-check	DRAFT — completeness check not passed
+fi.draft-accept	DRAFT — produced by an AI agent; not accepted by a human assessor
+fi.self	self-assessment (the examiner or the assessor is the person who made the fixes)
+fi.independent	independent of the remediation
+fi.same-line	same reporting line
+fi.typed	typed by the assessor
+fi.relayed	relayed by {user}, reference {document}
+fi.auth-reported	authorisation reported by {user}, no record
+fi.stopped	collection was stopped
+fi.basic-only	basic host facts only — no incident item was verified
+fi.assessor	assessor of record
+fi.declared	as declared
+fi.by-statement	explained by statement (no evidence)
+fi.lower	lower confidence
+fi.sev.high	high
+fi.sev.medium	medium
+fi.sev.low	low
+fi.sev	severity {rating}; suggested - the owner decides
+fi.evidenced	evidenced
+fi.assumed	assumed (no evidence)
+fi.h.title	Audit of host {host} after the incident {case}
+fi.h.kind	What this is: a check of whether each fix is in place, from what a person collected on the host and from records of other systems.
+fi.h.host	Host: {host}; identity: {identity}; condition: {condition}
+fi.h.assessor	Assessor of record: {name}; {how}; {independence}
+fi.h.no-assessor	Not accepted by a human assessor
+fi.h.ai	Prepared by an AI agent with the skill incident-live-host-audit {version}; the scripts computed the results, the agent read what is marked as read by the examiner
+fi.h.auth	Authorised by {name}, reference {reference}
+fi.h.totals	Results
+fi.risks.none	No item of the plan is left to rank. That says nothing about what was found on the host.
+fi.h.to-act	Found on the host, to act on
+fi.to-act.order	These belong to no item of the plan. They stand in the order they were found, not by weight.
+fi.h.risks	The three highest remaining risks
+fi.h.next	What to do next, and who can supply it
+fi.h.conclusion	Conclusion
+fi.h.provenance	Status and provenance
+fi.h.scope	Scope and limits
+fi.h.chain	The incident as the brief gives it
+fi.h.items	Results for each item
+fi.h.sweeps	Searches for what else may exist
+fi.h.questions	Questions
+fi.h.hygiene	Basic facts of the host
+fi.h.anomalies	Unusual things found, and how each was resolved
+fi.h.indicators	Search for the indicators of the brief
+fi.h.index	Evidence index
+fi.h.method	Method
+fi.t.item	Item
+fi.t.result	Result
+fi.t.confidence	Confidence
+fi.t.count	Count
+fi.t.why	Why
+fi.t.severity	Severity
+fi.t.owner	Owner
+fi.t.statement	What was to be shown
+fi.t.level	Level
+fi.unassigned	unassigned
+fi.withdrawn	withdrawn
+fi.none	none
+fi.checkid	Check {id}: {state}
+fi.check.passed	every line holds and every acknowledgement was given
+fi.check.not	not complete
+fi.check.ack	acknowledgements still needed
+fi.seal	Seal {seal}
+fi.answer.positive	yes
+fi.answer.negative	no sign found in the scope examined
+fi.rebuilt.yes	host rebuilt
+fi.rebuilt.no	host not rebuilt
+fi.vector.yes	the way in is established
+fi.vector.no	the way in is not established
+fi.part.met	shown
+fi.part.deviates	differs
+fi.part.missing	missing
+fi.lower-by	{lower}: {why}
+fi.not-returned	{id} was issued and did not come back
+fi.no-place	(no list in this version)
+fi.others	Not audited: {hosts}
+fi.not-done	Not done: no traffic was sent to the host, no memory and no disk image was taken, nothing was cleaned.
+fi.sev-method	Severity follows one table of who can reach the weakness and what it gives; an input marked assumed was not shown and is taken at its worst.
+vd.resolve.title	Anomalies explained by a person's word - host {host}
+vd.resolve.what	A yes records each explanation as somebody's statement. No evidence stands behind it, and the findings will say so.
+vd.resolve.row	{id} {object}
+vd.resolve.says	  {who} says: {text}
+vd.ack.title	Points to acknowledge - check {id} - host {host}
+vd.ack.what	Each line below leans the result towards good news and no script can decide it. A yes says that you read the lists. It does not say that you agree.
+vd.ack.AK1	AK1 good news whose criterion was set or changed after evidence had come in
+vd.ack.AK2	AK2 items that do not concern this host
+vd.ack.AK3	AK3 anomalies explained by evidence that the host itself gave
+vd.ack.AK4	AK4 records from outside the host, criterion sources included
+vd.ack.AK5	AK5 runs made by another account than the one agreed
+vd.ack.AK6	AK6 good news that rests on a collector changed during this audit
+vd.accept.title	Acceptance of the results - host {host} - check {id}: {state}
+vd.accept.what	The assessor of record, {name}, accepts this table with the limits below. It is no statement that the host is free of compromise.
+vd.accept.good	Results that are good news
+vd.accept.rest	All other results
+vd.accept.limits	Limits
+vd.accept.acks	Points acknowledged
+vd.limit.title	Stopping with something left open - host {host}
+vd.limit.pending	Nothing more will be collected for the parts below. The items that need them stay not verified, which counts as open.
+vd.limit.ceiling	The audit has reached a ceiling that protects the host: {what}. A yes allows one more round.
+fi.tactics	How the intruder did the following was not established; this audit cannot state that they are closed: {list}
+fi.evcond.1	the way in is not established
+fi.evcond.2	a known way in is not shown shut
+fi.evcond.3	an item about persistence, malware or an account is open
+fi.evcond.4	there are signs of activity after that time
+fi.evcond.0	no item dates it
+fi.asks-head	What is needed
+fi.asks-who	From where
+fi.from.reader	the examiner reads what was collected
+fi.from.collect	another collection from this host
+fi.from.criterion	a criterion with a source, from the vendor or the owner
+fi.tac.initial-access	initial access
+fi.tac.execution	execution
+fi.tac.persistence	persistence
+fi.tac.privilege-escalation	privilege escalation
+fi.tac.defence-impairment-and-stealth	defence impairment and stealth
+fi.tac.credential-access	credential access
+fi.tac.lateral-movement	lateral movement
+fi.tac.collection	collection
+fi.tac.command-and-control	command and control
+fi.tac.exfiltration	exfiltration
+fi.tac.impact	impact
+fi.regressed	better in the earlier audit than now
+fi.retest-of	This audit tests the audit {audit} again
+fi.previous	In the audit before
