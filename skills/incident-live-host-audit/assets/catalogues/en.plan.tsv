@@ -1,0 +1,333 @@
+# Texts of plan.py: the plan sheet, the amendment sheet, names of the data categories.
+key	text
+plan.freeze.title	Plan to freeze - host {host}, case {case}
+plan.freeze.what	A yes fixes, before any evidence is seen, what must be shown for each item. A later change is an amendment, and the findings show it.
+plan.freeze.approver	Whoever answers approves the plan. It is recorded for the analyst of this audit: {name}.
+plan.freeze.hash	plan {hash}
+plan.freeze.rows	{total} rows: {items} items of brief revision {revision}, {hygiene} rows of {baseline}
+plan.freeze.nobrief	{hygiene} rows of {baseline}. There is no brief: only basic host facts are reported, and no item of an incident is verified.
+plan.freeze.rules	Parts by the rule that decides them: {facts} computed from fact tables, {patterns} computed with shipped patterns, {reads} read and judged by a person
+plan.freeze.nosource	No source is registered yet for the threshold of: {ids}. These stay "not verified" until one is.
+plan.freeze.allsourced	Every threshold has a registered source, or no item needs one.
+plan.freeze.unchanged	The same as in the audit that this one tests again: {ids}
+plan.freeze.changed	Not the same as in the audit that this one tests again: {ids}
+plan.frozen.head	Frozen with the plan:
+plan.frozen.window	start of the incident window: {value} (level {level})
+plan.frozen.nowindow	start of the incident window: none given
+plan.frozen.privilege	rights the intruder had: {value} (level {level})
+plan.frozen.authorised	authorised entries: {count}, as of brief revision {revision}
+plan.frozen.eviction	eviction: claimed for {when} by {who}; its time is computed at judgement and is not frozen
+plan.frozen.noeviction	eviction: no time was claimed; its time is computed at judgement and is not frozen
+plan.head.fix	What must be shown closed
+plan.head.sweep	What must be searched (never reported as closed)
+plan.head.question	What must be answered
+plan.head.hygiene	Basic facts of the host
+plan.mark.way-in	way in
+plan.mark.entry-point	entry point
+plan.line.fix	{id} counts as closed only when we see that {seen}{revert}{outside}.
+plan.line.fix.outside	{id} cannot be decided on the host. It counts as closed only when it is shown from outside the host that {outside}.
+plan.part.revert	; that nothing on the host can bring the old state back: {list}
+plan.part.outside	; and, shown from outside the host, that {list}
+plan.part.also	; and also {list}
+plan.line.eviction	It also counts only when the change came after the known ways in were shut.
+plan.line.sweep	{id} gives at best "none found in scope", and only when all of these were read completely and nothing in them is left unexplained: {seen}{outside}.
+plan.line.outside	Not examined in this version: {list}.
+plan.line.question.negative	{id} is answered "no sign" only when all of these were read completely, reach back over the incident window and show none: {seen}{outside}.
+plan.line.question.positive	{id} is answered "yes" only when we see that {seen}{outside}.
+plan.line.hygiene	{id} reports {seen}.
+plan.head.hygiene.note	These rows report values. No criterion with a source is registered for them, so they judge nothing.
+plan.line.link	If it stays open, {control} counts as its control until {end} (claim {claim}). What would defeat it: {defeats}.
+plan.line.depends	It waits for the result of: {ids}.
+plan.line.threshold.lookup	Threshold: the row of {source} for the release that the probe reports.
+plan.line.threshold.value	Threshold: {value}, from {source}.
+plan.line.threshold.none	Threshold: no source yet. It must come from the vendor of the installed package, or from the organisation's own rule.
+plan.read.category	every line of "{category}" was read, and nothing in it is left unexplained
+plan.any	any
+plan.amend.title	Amendment of the plan - host {host}, case {case}
+plan.amend.what	A yes changes the frozen plan. The findings list every amendment.
+plan.amend.hash	amendment {hash}: plan {old} becomes {new}
+plan.amend.brief	The brief was imported again: revision {old} becomes {new}.
+plan.amend.frozen	Values frozen with the plan change:
+plan.amend.add	{id} is new (label {label}).
+plan.amend.change	{id} changes (label {label}).
+plan.amend.withdraw	{id} is withdrawn. It stays listed as withdrawn. Reason: {reason}
+plan.amend.reason	Reason: {reason}
+plan.amend.old	until now:
+plan.amend.new	from now on:
+plan.amend.evidence	Evidence for {id} is here already: {steps}
+plan.amend.noevidence	No evidence for {id} is here yet.
+plan.amend.other	Only links or marks change, not what must be shown.
+plan.amend.c14	C14 - the criterion changes although evidence is here already: {ids}. The findings show the outcome under the old and under the new criterion.
+plan.say.vuln-package.c1	the installed version of {package} is the fixed version of the vendor or a later one
+plan.say.vuln-package.e1	the program file on disk was replaced by this update
+plan.say.vuln-package.e2	every process of {program} started after the update
+plan.say.vuln-package.e3	no process of {program} still runs a deleted program file
+plan.say.no-restart-pending	no restart is pending
+plan.say.redeploy-fixed	the source this host is deployed from holds the fixed version
+plan.say.vuln-appcode.c1	the application files under {path} equal the corrected release
+plan.say.started-after-files	the service was started after these files last changed
+plan.say.vuln-appcode.e2	a request that used the flaw is now refused
+plan.say.exposure-blocked.c1	the stored firewall rules block {proto}/{port} from {zone}
+plan.say.exposure-blocked.e1	the firewall is on and the running rules hold the same block
+plan.say.exposure-blocked.e2	a test from {zone} does not reach {proto}/{port}, while a port known to be open answered in the same run
+plan.say.exposure-blocked.r1	the stored rules are loaded again at start-up
+plan.say.redeploy	the source this host is deployed from does not bring the old state back
+plan.say.exposure-removed.c1	no start-up entry would open {proto}/{port}
+plan.say.exposure-removed.e1	nothing listens on {proto}/{port}
+plan.say.exposure-perimeter.c1	the perimeter rules block {proto}/{port} from {zone}
+plan.say.exposure-perimeter.r1	the block is part of the saved perimeter rules and has no end date
+plan.say.no-entry-names-program	no start-up entry names {program}
+plan.say.exposure-program.e1	{program} holds no open port
+plan.say.program-not-running	{program} does not run
+plan.say.exposure-egress.c1	the perimeter rules block traffic from this host to {destination}
+plan.say.exposure-egress.e1	no connection to {destination} is open
+plan.say.exposure-egress.e2	a sensor outside this host saw no contact with {destination} after the block
+plan.say.service-off.c1	{unit} is disabled or masked, and no other unit starts it
+plan.say.service-off.e1	{unit} is not active
+plan.say.service-off.e2	no process and no open port of {unit} is left
+plan.say.setting-sshd.c1	the SSH server's configuration sets {name} to {value}
+plan.say.setting-sshd.c2	this line is the first one for {name} in the order the server reads its files
+plan.say.setting-sshd.e1	no conditional block and no included file elsewhere can override it
+plan.say.sshd-started-after	the SSH server started after its configuration last changed
+plan.say.setting-file.c1	{file} sets {name} to {value}, and no other file sets it again
+plan.say.file-permission.c1	owner, group and mode of {path} and of what lies in it give {account} no right to write
+plan.say.file-permission.e1	the service runs as {account}, the account the permission is meant for
+plan.say.file-permission.e2	{account} has no administrative right that would pass over the permission
+plan.say.cred-local-pw.c2	the password field of {account} is set or locked (its class only; the field is never read)
+plan.say.cred-local-pw.e1	no session and no process of {account} is older than the day of the change
+plan.say.cred-local-pw.r1	{account} is in no central directory: the password is accepted only here
+plan.say.cred-key-pair.c1	no account of this host accepts the old key {fingerprint}
+plan.say.cred-key-pair.e1	no session of {account} is older than the change of its key file
+plan.say.cred-key-pair.e2	the other systems that accepted the old key accept it no longer
+plan.say.redeploy-key	the source that deploys the key files does not hold the old key
+plan.say.cred-elsewhere.c1	the system that accepts {what} of {owner} records its change
+plan.say.tokens-ended	sessions and tokens given out before the change were ended there
+plan.say.redeploy-secret	no deployment source or saved configuration sets the old value again
+plan.say.cred-store.c1	every credential held in {store} has a record of its change at the system that accepts it
+plan.say.cred-store.c2	{store} itself was written again with the new values: it changed after they were changed
+plan.say.cred-inventory.c1	every credential store that the listings of this host show is on the list of the brief
+plan.say.cred-inventory.e1	every credential of that list has a record of its change at the system that accepts it
+plan.say.acct-closed.c1	{account} is gone, or its password is locked and its shell allows no logon
+plan.say.acct-closed.c2	no SSH key is accepted for {account}
+plan.say.acct-closed.c3	no scheduled job and no unit runs as {account}
+plan.say.acct-closed.e1	no session and no process of {account} is left
+plan.say.acct-closed.r1	no directory and no provisioning system creates {account} again on this host
+plan.say.acct-restricted.c1	{account} has uid other than 0 and is in no administrative group
+plan.say.acct-restricted.c2	no sudo rule names {account}
+plan.say.acct-restricted.e1	no session or process of {account} is older than the change of its rights
+plan.say.acct-restricted.r1	no directory group gives {account} the right again
+plan.say.persist-ssh-key.c1	the key {fingerprint} is in none of the key files of {account}
+plan.say.persist-ssh-key.e1	the SSH server reads key files of the collected set only
+plan.say.persist-ssh-key.e2	no program supplies keys
+plan.say.persist-ssh-key.e3	no certificate authority is trusted for user keys
+plan.say.persist-ssh-key.e4	no principals file and no program that supplies principals is used
+plan.say.persist-ssh-key.e5	no conditional block and no included file elsewhere can add a key source
+plan.say.persist-ssh-key.e7	no session and no process of {account} is older than the last change of its key file
+plan.say.persist-ssh-key.e8	no key line of {account} trusts a certificate authority
+plan.say.persist-ssh-key.r1	the .ssh directory of {account} holds no second file
+plan.say.persist-ssh-key.r2	the source that deploys the key file of {account} does not hold the key
+plan.say.persist-job.c1	no scheduled job or timer has the name or the file {job}
+plan.say.persist-job.e1	nothing that {job} started is still running
+plan.say.persist-job.r1	no other start-up entry names {job}
+plan.say.persist-unit.c1	no unit file or drop-in defines {unit}
+plan.say.persist-unit.e1	the service manager does not hold {unit} as active
+plan.say.persist-unit.e2	nothing that {unit} started is still running
+plan.say.persist-unit.r1	no other start-up entry names {unit}
+plan.say.persist-file.c1	{path} is gone, or holds only what the owner authorised
+plan.say.persist-file.e1	nothing that {path} started or loaded is still running
+plan.say.persist-file.r1	no other start-up entry names {path}
+plan.say.persist-module.c1	no module or authentication setting names {module}
+plan.say.persist-module.c2	no file of {module} is left in the module directories
+plan.say.persist-module.e1	the kernel does not hold {module}
+plan.say.persist-module.e2	the services that could load {module} started after it was removed
+plan.say.malware-file.c1	{path} does not exist
+plan.say.malware-file.c2	an accepted offline listing, or a rebuild record, shows that the live listing hides nothing where {path} lay
+plan.say.malware-file.e1	no process runs {path}, and the host was restarted after it was removed
+plan.say.malware-file.r1	no start-up entry names {path}
+plan.say.malware-file.r2	no deployment source or restored backup holds {path}
+plan.say.malware-program.c1	the files of {program} and every entry that starts it are gone
+plan.say.malware-program.c2	an accepted offline listing, or a rebuild record, shows that the live listing hides nothing where {program} lay
+plan.say.malware-program.e1	{program} neither runs nor listens, and the host was restarted after it was removed
+plan.say.container-image.c1	the image that {container} is made from is the corrected one
+plan.say.container-image.e1	the running {container} was made again from that image
+plan.say.logging-host.c1	logons are recorded
+plan.say.logging-host.c2	use of high privilege is recorded
+plan.say.logging-host.c3	program starts are recorded
+plan.say.logging-host.c4	each of these logs is kept as many days as the organisation's own rule asks
+plan.say.logging-host.e1	each of these logs holds records from the day of the collection
+plan.say.receiver-holds	the receiver outside this host holds recent records of it
+plan.say.logging-host.r1	no setting makes the journal vanish at a restart
+plan.say.logging-source.c1	{log} records the events it is meant to hold
+plan.say.logging-source.e1	{log} holds records from after the change, up to the day of the collection
+plan.say.secret-file.c2	no shell history and no temporary directory holds a copy (place and kind only, never the value)
+plan.say.secret-file.e1	the secret that lay in {path} was changed at the system that accepts it
+plan.say.secret-file.r1	no deployment source, template or backup brings {path} back
+plan.say.backup-copy.c1	a copy of this host exists whose restore point lies before the earliest known activity
+plan.say.backup-copy.c2	the copy lies off this host, and accounts of this host cannot change or delete it
+plan.say.backup-copy.e1	a restore from that copy was tested
+plan.say.backup-copy.r1	the backup system's retention does not remove the copy before it is needed
+plan.say.trust-host.c1	no trust file, key, export or host entry of this host names the other side ({origin} to {target})
+plan.say.trust-host.c2	no private key that opens the other side is left on this host
+plan.say.trust-host.e1	no session, connection or mount between the two is open
+plan.say.trust-host.e2	the other side's own record shows that it trusts this host no longer
+plan.say.trust-host.r1	no mount table, job or unit joins the two again at start-up
+plan.say.sweep-malware.o1	an accepted offline listing that covers all of these places, or a rebuild record
+plan.say.outside-network	a sensor or gateway outside this host, whose records reach back over the same time
+plan.say.q-window-start.e1	the logs of this host reach back to before the start that was named
+plan.say.q-window-start.e2	a cited record shows the first known activity, and the records before it show none
+plan.say.h-01.e1	whether the host firewall is on, and its running rules
+plan.say.h-01.c1	whether the running rules are the stored ones
+plan.say.h-02.e1	every open port with its program and address
+plan.say.h-02.e2	which of them the running rules let through
+plan.say.h-03.c1	the accounts and group members with administrative rights
+plan.say.h-04.c1	which services accept logons, and by which methods
+plan.say.h-04.c2	for which accounts
+plan.say.h-05.c1	which events are recorded, and how long they are kept
+plan.say.h-05.e1	the oldest record that each log holds
+plan.say.h-06.c1	whether a forwarder is configured
+plan.say.h-06.e1	whether it runs
+plan.say.h-07.c1	the release of the system
+plan.say.h-07.c2	the installed versions (pending updates are not asked for in this version)
+plan.say.h-08.e1	whether a restart is pending
+plan.say.h-08.e2	the processes that still run a deleted program file
+plan.say.h-09.c1	the configured time source
+plan.say.h-09.e1	whether the time service runs, and the clock error measured at the collection
+plan.say.h-10.e1	which security agent is installed, whether it runs, and in which mode as far as the host shows
+plan.say.h-11.c1	the services and jobs that run with administrative rights
+plan.say.h-11.c2	the rights given to service accounts
+plan.say.h-12.c1	the age of local passwords beside the start of the incident window
+plan.say.h-12.c2	the age of the authorised-key files beside it (of the file, not of each key)
+plan.say.h-13.e1	whether the host's own rules limit outgoing traffic
+plan.wrong.patch-not-loaded	installed, but the old program still runs or a restart is pending
+plan.wrong.one-side-blocked	tested from the inside only, or blocked at the edge while the port stays open to the neighbouring network
+plan.wrong.disabled-not-stopped	disabled, but still running until the next restart
+plan.wrong.file-not-loaded	the file was edited and the service was not restarted, or another file overrides it
+plan.wrong.password-only	one password was changed; keys, tokens and open sessions were left, or it was changed before the ways in were shut
+plan.wrong.named-account-only	only the account in the report was removed; its keys, jobs or a second account with the same number were left
+plan.wrong.one-key-file	the key line was removed from one file while another key source or the deployment source still accepts it
+plan.wrong.entry-only	the entry was removed; what it had started still runs, or a second mechanism puts it back
+plan.wrong.file-deleted-only	the file was deleted while the way in stays open, or a scan that found nothing is taken as proof
+plan.wrong.logging-nothing-arrives	the setting is on and nothing is recorded, or forwarding is set and nothing arrives
+plan.wrong.secret-not-rotated	the file was deleted and the secret in it was not changed
+plan.wrong.backup-untested	a backup exists; nobody restored it, or it was taken after the intruder came in
+plan.wrong.one-direction	one direction of the trust was removed, or a second path still joins the two hosts
+plan.wrong.looked-where-known	only the places named in the report were searched
+plan.wrong.log-too-short	nothing was found in a log that does not reach back to the period
+plan.wrong.value-as-judgement	a value is read as good or bad without a criterion
+plan.cannot.patch	that the flaw was not used before the update, that no second copy of the program lies elsewhere on the host, or that the flaw is gone in behaviour
+plan.cannot.vantage	anything about another network zone, another port, UDP or IPv6 that was not tested
+plan.cannot.behaviour	that the system refuses the action: that needs a test
+plan.cannot.password	that the new password differs from the old one, or that the old one is refused anywhere
+plan.cannot.elsewhere	that the same secret is not in use on another system
+plan.cannot.other-ways-in	that the intruder has no other way in: that is the subject of the sweeps
+plan.cannot.hidden	that nothing is hidden from the host's own tools, or that something ran only in memory
+plan.cannot.arrival	that a record of tomorrow will arrive: only what arrived so far
+plan.cannot.clean-backup	that the content of a backup is free of the intruder's files
+plan.cannot.network	that the network keeps the two hosts apart: that needs a test from the other side
+plan.cannot.sweep	that nothing exists outside the places that were read
+plan.cannot.question	anything about the time before the oldest record, or about what no log records
+plan.cannot.value	whether the value is right for this host
+plan.void.object-changed	the object or its settings change
+plan.void.restore	the host is restored from a backup
+plan.void.redeployment	the host or the application is deployed again
+plan.void.new-evidence	new evidence of the incident appears
+plan.void.exposure-changed	a network rule or an address changes
+plan.void.entry-reopened	the way in is open again
+plan.retest.restart	after the next restart
+plan.retest.deployment	after the next deployment
+plan.retest.patch-cycle	after the next round of updates
+plan.retest.days	after {n} days
+plan.cat.B-01	record of the run itself
+plan.cat.B-02	clock and time synchronisation
+plan.cat.B-03	identity of the machine
+plan.cat.B-04	tools the collector used
+plan.cat.B-05	audit settings and rules
+plan.cat.B-06	open ports
+plan.cat.B-07	programs behind the open ports
+plan.cat.B-08	current network connections
+plan.cat.B-09	other kinds of sockets
+plan.cat.B-10	logon sessions
+plan.cat.B-11	login records
+plan.cat.B-12	running processes
+plan.cat.B-13	command lines of processes
+plan.cat.B-14	program file of each process
+plan.cat.B-15	processes whose program file was deleted
+plan.cat.B-16	environment of processes
+plan.cat.B-17	memory maps of processes
+plan.cat.B-18	files that processes hold open
+plan.cat.B-19	kernel modules
+plan.cat.B-20	mounted file systems
+plan.cat.B-21	routes and neighbours
+plan.cat.B-22	name-resolution cache
+plan.cat.B-23	temporary and memory-backed directories
+plan.cat.B-24	kernel messages
+plan.cat.B-25	tracing and BPF hooks
+plan.cat.B-26	kernel switches and handler paths
+plan.cat.B-27	running firewall rules
+plan.cat.B-28	address sets and load-balancer table
+plan.cat.B-29	stored firewall rules
+plan.cat.B-30	firewall manager as it runs
+plan.cat.B-31	files changed in the incident window
+plan.cat.B-32	owner, mode and times of named files
+plan.cat.B-33	set-uid and set-gid files
+plan.cat.B-34	file capabilities and attributes
+plan.cat.B-35	system program directories
+plan.cat.B-36	folders of earlier visits
+plan.cat.B-37	identity of the disks
+plan.cat.B-38	local accounts and groups
+plan.cat.B-39	age and lock state of passwords
+plan.cat.B-40	sudo and other grants of rights
+plan.cat.B-41	SSH keys that are accepted
+plan.cat.B-42	private keys and secret stores (existence only)
+plan.cat.B-43	SSH server settings
+plan.cat.B-44	authentication modules (PAM)
+plan.cat.B-45	shell histories
+plan.cat.B-46	scheduled jobs
+plan.cat.B-47	systemd units
+plan.cat.B-48	other start-up scripts
+plan.cat.B-49	environment and default files
+plan.cat.B-50	shell start-up files
+plan.cat.B-51	dynamic linker settings
+plan.cat.B-52	module-loading settings
+plan.cat.B-53	hooks that run as root
+plan.cat.B-54	name resolution, exports and trusted roots
+plan.cat.B-55	mandatory access control and security agents
+plan.cat.B-56	logging settings
+plan.cat.B-57	login policy and time settings
+plan.cat.B-58	local snapshots and volume backups
+plan.cat.B-59	kernel, boot files and pending restart
+plan.cat.B-60	installed packages
+plan.cat.B-61	package manager history
+plan.cat.B-62	package verification
+plan.cat.B-63	list of logs
+plan.cat.B-64	oldest and newest record of each log
+plan.cat.B-65	system logs
+plan.cat.B-66	journal
+plan.cat.B-67	how far the logs reach back
+plan.cat.B-68	running web server
+plan.cat.B-69	web server settings
+plan.cat.B-70	web roots and upload directories
+plan.cat.B-71	web server logs
+plan.cat.B-72	web server modules
+plan.cat.B-73	container runtimes
+plan.cat.B-74	sockets in other network namespaces
+plan.cat.B-75	containers in detail
+plan.cat.B-76	virtualisation facts
+plan.cat.B-77	cross-checks of two views
+plan.cat.B-78	raw-disk read of the preload file
+plan.gap.B-02	the live state of the time service
+plan.gap.B-04	which package owns each tool
+plan.gap.B-09	Unix-domain sockets beyond what the processes hold open
+plan.gap.B-16	the values of most variables
+plan.gap.B-17	memory maps are not read
+plan.gap.B-22	the cache is not read
+plan.gap.B-26	registrations of binary formats and cgroup release handlers
+plan.gap.B-34	capabilities and attributes are not read
+plan.gap.B-35	which package owns each file
+plan.gap.B-42	fingerprints, and whether a key has a passphrase
+plan.gap.B-54	proxy settings
+plan.gap.B-58	backups beyond the listing of volume metadata
+plan.gap.B-62	files are not compared with their packages
+plan.gap.B-64	the first record of a compressed log
+plan.gap.B-75	containers are not examined
+plan.gap.B-78	the file is not read from the raw disk

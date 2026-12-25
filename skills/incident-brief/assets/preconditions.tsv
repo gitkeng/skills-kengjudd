@@ -1,0 +1,11 @@
+# Items every brief carries whatever the attack was. brief.py derive adds them.
+# scope: host (one per host) or incident (one per brief).
+# when: always, or admin-not-excluded (the adversary's privilege is not bounded below admin on
+# that host), or per-store (one item for every credential store the host entry lists).
+# {store} is replaced by the store. The list is JUDGEMENT; the user reads it before first use.
+id	scope	when	form	kind	statement_en	statement_th
+P-LOG	host	always	fix	logging	Logging on this host would show a return of the intruder: logons, use of high privilege and program starts are recorded, kept long enough, and copied off the host.	ถ้าผู้บุกรุกกลับมา log ของเครื่องนี้จะแสดงให้เห็น: บันทึกการ login การใช้สิทธิ์สูง และการเริ่มโปรแกรม เก็บไว้นานพอ และมีสำเนาอยู่นอกเครื่อง
+P-BACKUP	host	always	fix	backup	A backup of this host from before the earliest known activity exists, was tested by a restore, and is out of the intruder's reach.	มี backup ของเครื่องนี้ที่ทำไว้ก่อนร่องรอยแรกของผู้บุกรุก เคยทดสอบ restore แล้ว และผู้บุกรุกเข้าถึงไม่ได้
+P-CREDSTORE	host	per-store	fix	credential	The credentials in {store}, which this host stored, used or accepted during the incident window, were changed after the intruder's ways in were shut.	รหัสผ่านหรือกุญแจใน {store} ที่เครื่องนี้เก็บ ใช้ หรือรับให้ login ในช่วงเหตุการณ์ ถูกเปลี่ยนแล้ว หลังจากปิดทางเข้าของผู้บุกรุก
+P-CREDINV	host	admin-not-excluded	fix	credential	Every credential stored on this host, used from it or accepted by it during the incident window is listed, and was changed after the intruder's ways in were shut - the stores nobody has named yet included.	มีรายการครบว่าเครื่องนี้เก็บ ใช้ หรือรับรหัสผ่านและกุญแจใดในช่วงเหตุการณ์ และทุกตัวถูกเปลี่ยนแล้วหลังจากปิดทางเข้าของผู้บุกรุก (รวมที่เก็บที่ยังไม่มีใครระบุ)
+P-WINDOW	incident	always	question	logging	Is the start of the incident window supported by evidence?	จุดเริ่มของช่วงเหตุการณ์มีหลักฐานรองรับหรือไม่

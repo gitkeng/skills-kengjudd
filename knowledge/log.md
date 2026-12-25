@@ -1,5 +1,20 @@
 # Knowledge Base Log
 
+## 2026-12-23
+
+- **`incident-live-host-audit` collects from Windows hosts** (2026-12-24): what a second system taught is in
+  [host-run collectors](skill-authoring/host-run-collectors.md).
+- **New skills `incident-brief` 1.0.0 and `incident-live-host-audit` 1.0.0**, and
+  **`vmdk-forensic-collector` 1.2.0** (repo v0.21.0). The brief records an attack and
+  derives what must be verified; the audit checks one running Linux host with a shipped
+  collector that a person runs; the live-checks stage of the VMDK skill now hands over
+  to the audit instead of writing commands. New concepts
+  `skill-authoring/records-an-agent-keeps.md` and
+  `skill-authoring/host-run-collectors.md` (both draft). `check-spec-versions.sh`
+  exit 0 before the KB edits. Tested in containers of nine Linux releases; no real
+  machine yet, so the kit marks itself DRAFT. Open: Windows collection, a run on a
+  real host, a native reader for the Thai texts.
+
 ## 2026-12-21
 
 - **`vmdk-forensic-collector` 1.1.0** (repo v0.20.0): XFS v4/v5 reader with

@@ -1,0 +1,7 @@
+# These files are compared by hash or byte for byte; git must not change a
+# line end in them on any checkout.
+skills/incident-brief/scripts/view.py                     -text
+skills/incident-brief/scripts/tests/golden/**             -text
+skills/incident-live-host-audit/scripts/view.py           -text
+skills/incident-live-host-audit/scripts/tests/golden/**   -text
+skills/incident-live-host-audit/assets/**                 -text

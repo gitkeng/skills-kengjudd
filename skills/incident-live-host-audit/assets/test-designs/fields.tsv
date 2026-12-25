@@ -1,0 +1,61 @@
+# Columns of fact tables that a condition may name, with their type. A design that names another is refused.
+table	column	type	values	what
+identity	hostname	name	-	the host's own name
+identity	os_id	text	-	the distribution, as the release file names it
+identity	release	text	-	the exact release, as the release file names it
+identity	arch	text	-	the machine type
+identity	kernel	text	-	the running kernel version
+identity	machine_id	text	-	the machine id
+identity	boot_time	time	-	start of the boot session of the bundle
+tools	path	path	-	the program found
+tools	sha256	hash	-	its SHA-256
+log-coverage	log	name	-	the log or channel
+log-coverage	class	word	logon,privilege,program-start,system,web,other	the event class the log would hold
+log-coverage	recorded	word	yes,no,unknown	whether the settings record the class
+log-coverage	keep_days	number	-	days the settings keep
+log-coverage	oldest	time	-	time of the oldest record held
+log-coverage	newest	time	-	time of the newest record held
+listeners	proto	word	tcp,tcp6,udp,udp6	transport
+listeners	port	number	-	local port
+listeners	address	address	-	local address
+listeners	program	name	-	program of the owning process, or empty
+listeners	account	account	-	account of the owning process
+sessions	account	account	-	who is logged on
+sessions	start	time	-	when the session started
+sessions	from	address	-	from where
+processes	pid	number	-	process id
+processes	ppid	number	-	parent process id
+processes	uid	number	-	numeric user
+processes	account	account	-	the user, joined with the account files
+processes	start	time	-	when the process started
+processes	program	name	-	command name
+processes	path	path	-	program link
+processes	deleted	word	yes,no	the program file is deleted
+accounts-keys	kind	word	account,password-age,authorised-key,key-file,ssh-dir	what the row is about
+accounts-keys	account	account	-	the account
+accounts-keys	uid	number	-	numeric user
+accounts-keys	admin	word	yes,no	uid 0, an administrative group, or a sudo rule
+accounts-keys	login	word	yes,no	the shell allows a logon
+accounts-keys	hash_field_class	word	empty,locked,set	class of the password field; never the field
+accounts-keys	last_change_day	day	-	day of the last password change
+accounts-keys	key_fp	hash	-	fingerprint of an accepted key
+accounts-keys	options	text	-	options of the key line, one per value
+accounts-keys	file	path	-	the key file
+accounts-keys	mtime	time	-	modification time of the key file
+accounts-keys	ctime	time	-	change time of the key file
+accounts-keys	entries	number	-	entries in the .ssh directory
+persistence	kind	word	cron,at,unit,timer,init,shell,linker,module,pam,hook	which mechanism
+persistence	name	name	-	name of the entry
+persistence	file	path	-	file that defines it
+persistence	account	account	-	account it runs as
+persistence	runs	text	-	what it starts
+persistence	active	word	active,inactive,failed,not-loaded	state in the service manager
+persistence	ctime	time	-	change time of the file
+persistence	sha256	hash	-	SHA-256 of the file
+packages	name	name	-	package name
+packages	version	version	-	version and release as installed
+packages	arch	text	-	architecture
+packages	installed	time	-	install time; the dpkg status file has none
+clock-changes	when	time	-	time of a clock change
+anomalies	open	number	-	anomalies of a category that are unresolved, or resolved as item or finding
+anomalies	category	text	-	category of the object

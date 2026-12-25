@@ -1,0 +1,13 @@
+id	kind	pattern	text	reason	source
+n-win32-product	form	-	Win32_Product	reconfigures every installed product	ANNEX-W
+n-module-list	form	-	tasklist /m, Process.Modules, netstat -b	opens every process, the security subsystem's included	ANNEX-W
+n-hive	form	-	reg save, reg export, reg load	copies secrets or changes a hive	ANNEX-W
+n-vss-writers	form	-	vssadmin list writers	wakes every writer	ANNEX-W
+n-servicing	form	-	dism /online, Get-WindowsOptionalFeature	starts the servicing stack	ANNEX-W
+n-policy	form	-	gpupdate, gpresult, nltest	asks domain controllers	ANNEX-W
+n-log-clear	form	-	wevtutil cl, Clear-EventLog	destroys evidence	ANNEX-W
+n-wipe	form	-	cipher /w, sdelete	destroys recoverable evidence	ANNEX-W
+n-method	form	-	Invoke-CimMethod, Invoke-WmiMethod	a method can change state	ANNEX-W
+n-encoded	form	-	-EncodedCommand, Invoke-Expression, Add-Type	what security products react to	ANNEX-W
+n-iis-secret	form	-	appcmd list apppool /text:*, aspnet_regiis	prints or decrypts passwords	ANNEX-W
+n-scan	form	-	sfc, chkdsk, Start-MpScan	repairs or loads the host	ANNEX-W

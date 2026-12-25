@@ -1,0 +1,251 @@
+key	text
+sheet.answer	ถ้าตกลงทุกข้อ ตอบในแชตด้วยคำของคุณเอง เช่น "อนุญาต" ถ้าไม่ตกลงข้อใด บอกว่าข้อใด
+sheet.file	ไฟล์: {name}   เลขลำดับใบ: {serial}
+sheet.type_these	สำหรับผู้ช่วย AI: หลังผู้ใช้ตอบแล้ว ส่งบรรทัดเหล่านี้ให้ script
+sheet.in_file	ใบฉบับเต็ม:
+init.brief-or-not	จะทำแฟ้มสรุปเหตุการณ์ (brief) ด้วย incident-brief ก่อนหรือไม่ แนะนำให้ทำ แล้วส่งเข้ามาด้วย --brief ถ้าไม่ทำ จะตรวจได้แค่ข้อมูลพื้นฐานของเครื่อง (--no-brief) โดยไม่ได้ตรวจว่าสิ่งที่เกิดในเหตุการณ์แก้แล้วหรือยัง และชื่อผลตรวจจะบอกไว้
+init.no-brief-loses	ไม่มี brief: งานนี้จะไม่ได้ตรวจว่าสิ่งที่เกิดในเหตุการณ์แก้แล้วหรือยัง และชื่อผลตรวจจะบอกไว้
+init.questions	คำถามก่อนเริ่มงานที่ยังไม่ได้ตอบ: {n} ข้อ เรื่องที่ต้องเสร็จก่อนเข้าเครื่องครั้งแรก: {waiting} เรื่อง ดูคำถามด้วย "audit.py questions" และดูขั้นถัดไปด้วย "audit.py status"
+brief.approved	{who} อนุมัติรายการข้อที่ต้องตรวจแล้วเมื่อ {at}
+brief.not-approved	ยังไม่มีใครอนุมัติรายการข้อที่ต้องตรวจ แสดงรายการด้วย "audit.py set --approve-items" แล้วถามผู้ใช้
+brief.ask-approval	แสดงรายการนี้ให้ผู้ใช้ดู แล้วถามว่าต้องการให้ตรวจตามนี้หรือไม่ จากนั้นบันทึกคำตอบ: audit.py set --approve-items {hash} --words "..." --by NAME
+brief.amend	แผนตรวจล็อกไว้แล้วตาม brief ฉบับก่อน ถ้าจะใช้ฉบับใหม่ ต้องแก้แผนด้วย "plan.py amend"
+trial.title	ประกาศให้งานนี้เป็นการทดลอง (declared trial)   audit {audit}   เครื่อง {host}   เคส {case}
+trial.not-production	เครื่อง {host} ไม่ใช่เครื่อง production
+trial.group	เครื่องนี้ใช้นโยบายความปลอดภัยกลุ่มเดียวกับ: {group}
+trial.declared-by	ผู้ประกาศ: {who}
+trial.effect	ผลของการประกาศ: ทุกครั้งที่ได้ข้อมูลกลับมา เครื่องของผู้ตรวจจะจดไว้ว่าเคยลองตัวเก็บข้อมูลนี้กับระบบรุ่นใด
+trial.option	การประกาศนี้ไม่ใช่เงื่อนไขของงานตรวจใด และไม่ทำให้ป้าย DRAFT ของตัวเก็บข้อมูลหายไป
+record.host-busy	ตอนเริ่ม เครื่องทำงานหนักเกินเกณฑ์ "ห้ามเริ่ม" ที่เจ้าของระบบตั้งไว้ ตัวเก็บจึงยังไม่ได้รันและไม่ได้เขียนอะไร package นี้ยังใช้ได้: พิมพ์บรรทัดเริ่มเดิมอีกครั้งได้จนกว่าจะหมดเวลาที่พิมพ์บนใบขั้นตอน ไม่ต้องเปิดบันทึกหยุดงาน และไม่ใช่เหตุให้แก้ตัวเก็บ บรรทัดนี้ไม่ได้พิสูจน์ว่าเครื่องทำงานหนักจริง
+record.stop-next	ขั้นถัดไป: "audit.py stop" ห้ามรันอะไรต่อบนเครื่อง และห้าม log off
+record.owner-question	ถามเจ้าของระบบตอนนี้แล้วรอคำตอบ จากนั้นบันทึกด้วย "audit.py record owner-answer"
+record.outside-chain	หยุดสรุปผลไว้ก่อน แจ้งผู้ใช้ทันที แก้ brief แล้วนำฉบับใหม่เข้าด้วย "audit.py set --brief"
+record.thresholds-changed	ถามค่าใหม่แล้วบันทึกทีละค่าด้วย "audit.py set" โดย agent ไม่แนะนำค่า
+stop.opened	ตราบที่บันทึกหยุดงานนี้ยังเปิดอยู่ จะทำ package ใหม่ไม่ได้ เขียนเอกสารส่งต่องานด้วย "audit.py handover" แล้วบอกผู้ใช้ให้ส่งเรื่องให้ทีมรับมือเหตุการณ์ ห้ามแก้ไขอะไรบนเครื่อง
+continue.title	ขอตรวจต่อ ทั้งที่บันทึกหยุดงาน {stop} ยังเปิดอยู่   audit {audit}   เครื่อง {host}   เคส {case}
+continue.record	บันทึกหยุดงาน: สาเหตุ {cause}, เงื่อนไขหยุด ({condition}), เปิดเมื่อ {at}:
+continue.c13	ให้ตรวจต่อได้ แม้บันทึกหยุดงาน {stop} ยังเปิดอยู่
+continue.told	คนในทีมรับมือเหตุการณ์ที่ได้รับแจ้งแล้ว: {who} เมื่อ {at}
+continue.first-hand	{who} รู้เรื่องนี้ด้วยตัวเอง
+continue.relayed	{who} ได้ยินเรื่องนี้ต่อมาจากคนอื่น
+continue.stays-open	บันทึกหยุดงานยังเปิดอยู่ และผลตรวจจะแสดงไว้
+continue.taken	บันทึกความยินยอม C13 สำหรับ {stop} แล้ว บันทึกหยุดงานยังเปิดอยู่ และผลตรวจจะแสดงไว้
+close.still-out	package {package} ยังไม่กลับมา ถ้าจะไม่กลับมาแล้ว ให้บันทึกด้วย --not-returned
+need.brief-approval	ผู้ใช้ยังไม่ได้อนุมัติรายการข้อที่ต้องตรวจ แสดงรายการด้วย "audit.py set --approve-items"
+need.monitoring-must-know	โปรแกรมความปลอดภัยบนเครื่องอาจหยุดตัวเก็บข้อมูล หรือตัดเครื่องออกจากเครือข่าย จึงต้องแจ้งทีมเฝ้าระวังก่อนเข้าเครื่อง
+need.account-files-copied	ก่อนสร้าง account ใหม่ ขอให้เจ้าของระบบคัดลอกไฟล์รายชื่อ account และไฟล์สำรองเก็บไว้ก่อน เสร็จแล้วจึงตอบ yes
+need.authorisation-ended	การอนุญาตของเจ้าของระบบหมดอายุแล้ว ต้องได้วันสิ้นสุดใหม่ก่อนจึงจะเข้าเครื่องได้
+need.owner-answer	ยังมีคำถามถึงเจ้าของระบบที่รอคำตอบอยู่
+snapshot.why.privilege	เหตุผล: ผู้บุกรุกอาจมีสิทธิ์ผู้ดูแลระบบ และ brief มีข้อเรื่อง malware หรือช่องทางกลับเข้ามา
+snapshot.why.duty	เหตุผล: มีหน่วยงานภายนอกเกี่ยวข้องหรือมีหน้าที่ต้องรักษาหลักฐาน หรือยังไม่รู้ว่ามีหรือไม่
+snapshot.why.virtual	เหตุผล: เครื่องนี้เป็นเครื่องเสมือน
+status.next	ขั้นถัดไป
+status.duties	เรื่องที่ยังเปิดอยู่ ({n})
+status.language	ภาษา: ตอบด้วยภาษาของผู้ใช้ แต่คงรหัส, id, คำบอกสถานะ, บรรทัด hash, คำสั่ง และข้อความ "ต้องเห็น" ไว้ตามที่พิมพ์ทุกตัว และสรุปใบขอความยินยอมพร้อมบอก path
+next.stop	มีรายงานบรรทัดที่ไม่ตรงสำหรับ package {package}: เปิดบันทึกหยุดงานทันทีด้วย "audit.py stop"
+next.handover	บันทึกหยุดงาน {stops} เปิดอยู่: เขียนไฟล์ส่งต่องานด้วย "audit.py handover" แล้วแจ้งผู้ใช้ให้ส่งต่องานให้ทีมรับมือเหตุการณ์ ห้ามทำ package และห้ามแก้ไขอะไร
+next.stopped	บันทึกหยุดงาน {stops} เปิดอยู่ และเขียนไฟล์ส่งต่องานแล้ว ทีมรับมือเหตุการณ์เป็นผู้ตัดสิน งานตรวจจะเดินต่อได้เมื่อสาเหตุจบแล้ว ("audit.py stop --close") หรือมีความยินยอม C13 ("audit.py continue") เท่านั้น
+next.revise-brief	พบสิ่งที่ผู้บุกรุกใช้แต่ไม่มีใน brief: หยุดสรุปผลไว้ก่อน แจ้งผู้ใช้ แก้ brief ใน incident-brief แล้วใช้ "audit.py set --brief"
+next.no-collector	รุ่นนี้เก็บข้อมูลจากเครื่อง Linux ได้อย่างเดียว แจ้งผู้ใช้ ห้ามทำ package และห้ามเขียนคำสั่งเอง
+next.ingest	ขั้น 4: รับ bundle ของ package {package} เข้าด้วย "receive.py ingest"
+next.expect	ขั้น 4: package {package} ถูกส่งออกไปแล้ว เมื่อผู้รันแจ้งกลับ ให้รับค่าที่แจ้งด้วย "receive.py expect" ก่อน แล้วจึงรับ bundle ด้วย "receive.py ingest" ถ้าจะไม่กลับมาแล้ว: "audit.py close-visit --not-returned"
+next.close-visit	ขั้น 15: บันทึกการปิดงานบนเครื่องของ package {package} ด้วย "audit.py close-visit": ย้ายไฟล์ผลออกแล้วหรือยัง ลบ kit แล้วหรือยัง เปลี่ยนรหัสหรือปิด account แล้วหรือยัง ถ้ายังไม่บันทึก จะทำ package ถัดไปไม่ได้
+next.answer	ก่อนทำ package ถัดไปยังขาดอีก {n} เรื่อง เรื่องแรก: {first} - {question} แสดงคำถามทั้งหมดด้วย "audit.py questions" แล้วบันทึกหลายข้อพร้อมกันด้วย "audit.py set --answers"
+next.trial	ประกาศการทดลองแล้วแต่ยังไม่ยืนยัน: ถามผู้ใช้ แล้วส่งคำตอบเข้า "audit.py init --trial --block"
+next.amend	มี brief ฉบับใหม่เข้ามาหลังล็อกแผน ต้องแก้แผนด้วย "plan.py amend"
+next.plan-draft	ขั้น 2: ร่างแผนด้วย "plan.py draft"
+next.plan-freeze	ขั้น 2: แสดงแผนด้วย "plan.py freeze" ถามผู้ใช้ แล้วล็อกแผนด้วยคำตอบ
+next.build	ใบขอความยินยอมของ package {package} รอคำตอบอยู่ สรุปให้ผู้ใช้ ถาม แล้วส่งคำตอบเข้า "package.py build": {file}
+next.probe	ขั้น 3: วางแผนชุดเก็บรอบแรก (probe, ขั้น s0) ด้วย "package.py plan"
+next.thresholds	มี {n} ขั้นของ bundle {bundle} ที่ถูกข้ามเพราะเครื่องมีภาระสูง แสดงบรรทัดค่าภาระและขั้นที่ถูกข้ามให้ผู้ใช้ดู ถามว่าจะใช้เกณฑ์ทั้งสามเดิมกับ package ถัดไปหรือไม่ แล้วบันทึกด้วย "audit.py record load-thresholds" ห้ามแนะนำค่า
+next.resolve	ขั้น 5: เติมค่าที่อ่านได้จากเครื่องลงในแผนด้วย "plan.py resolve"
+next.baseline	ขั้น 6: วางแผนชุดเก็บพื้นฐาน (baseline, ขั้น s1, quick หรือ full) ด้วย "package.py plan"
+next.coverage	ขั้น 7: คำนวณ coverage ด้วย "plan.py coverage"
+next.judge	ขั้น 8 ถึง 14: เก็บส่วนที่ coverage ยังเป็น pending ลงทะเบียนหลักฐานนอกเครื่อง ตัดสินผล ตรวจความครบถ้วน แล้วรับผล
+duty.reported-line	มีรายงานบรรทัดที่ไม่ตรงสำหรับ package {package} แต่ยังไม่ได้เปิดบันทึกหยุดงาน: "audit.py stop"
+duty.stop	บันทึกหยุดงาน {id} เปิดอยู่ ({cause}, {at}) จึงทำ package ใหม่ไม่ได้
+duty.stop-continued	บันทึกหยุดงาน {id} เปิดอยู่ ({cause}, {at}) และมีความยินยอม C13 แล้ว
+duty.outside-chain	หยุดสรุปผลตั้งแต่ {at}: พบสิ่งที่ผู้บุกรุกใช้แต่ไม่มีใน brief
+duty.block	มีใบที่รอคำตอบ: {first} ({lines}) - {file}
+duty.acknowledge	การตรวจความครบถ้วนขอคำรับทราบ: {first} ({lines}) - {file}
+duty.issued	package {id} ({stage}) ออกไปเมื่อ {at} และยังไม่กลับมา
+duty.closing	ยังไม่ได้บันทึกการปิดงานบนเครื่องของ package {id}
+duty.not-done	package {id}: ยังไม่ได้ทำ "{what}" ผลตรวจจะเขียนเป็นข้อจำกัด
+duty.owner-question	{id} รอคำตอบจากเจ้าของระบบตั้งแต่ {at}: {about}
+duty.amend	มี brief ฉบับใหม่เข้ามาหลังล็อกแผน ต้องแก้แผนด้วย "plan.py amend"
+duty.packages	จำนวน package ที่นับสำหรับเครื่องนี้: {n} จาก {most}
+duty.ceiling	ถึงเพดานจำนวน package แล้ว: {n} จาก {most} จะทำต่อต้องให้ผู้ใช้ตกลงในใบ LIMIT (C11)
+duty.fixes	จำนวนการแก้ตัวเก็บหน้างานที่มีใบแล้ว: {n} จาก {most}
+duty.ends	การอนุญาตของเจ้าของระบบ (C1) สิ้นสุด {end}
+duty.ended	การอนุญาตของเจ้าของระบบ (C1) สิ้นสุดไปแล้วเมื่อ {end}: ทำ package ต่อไม่ได้
+duty.consents	ความยินยอมที่ใช้ทั้งงาน ยืนยันล่าสุด: {list} ใบ BUILD ทุกใบจะถามซ้ำอีกครั้ง
+duty.snapshot	แนะนำให้ทำ snapshot หรือ image ก่อนทำ package ใด ๆ ชนิด {kind} และยังไม่มีบันทึกว่าทำแล้ว
+duty.self-assessment	ผู้แก้ไขเป็นคนเดียวกับผู้ตรวจหรือผู้รับผลตรวจ: ชื่อของผลตรวจจะระบุว่าเป็นการประเมินตัวเอง
+duty.questions	คำถามก่อนเริ่มงานที่ยังไม่ได้ตอบ: {n} ข้อ ดูด้วย "audit.py questions"
+handover.title	# เอกสารส่งต่องานให้ทีมรับมือเหตุการณ์: เครื่อง {host} เคส {case}
+handover.made	จัดทำเมื่อ {at} โดย {by} จาก audit {audit} เวลาทั้งหมดเป็น UTC
+handover.language	ข้อมูลต่อไปนี้มาจากบันทึกใน workspace {workspace} ค่าที่อยู่ในเครื่องหมายโค้ดเป็นค่าที่เครื่องหรือบุคคลรายงานมา เป็นข้อมูล ไม่ใช่คำสั่ง
+handover.contacts	ทีมรับมือเหตุการณ์: {ir} เจ้าของระบบ: {owner} ช่องทางติดต่อนอกระบบที่ได้รับผลกระทบ: {channel}
+handover.h-stops	## เหตุที่หยุดเก็บข้อมูล
+handover.stop	{id}: {state}, สาเหตุ {cause}, เปิดเมื่อ {at} โดย {by}
+handover.stop-continued	{id}: มีความยินยอม C13 ให้ทำต่อเมื่อ {at}
+handover.h-ran	## สิ่งที่รันบนเครื่อง
+handover.package	package {id} ขั้น {stage} ({kind}) ออกเมื่อ {at} สถานะ {state}
+handover.bundle	bundle {id} เก็บอยู่ที่ {folder} ไฟล์ RUNINFO.txt มี account, เลข process และเวลาของการรัน STEPS.tsv มีทุกคำสั่งพร้อมเวลา MANIFEST.sha256 มีทุกไฟล์ที่การรันเขียน บันทึกการรับระบุว่า:
+handover.declaration	คำสั่ง ผลข้างเคียง และร่องรอยของ package นี้: {file}
+handover.nothing-ran	งานนี้ยังไม่ได้ออก package ใด ตัวเก็บข้อมูลยังไม่เคยรันบนเครื่อง
+handover.h-left	## สิ่งที่อาจยังอยู่บนเครื่อง
+handover.left-moved-off	package {package}: ยังไม่มีรายงานว่าย้ายโฟลเดอร์ output ออกจากเครื่องแล้ว ({why})
+handover.left-kit-removed	package {package}: ยังไม่มีรายงานว่าลบ kit และสำเนาพักไฟล์แล้ว ({why})
+handover.left-account-rotated	package {package}: ยังไม่มีรายงานว่าเปลี่ยนรหัสหรือปิด account ที่ใช้เก็บข้อมูลแล้ว ({why})
+handover.not-recorded	ยังไม่มีบันทึก
+handover.work-directory	โฟลเดอร์ทำงานของตัวเก็บบนเครื่อง: {path}
+handover.h-pending	## เรื่องที่ยังค้าง
+handover.h-not-done	## สิ่งที่ไม่ได้ทำ
+handover.not-done	ตัวเก็บข้อมูลไม่มีขั้นใดที่หยุด process ลบ เปลี่ยนการตั้งค่า หรือ restart อะไร แต่การอ่านยังทิ้งร่องรอยตามที่ใบแจ้งรายละเอียดระบุ งานตรวจนี้ไม่ได้ทำ memory capture หรือ disk image และไม่ได้แก้ไขอะไร
+handover.nothing-left	ยังไม่มีสิ่งใดของงานตรวจนี้ถูกส่งไปที่เครื่อง
+handover.none	ไม่มีบันทึก
+handover.next	ส่งไฟล์นี้ให้ {ir} ทางช่องทางนี้: {channel}
+ask.person.owner	ใครคือเจ้าของระบบ: คนที่อนุญาตให้ทำงานบนเครื่องนี้ ตัดสินว่าข้อมูลใดนำออกไปได้ และยอมรับความเสี่ยง
+ask.person.operator	ใครจะเป็นคนเข้าเครื่องไปรันตัวเก็บข้อมูล แล้วนำผลกลับมา
+ask.person.analyst	ใครเป็นผู้ตรวจ: คนที่ทำงานตรวจนี้กับผู้ช่วย AI
+ask.person.ir-contact	ถ้าต้องหยุดเก็บข้อมูลทันที เช่น พบว่าผู้บุกรุกยังอยู่บนเครื่อง ต้องแจ้งใครในทีมรับมือเหตุการณ์
+ask.person.remediator	ใครเป็นคนแก้ไขเครื่องนี้หลังถูกบุกรุก ถ้าไม่ทราบ ตอบ unknown
+ask.person.assessor	เมื่อตรวจเสร็จ ใครจะเป็นคนอ่านและรับผล และคนนี้มีส่วนในการแก้ไขเครื่องหรือไม่
+ask.language	เอกสารที่คนต้องอ่าน เช่น ใบขั้นตอนและใบขอความยินยอม จะใช้ภาษาใด
+ask.workspace-not-synced	โฟลเดอร์ของงานตรวจนี้อยู่นอกโฟลเดอร์ที่ sync ขึ้น cloud (เช่น OneDrive, iCloud) ใช่หรือไม่
+ask.workspace-encrypted	disk ที่เก็บงานตรวจนี้เข้ารหัสไว้หรือไม่ (เช่น BitLocker, FileVault)
+ask.retention-until	จะเก็บไฟล์ของงานตรวจนี้ไว้ถึงวันใด
+ask.workspace-disposal	เมื่อพ้นวันนั้น ใครจะเป็นคนทำลายไฟล์ และทำอย่างไร
+ask.transcript-retention-days	บทสนทนากับผู้ช่วย AI ถูกเก็บไว้กี่วัน ในนั้นมีข้อมูลจากเครื่องที่ผู้ช่วยเปิดอ่าน และเก็บแยกจากโฟลเดอร์งานตรวจ
+ask.os-family	เครื่องใช้ระบบปฏิบัติการอะไร
+ask.host-os	ระบบปฏิบัติการชื่อและรุ่นใด เท่าที่ทราบ การเก็บรอบแรกจะอ่านรุ่นที่แน่นอนให้เอง
+ask.host-role	เครื่องนี้ทำหน้าที่อะไร ตอบสั้น ๆ หนึ่งประโยค
+ask.role-list	เครื่องนี้เป็น web server หรือไม่ ถ้าใช่ จะเก็บข้อมูลของ web server เพิ่มด้วย
+ask.expect-hostname	เมื่อพิมพ์คำสั่ง hostname บนเครื่อง ได้ชื่อว่าอะไร
+ask.connect-name	ผู้รันเชื่อมต่อเข้าเครื่องด้วยชื่อใด ตอบเฉพาะเมื่อไม่ตรงกับผลของคำสั่ง hostname
+ask.platform	เครื่องนี้เป็นเครื่องแบบใด
+ask.in-service-since	ระบบที่ติดตั้งอยู่ตอนนี้เริ่มใช้งานวันใด
+ask.other-nodes	มีเครื่องอื่นที่ให้บริการเดียวกันแต่ไม่ได้ตรวจในงานนี้หรือไม่ ถ้ามี คือเครื่องใด
+ask.host-in-use	มีคนใช้งานเครื่องนี้ตลอด 24 ชั่วโมงหรือไม่
+ask.snapshot-kind	มีสำเนาของทั้งเครื่องแบบใดอยู่แล้ว หรือทำได้ก่อนเข้าเครื่องครั้งแรก แบบ memory-not-quiesced เก็บหลักฐานได้มากที่สุด แต่เครื่องจะหยุดชั่วครู่ระหว่างทำ
+ask.snapshot-state	สำเนานั้นทำไว้แล้วหรือยัง
+ask.duty-to-preserve	มีหน่วยงานภายนอกเกี่ยวข้องหรือไม่ (ทีมสืบสวน บริษัทประกัน หน่วยงานกำกับดูแล ตำรวจ) หรือมีหน้าที่ต้องเก็บรักษาหลักฐานหรือไม่
+ask.outside-parties	หน่วยงานนั้นคือใคร และขอให้เก็บรักษาอะไรไว้
+ask.declared-audit-halt	เครื่องตั้งไว้ให้หยุดทำงานเอง เมื่อเขียน audit log ไม่ได้หรือ disk เต็ม ใช่หรือไม่
+ask.declared-exec-audit	เครื่องตั้งไว้ให้จด audit log ทุกครั้งที่มีโปรแกรมเริ่มทำงาน ใช่หรือไม่
+ask.declared-preload	มีโปรแกรมความปลอดภัยที่เพิ่มไฟล์ของตัวเองไว้ใน /etc/ld.so.preload หรือไม่ ถ้ามี ขอ path และค่า SHA-256 ของไฟล์นั้น
+ask.central-logs	log ของเครื่องนี้ถูกส่งไปเก็บที่เครื่องกลางด้วยหรือไม่
+ask.security-products	บนเครื่องมีโปรแกรมความปลอดภัยอะไรบ้าง (เช่น antivirus, EDR) และตั้งให้แจ้งเตือนอย่างเดียวหรือให้บล็อกด้วย
+ask.product-can-act	โปรแกรมเหล่านั้นหยุดโปรแกรมอื่น หรือตัดเครื่องออกจากเครือข่ายได้เองหรือไม่
+ask.sessions-recorded	มีการบันทึกหน้าจอหรือคำสั่งของคนที่ login เข้าเครื่องนี้หรือไม่
+ask.owner-word	ใครจะเป็นคนตอบยินยอมแทนเจ้าของระบบ
+ask.authorisation-form	เจ้าของระบบอนุญาตไว้ทางใด
+ask.authorisation-reference	การอนุญาตนั้นมีเลขอ้างอิงหรือไม่ (เลข ticket หรือเลขเอกสาร) ถ้าไม่มี ตอบ none แล้วผลตรวจจะเขียนว่าไม่มีบันทึก
+ask.authorisation-scope	เจ้าของระบบจำกัดงานนี้ไว้หรือไม่ เช่น ห้ามเก็บข้อมูลบางส่วน ถ้าไม่จำกัด ตอบ none
+ask.authorisation-end	การอนุญาตใช้ได้ถึงเมื่อใด ถ้าตอบเป็นวัน จะนับถึงสิ้นวันตามเวลา UTC คือราว 7 โมงเช้าของวันถัดไปตามเวลาไทย ถ้าต้องการให้หมดตอนเที่ยงคืนตามเวลาไทย ตอบแบบนี้: 2026-12-31T16:59:59Z
+ask.monitoring-told	ทีม change control และทีมเฝ้าระวังระบบ (monitoring) รู้เรื่องงานนี้ และจะได้ใบข้อมูลของตัวเก็บก่อนเข้าเครื่อง ใช่หรือไม่
+ask.change-reference	เลข change หรือเลขอ้างอิงของการแจ้งคืออะไร
+ask.monitoring-contact	ในทีมเฝ้าระวัง ใครเป็นคนรับเรื่องนี้
+ask.monitoring-not-told-because	ทำไมจึงไม่แจ้งสองทีมนี้
+ask.collection-account-kind	จะใช้ account แบบใดเข้าเครื่อง ห้ามใช้ account ที่กำลังถูกตรวจสอบ
+ask.collection-account	account นั้นชื่ออะไร
+ask.account-files-copied	ก่อนสร้าง account ใหม่ เจ้าของระบบคัดลอกไฟล์ /etc/passwd, /etc/shadow, /etc/group และไฟล์สำรองที่ชื่อลงท้ายด้วย - เก็บไว้แล้วหรือยัง การสร้าง account จะเขียนทับไฟล์สำรองเดิม
+ask.account-exception	ทำไมต้องใช้ account แบบนี้ และหลังจบงานจะทำอะไรเพื่อลดความเสี่ยง เช่น เปลี่ยนรหัสผ่าน
+ask.account-home	โฟลเดอร์ home ของ account นั้นอยู่ที่ใด ตอบเฉพาะเมื่อไม่ใช่ /home/ตามด้วยชื่อ account
+ask.privilege-path	เมื่อเข้าเครื่องแล้ว ใช้สิทธิ์ root ด้วยคำสั่งใด
+ask.work-directory	ให้ตัวเก็บวางไฟล์ไว้ที่ใดบนเครื่อง ถ้าไม่ใช่ที่ตั้งต้น ต้องเป็นคำตอบของเจ้าของระบบ
+ask.output-volume-has-database	disk ที่จะวางไฟล์ผลลัพธ์ มีข้อมูลหรือ log ของ database อยู่ด้วยหรือไม่
+ask.transfer-limit-mib	ไฟล์ที่ส่งกลับมีขนาดได้ไม่เกินเท่าใด (หน่วย MiB) ถ้าไม่จำกัด ตอบ none
+ask.processing-mode	ให้ผู้ช่วย AI อ่านข้อมูลที่เก็บมาได้แค่ไหน
+ask.processing-service	ใช้บริการ AI ของที่ใด
+ask.processing-machine	ผู้ช่วย AI ทำงานบนเครื่องใด เช่น laptop ของผู้ตรวจ
+ask.processing-agreed-by	ใครฝั่งเจ้าของระบบเป็นคนตกลงให้ใช้บริการ AI กับข้อมูลนี้
+ask.channel-in	จะส่งตัวเก็บข้อมูลเข้าเครื่องทางใด
+ask.channel-in-encrypts	ช่องทางขาเข้านั้นเข้ารหัสหรือไม่ ถ้าเป็น disk หรือ flash drive: ตัวมันเข้ารหัสไว้หรือไม่
+ask.channel-back	จะส่งผลกลับมาให้ผู้ตรวจทางใด
+ask.channel-back-encrypts	ช่องทางขากลับนั้นเข้ารหัสหรือไม่
+ask.out-of-band-channel	ถ้าต้องติดต่อกัน จะใช้ช่องทางใดที่ไม่ผ่านระบบที่ถูกบุกรุก เช่น โทรศัพท์
+ask.gap-days	เข้าเครื่องแต่ละครั้งห่างกันกี่วัน ตัวเลขนี้ใช้เลือก log ที่ต้องรีบเก็บ และเครื่องจะเห็นแค่จำนวนวัน ไม่เห็นวันที่
+ask.next-visit	จะเข้าเครื่องครั้งถัดไปวันใด วันที่นี้ไม่ถูกส่งไปที่เครื่อง
+ask.baseline-kind	การเก็บรอบที่สองจะใช้แบบใด ใบขอความยินยอมของรอบนั้นจะให้ยืนยันอีกครั้ง
+ask.probe-c8	ให้รอบแรกส่งเดือนที่เริ่มเกิดเหตุไปที่เครื่องด้วยได้หรือไม่ ข้อดี: เลือก log ได้ตรงช่วง ข้อเสีย: คนที่เฝ้าดูเครื่องจะรู้ว่าคุณย้อนดูไปถึงเมื่อใด ใบขอความยินยอมจะให้ยืนยันอีกครั้ง (C8)
+ask.probe-c10	ให้รอบแรกคัดลอกโปรแกรมที่ไฟล์ถูกลบแล้วแต่ยังทำงานอยู่ได้หรือไม่ โปรแกรมแบบนี้จะหายไปเมื่อ restart ต้องตอบ yes ที่ข้อ probe-c8 ด้วย และใบขอความยินยอมจะให้ยืนยันอีกครั้ง (C8, C10)
+ask.max-load-pct	ให้ตัวเก็บหยุดรอเมื่อเครื่องทำงานหนักเกินเท่าใด (load เฉลี่ยหนึ่งนาที คิดเป็นเปอร์เซ็นต์ของจำนวน CPU)
+ask.min-mem-avail-pct	ให้ตัวเก็บหยุดรอเมื่อหน่วยความจำว่างเหลือน้อยกว่ากี่เปอร์เซ็นต์ (และเหลือไม่ถึง 1 GiB) ตอบ 0 ถ้าไม่ใช้เกณฑ์นี้
+ask.max-load-wait	ถ้าเครื่องทำงานหนัก ให้รอรวมกันได้กี่วินาทีต่อการรันหนึ่งครั้ง ขั้นที่รอจนครบแล้วยังเริ่มไม่ได้จะถูกข้าม ตอบ 0 คือไม่รอ สูงสุด 300 ในรอบ probe, 600 ใน quick, 1800 ใน full และ gap
+ask.stop-load-pct	ถามเจ้าของระบบ: ถ้าเครื่องทำงานหนักเกินเท่าใด ห้ามเริ่มเก็บข้อมูลเลย ใช้หน่วยเดียวกับ max-load-pct ตอบ 0 ถ้าไม่ห้าม
+ask.stop-mem-avail-pct	ถามเจ้าของระบบ: ถ้าหน่วยความจำว่างเหลือน้อยกว่ากี่เปอร์เซ็นต์ ห้ามเริ่มเก็บข้อมูลเลย ตอบ 0 ถ้าไม่ห้าม
+ask.heavy-probe-logs	ให้รอบแรกเก็บ log ก้อนที่ใหญ่กว่า 256 MiB ด้วยได้หรือไม่ ถ้าไม่ตอบ log ก้อนแบบนี้จะไม่ถูกเก็บทั้งก้อน และส่วนที่เหลืออาจหายไปก่อนเข้าเครื่องครั้งถัดไป
+ask.max-verdict-age-days	ผลตรวจเก่ากี่วันจึงถือว่าใช้ไม่ได้แล้ว ตอบ none ถ้าไม่กำหนด
+ask.findings-readers	ใครจะเป็นผู้อ่านผลตรวจ
+ask.findings-classification	ผลตรวจเป็นเอกสารชั้นความลับระดับใด
+ask.sign-off-rule	ผลแบบใดที่เจ้าของระบบนับว่า "ปิดแล้ว" ตอบ default คือ นับเฉพาะข้อที่ปิดแล้ว มีหลักฐานจากนอกเครื่องยืนยัน และไม่มีเงื่อนไข ถ้าจะใช้กติกาอื่น ให้ถามผู้ตรวจเรื่องเลขแถว
+ask.facts-run-by	ถ้าต้องดึงข้อมูลจาก database หรือระบบรายชื่อผู้ใช้ (เช่น Active Directory) ใครจะเป็นคนดึงให้
+ask.record.host-changes	ตั้งแต่เก็บข้อมูลรอบก่อน มีอะไรเปลี่ยนบนเครื่องบ้าง (รอบแรก: ตั้งแต่แก้ไขเครื่องครั้งล่าสุด) บันทึกด้วย "audit.py record host-changes"
+form.title	คำถามก่อนเริ่มตรวจเครื่อง {host}: เหลือ {n} ข้อ
+form.first	ต้องตอบ {n} ข้อที่มี * ก่อนเข้าเครื่องครั้งแรก ข้ออื่นตอบทีหลังได้
+form.how	ตอบหลายข้อในข้อความเดียวได้ เขียนเลขข้อแล้วตามด้วยคำตอบ เช่น "3: yes"
+form.words	yes = ใช่   no = ไม่ใช่   unknown = ไม่ทราบ   none = ไม่มี
+form.mark	[!] = ผู้ช่วย AI แนะนำคำตอบข้อนี้ไม่ได้ ขอคำตอบของคุณเอง
+form.secret	อย่าใส่รหัสผ่านหรือ key ในคำตอบ
+form.more	บางคำตอบจะทำให้มีคำถามเพิ่ม
+form.default	ถ้าไม่ตอบ จะใช้
+form.also	เรื่องที่ต้องจัดการก่อนเข้าเครื่องครั้งแรก
+group.host	เครื่อง
+group.people	คนที่เกี่ยวข้องและการอนุญาต
+group.access	การเข้าเครื่องและการส่งไฟล์
+group.load	ภาระต่อเครื่องและขีดจำกัด
+group.data	ข้อมูลและการเก็บรักษา
+kind.uint	ตัวเลข {low} ถึง {high}
+kind.text	ข้อความสั้น ๆ
+kind.date	วันที่ เช่น 2026-12-31
+kind.end	วันที่ หรือเวลา UTC เช่น 2026-12-31 หรือ 2026-12-31T16:59:59Z
+kind.path	path เต็ม เช่น /srv/data
+kind.hostname	ชื่อหรือที่อยู่
+kind.account	ชื่อ account
+kind.preload	path และ SHA-256 ของแต่ละไฟล์
+kind.rows	เลขแถว เช่น 1,2
+value.os-family.linux	Linux
+value.os-family.windows	Windows (รุ่นนี้ยังเก็บข้อมูลไม่ได้)
+value.os-family.other	ระบบอื่น (รุ่นนี้ยังเก็บข้อมูลไม่ได้)
+value.role-list.web-server	เป็น web server
+value.role-list.none	ไม่ใช่
+value.platform.physical	เครื่องจริง
+value.platform.virtual-machine	เครื่องเสมือน (VM)
+value.platform.cloud-instance	เครื่องบน public cloud
+value.platform.unknown	ไม่ทราบ
+value.snapshot-kind.none	ไม่มี และจะไม่ทำ
+value.snapshot-kind.memory-not-quiesced	snapshot รวมหน่วยความจำ ทำจากนอกเครื่อง (Hyper-V: standard checkpoint)
+value.snapshot-kind.memory-quiesced	snapshot รวมหน่วยความจำ โดยสั่งโปรแกรมในเครื่องให้พักก่อน
+value.snapshot-kind.disk-not-quiesced	snapshot เฉพาะ disk ทำจากนอกเครื่อง
+value.snapshot-kind.disk-quiesced	snapshot เฉพาะ disk โดยสั่งโปรแกรมในเครื่องให้พักก่อน (Hyper-V: production checkpoint)
+value.snapshot-kind.disk-image	สำเนา disk ทั้งลูก
+value.snapshot-kind.memory-capture	สำเนาหน่วยความจำอย่างเดียว
+value.snapshot-kind.unknown	ไม่ทราบ
+value.snapshot-state.taken	ทำไว้แล้ว
+value.snapshot-state.before-the-probe	จะทำก่อนเข้าเครื่องครั้งแรก
+value.owner-word.typed-by-owner	เจ้าของระบบพิมพ์เอง
+value.owner-word.relayed	มีคนแจ้งแทนเจ้าของระบบ
+value.authorisation-form.written	เอกสารหรือ ticket
+value.authorisation-form.message	อีเมลหรือแชต
+value.authorisation-form.spoken	พูดด้วยวาจา
+value.collection-account-kind.existing-dedicated	มีอยู่แล้ว และใช้เฉพาะงานแบบนี้ (ดีที่สุด)
+value.collection-account-kind.created-for-this-audit	สร้างใหม่สำหรับงานนี้
+value.collection-account-kind.shared-privileged	account ผู้ดูแลที่ใช้ร่วมกันหลายคน
+value.collection-account-kind.domain-administrator	account ผู้ดูแลของทั้ง domain
+value.privilege-path.sudo	ใช้ sudo
+value.privilege-path.su	ใช้ su เพราะเครื่องไม่มี sudo
+value.channel.ssh-copy	คัดลอกผ่าน SSH (scp, sftp) ซึ่งเข้ารหัส
+value.channel.remote-session-copy	คัดลอกผ่านหน้าจอ remote (เช่น RDP)
+value.channel.file-share	โฟลเดอร์แชร์ในเครือข่าย
+value.channel.removable-media	disk หรือ flash drive
+value.channel.encrypted-container	ไฟล์ที่เข้ารหัสก่อนส่ง จะส่งทางใดก็ได้
+value.channel.none	ไม่ต้องส่ง ผู้ตรวจทำงานอยู่ที่เดียวกับเครื่อง
+value.baseline-kind.quick	ขั้นน้อยกว่า ช่วงเก็บข้อมูลไม่เกิน 20 นาที
+value.baseline-kind.full	ขั้นครบกว่า ช่วงเก็บข้อมูลไม่เกิน 60 นาที
+value.processing-mode.all	อ่านได้ทุกไฟล์
+value.processing-mode.masked	อ่านไฟล์ทั่วไปได้ ส่วนไฟล์ที่อาจมีความลับ (คำสั่ง ไฟล์ตั้งค่า log) จะปิดค่าที่ดูเหมือนรหัสผ่านหรือ key ไว้
+value.processing-mode.scripts-only	ไม่ได้อ่านเนื้อหา เห็นเฉพาะตารางที่ script สรุปให้
+value.language.th	ภาษาไทย
+value.language.en	ภาษาอังกฤษ

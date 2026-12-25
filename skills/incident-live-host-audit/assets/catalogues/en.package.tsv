@@ -1,0 +1,512 @@
+key	text
+card.access.rules	No agent forwarding. No shared drive or clipboard. Pull files from your own machine; never push from the host.
+card.access.su	Log on as {account} ({kind}), then use su. Never use an account under investigation.
+card.access.sudo	Log on as {account} ({kind}), then use sudo. Never use an account under investigation.
+card.account.created-for-this-audit	made for this audit
+card.account.domain-administrator	domain administrator
+card.account.existing-dedicated	existing, kept for this work
+card.account.shared-privileged	shared and privileged
+card.accounts.do	Ask the owner whether the account files and their backups were copied aside before the account was made.
+card.accounts.go	it is done; if not, stop
+card.accounts.see	the answer: done
+card.admin.do	Bring the result back. On your own machine:
+card.approver	Approved by: {owner} (system owner). {consents} first given {first}, last confirmed {now}.
+card.approver.unknown	You do not know this person: stop, and ask {analyst} (the auditor) by {channel}.
+card.back.busy	The host is busy: the collector waits by itself and prints {line}. It waits at most {wait} s in all, then skips the step. At the end report {skipped}
+card.back.dropped	The session drops or the host leaves the network: call the monitoring team first. Log on again once they agree.
+card.back.dropped-not	No output folder exists: nothing ran. Type the start line of step {step} once more.
+card.back.dropped-ran	The folder {folder} exists: do not start again. Type the pack line at step {step}.
+card.back.failed	The collector cannot start: send the screen. Improvise nothing.
+card.back.failed-late	FAILED: after the folder {folder} exists: the collector packs by itself, the package is used. Do not start it again.
+card.back.hand	The collector cannot start and the auditor agreed: use the hand-typed list, bundle name {tag}.
+card.back.incomplete	{line} The run did not reach its end. Bring the result back as usual and tell the auditor.
+card.back.kill	Never use pkill or killall. Past the time of {line} and still running: press Ctrl-C once.
+card.back.left	{line} Kill nothing by hand. Report the process ids and leave the folder as it is. The pack may refuse while that process exists.
+card.back.no-gate	No GATE line, and sudo cannot run env: the sudo rule forbids starting further programs (noexec).
+card.back.no-sha256	Neither of them: step {step} is one line, the one the host has. Compare with the value under it.
+card.back.no-sha256-gate	The kit files are not verified on this host. Report the line {line}
+card.back.openssl	No sha256sum but openssl: step {step} is this one line. Compare with the SHA-256 value on the front.
+card.back.own-mac	Your own machine runs macOS: in step {step} use {mac} in place of sha256sum.
+card.back.own-windows	Your own machine runs Windows: in step {step} type this in PowerShell.
+card.back.own-windows-see	SHA256SUMS shows the check value; the other {count} files show the values in section 6 of the declaration sheet; no other file.
+card.back.refused	The system refuses the start line: stop and report. Type nothing else.
+card.back.spare	Root cannot read your home (it lies on a server): use these lines in place of steps {first} and {second}. Type scp on your own machine.
+card.back.spare-absent	Type {line} only after {absent}
+card.back.spare-see	Must see: no error from scp, no message from the other lines. If mkdir says the folder exists: stop, somebody else made it.
+card.back.stop	Ctrl-C ends the run and uses up this package. Do not press it only because the host is busy. If you must: press Ctrl-C once, then wait.
+card.back.sudo-form	The host has no sudo: stop, open no root shell, and ask the auditor for the card in its su form.
+card.back.tar	The archive is named {tar} (no .gz): stop at step {step} and ask the auditor for its lines.
+card.back.title	STEP CARD - BACK: WHEN IT GOES WRONG - host {host} - stage {stage} - package {package}
+card.back.window	The window is gone: wait until the time of {line} has passed or {file} exists, then type the pack line at step {step}.
+card.channels	Files travel in by {way_in} (encrypts: {enc_in}) and back by {way_back} (encrypts: {enc_back}).
+card.channels.c16	Consent C16 covers the channel that does not encrypt, given {at}.
+card.clock.do	When the first HOSTCLOCK line appears: note the time of the clock you trust at once. One photograph of both is best.
+card.clock.go	it is noted
+card.clock.see	a HOSTCLOCK line, then END BY:
+card.clock.send	the time you noted
+card.close.account	c) Have the owner change the password or key of {account}, or disable the account.
+card.close.do	Close the visit.
+card.close.exit	d) Leave the root shell:
+card.close.go	the auditor knows all of it
+card.close.kit	b) Remove the package and the copy:
+card.close.out	a) After the owner moved the whole folder {out} to the owner's own storage, remove it:
+card.close.send	done or not, for each letter
+card.copy-in.absent	Type this line only after {absent}:
+card.copy-in.both	Type these lines in both cases:
+card.copy-in.do	On the host: make the work folder, copy in, remove the staging folder.
+card.copy-in.go	all lines are typed; if mkdir says the folder exists, stop and tell the auditor
+card.copy-in.word	On the host: see whether the work folder is there.
+card.end.do.later	Wait for the end. This run does not pack.
+card.end.do.packs	Wait for the end. The collector packs the result into one file by itself.
+card.end.do.whole	Wait for the end. Nothing is packed on the host.
+card.end.go	there is no FAILED:, INCOMPLETE: or LEFT RUNNING:
+card.end.see	a second HOSTCLOCK line, and the line {line} with a hash
+card.end.send	the whole line {line}, and the line skipped (load):
+card.failed.audit	the audit settings are stricter than declared, or could halt the host
+card.failed.ended	the run ended before its end
+card.failed.environment	a variable that should not be there came in
+card.failed.host-busy	beyond the owner's stop floor ({floor}). Nothing ran, the package is not used. Report the line; step {step} may be typed again later.
+card.failed.hostname	the host's name is not that of the ticket
+card.failed.noexec	the mount forbids execution; consent C6 is needed first
+card.failed.out-exists	the output folder exists already
+card.failed.package-folder	the package folder holds a file that is not listed or not owned by root
+card.failed.preload	a library is loaded into every program that nobody declared, or it was changed
+card.failed.second-runner	another collector is running
+card.failed.space-type	the filesystem type or the free space does not do
+card.failed.spec	the list of steps is not accepted
+card.failed.ticket	the ticket is not accepted, a file does not fit its hash, or consent C5 is missing
+card.failed.ticket-late	Or the host's clock is outside the time in which the package can be started.
+card.failed.workdir	others can write to the work folder or a folder above it
+card.floor.none	not set in this package
+card.floor.set	set
+card.front.title	STEP CARD - FRONT: THE RUN
+card.gate.audit	this line appears up to three times
+card.gate.clock	in a probe outside stops nothing; in a later stage the collector stops by itself
+card.gate.core	if it begins with | the host starts that program when a program crashes
+card.gate.hostname	host= is {hostname}
+card.gate.kit	only on a host without a SHA-256 tool
+card.gate.loader-vars	-
+card.gate.logind	yes or unknown: keep the session open until the run has ended
+card.gate.preload	-
+card.gate.running-as	-
+card.gate.sessions	another number in other=: stop and ask who is logged on; other=unknown: report it
+card.gate.timer	sleep: one more program start for each program
+card.gate.title	GATE lines. A value differs: stop, run nothing more, do not log off, send the screen.
+card.gate.workdir	-
+card.gates.do	Compare the GATE lines with the table on the back.
+card.gates.go	they fit; if not, stop and see the back
+card.gates.load	GATE load: report the whole line, compare nothing. over=load, over=mem or over=both: report it and let the run go on. It skips bulk steps by itself and still brings back the volatile facts.
+card.gates.see	every line that has a given value shows it
+card.gates.send	the values the table says to report
+card.history	In every root shell you open, type this line first:
+card.history.message	If it prints a message: report it, and go on.
+card.id	{kit} - host {host} - stage {stage} ({kind}) - package {package}
+card.kit	kit of release {version}
+card.mux.do	If the host has tmux or screen, open it. It protects against a dropped connection, and only where GATE logind reads kill-user-processes=no.
+card.mux.go	it is open, or the host has none
+card.next	go on when
+card.no-error	no error message
+card.none	-
+card.nothing	no message at all
+card.operator.do	Bring the result back. On the host:
+card.operator.other	Bring the folder {folder} to your own machine by {channel}, then type there:
+card.operator.own	On your own machine:
+card.operator.space	The number under Available must be at least the first number plus {plain} ({kib} KiB). If it is less: stop here and tell the auditor.
+card.own.do	On your own machine, in the package folder, before you copy:
+card.own.go	all of it is so; if not, stop and tell the auditor
+card.own.see	the first line shows the SHA-256 check value; the second command exactly {first} lines, the third exactly {second} lines, each ending in {word}, and no other line
+card.pack.do	Pack with this line:
+card.pack.more	If the owner keeps one more step back: type this line instead, and end it with the step id the owner names:
+card.pack.only	The pack line: type it only when the back says so. Withheld steps: {withheld}
+card.pack.see	the WITHHELD: table and the line MANIFEST with a hash
+card.pack.send	the whole line MANIFEST
+card.place	Output goes only under {work}, never to /tmp, /dev/shm or a network share. This package gets a new folder: {folder}
+card.report	report
+card.report.do	Report to the auditor by {channel}, never by the way the files take.
+card.report.go	the auditor confirms it
+card.report.send	what the line above lists
+card.report.what	the code {tag}; the hash line of step {end}; the time of step {clock}; your name
+card.retrieve.go	the values are equal; if not, stop and tell the auditor
+card.retrieve.see	the same hash as in the line {line} of step {step}
+card.retrieve.send	the result files, to the auditor by {channel}
+card.root	Check value: the hash of the file SHA256SUMS of the package. The right value (SHA-256) is the one on this card.
+card.route	This card did not come with the package. Never copy it to the host. It is no proof of authority.
+card.see	must see
+card.send	send back
+card.size.admin	Size: output at most {mib} MiB, and its archive at most the same.
+card.size.operator	Size: output at most {mib} MiB, its archive at most the same, and one more copy of the archive until you remove it.
+card.size.stay	Size: output at most {mib} MiB, and its archive at most the same.
+card.size.stream	Size: output at most {mib} MiB.
+card.staging.do	On the host, as {account}: make the staging folder.
+card.staging.go	all is copied; if mkdir says the folder exists, stop; scp: No such file: use scp -O -r
+card.staging.other	Copy kit, spec, ticket and SHA256SUMS by {channel} into {folder}
+card.staging.own	On your own machine, in the package folder: copy.
+card.start.alarm	If your monitoring shows this host in alarm, do not start. Tell the auditor. The package can be started until the time printed at the top.
+card.start.clock	Have a clock you trust beside the screen before you start.
+card.start.do	Start the collector with the line below, exactly as printed.
+card.start.floor	The owner set a stop floor: the collector may print FAILED: host-busy.
+card.start.go	you see GATE lines; anything else: see the back
+card.start.see	lines that begin with GATE
+card.stay.do	No file leaves the host. Read the summary from the screen.
+card.stay.go	the auditor has it
+card.stay.see	GATE, HOSTCLOCK and MANIFEST lines
+card.stay.send	a photograph of the screen
+card.steps	STEPS
+card.stream.do	Bring the result back. On your own machine:
+card.stream.password	If sudo says a password is required: stop and tell the auditor. Try nothing else.
+card.su.do	Open the root shell. Keep it open until the last step.
+card.su.go	you are in the root shell
+card.su.price	Root's own start file runs before the collector does.
+card.su.see	su asks for root's password, then no other message
+card.su.send	a message after unset HISTFILE, if any
+card.time	Time: at most {minutes} minutes from the start (wall clock {wall} minutes, the rest is closing). The line END BY: gives the end.
+card.until	Can be started until: {utc} UTC ({thai} Thai time)
+card.verify.do	On the host: check again.
+card.verify.go	all of it is so; if not, the copy is damaged: stop
+card.verify.see	the same value as in step {step}; {first} lines; {second} lines; each ends in {word}
+decl.c1	The owner's authorisation (C1): {owner}, reference {reference}, ends {end}
+decl.c2	Change control (C2): reference {reference}
+decl.c2.not-told	Change control (C2): not told, because {why}
+decl.collected.category	category
+decl.collected.class	data class
+decl.collected.steps	steps
+decl.collected.title	What is collected
+decl.compare	Compare this value with the one published for release {version}.
+decl.detect.account	account: {account}, then root through {privilege}
+decl.detect.alerts	alerts to expect: a root shell running a script from a new folder; many reads under /proc; reads of account, key and history files; a hash of a running program; auditctl; mkfifo; renice; an archive being built; unset HISTFILE in a root shell, which looks like anti-forensics and is declared here
+decl.detect.exception	If you add an exception, scope it by file hash, host and time window. The decision is yours and is recorded. We never ask for protection to be switched off.
+decl.detect.file	file
+decl.detect.files	SHA-256 of every file of the package. The executable one is kit/lha-collect.sh.
+decl.detect.image	this run also copies data that needs consent C10
+decl.detect.kit	kit hash (SHA-256 of kit/SHA256SUMS): {hash}
+decl.detect.path	path: {runner}; output: {out}
+decl.detect.programs	programs that may be seen: {programs}
+decl.detect.title	Detection card for the monitoring team
+decl.detect.tree	process tree of {account}: {tree} → the programs below
+decl.detect.window	time window: {first_utc} to {last_utc} UTC ({first_thai} to {last_thai} Thai time)
+decl.dimension.language_mode	script policy
+decl.dimension.role	role of the host
+decl.dimension.security_product	security product
+decl.dimension.session_kind	kind of session
+decl.dimension.shell	shell version
+decl.dimension.ui_language	language and regional format
+decl.earlier	Folders of earlier visits that the ticket does not list: {folders}
+decl.effects.intro	The collector makes no intentional change. Reading still leaves traces.
+decl.effects.title	Side effects and traces
+decl.expires.1	the memory of a process and its memory maps
+decl.expires.10	kernel messages already pushed out of the buffer
+decl.expires.11	everything only a memory image holds
+decl.expires.2	the environment of other processes beyond the names and the listed values
+decl.expires.3	connection-tracking entries: a count only
+decl.expires.4	Unix-domain sockets beyond the descriptor view
+decl.expires.5	the content of files in memory-backed and temporary directories: listed, and hashed within the caps
+decl.expires.6	such a file above 1 MiB, or beyond the first 24: not even hashed
+decl.expires.7	a deleted program image without C8 and C10, or above the cap: hash only; above 256 MiB not even that
+decl.expires.8	BPF programs that are loaded and not pinned
+decl.expires.9	command lines and environments of a process that blocks its reader
+decl.expires.title	Expires and is not taken in v1
+decl.load.title	Load on the host
+decl.never	Never collected: passwords, password hashes, private keys.
+decl.not-authorisation	This sheet is not an authorisation. Verify these two through your own channel:
+decl.owner.copy-accounts	Before the account is made: copy the account files and their backups to a place only you read. They hold password hashes: they stay with you and are never part of a bundle.
+decl.owner.existing-account	This work uses the existing account {account}; no account is made.
+decl.owner.no-change	Between visits: no restart, patch or clean-up unless the analyst is told first. If a restart cannot wait, the probe runs before it.
+decl.owner.title	For the owner
+decl.status.draft	The table of tested combinations has no row for this kit on a real machine of this host's OS release.
+decl.status.draft-later	This run rests on a probe that came back complete from this host, under consent C7.
+decl.status.draft-probe	This run is a probe at the lowest caps, under consent C7.
+decl.status.not-tried	not tried in this combination: {what}
+decl.status.row	Tested on {release}, {day}.
+decl.status.tested	tested
+decl.status.title	Test status: {state}
+decl.title	Declaration sheet - host {host} - stage {stage} ({kind}) - package {package}
+decl.traces.intro	Traces this run can leave (none of them measured yet)
+effect.executes-audited-binary	starts a program that is itself under audit ({templates})
+effect.leaves-host	may ask another machine on the network ({templates})
+effect.loads-module	used only when the kernel module is loaded already; otherwise the step is skipped ({templates})
+effect.measured	measured
+effect.not-measured	not measured
+effect.opens-processes	reads the status and links of every process ({templates})
+effect.security-product-may-act	antivirus or EDR may scan or quarantine the original of a file that is read ({templates})
+effect.starts-service	may make a service start ({templates})
+effect.talks-to-daemon	asks a service that already runs; starts none ({templates})
+effect.writes-into-log	the logon and the use of root rights add lines to logs ({templates})
+effect.writes-outside	the program writes its own lock or cache files outside the output folder ({templates})
+hand.after	Then go through bringing back, reporting and closing with the auditor.
+hand.how	Type in a root shell, one line at a time, in order, exactly as printed.
+hand.see.0	nothing; a message: report it and go on
+hand.see.1	{tag}, then {folder}
+hand.see.10	a count
+hand.see.11	two counts, then their sum
+hand.see.12	a count
+hand.see.13	a count
+hand.see.14	2
+hand.see.15	2; 1 or 0 where the host keeps no such file: note the number
+hand.see.16	three counts, then their sum
+hand.see.17	one manifest file that is not empty, one hash line, and the time; photograph it
+hand.see.2	two lines; note the clock you trust now
+hand.see.3	0, then {hostname}; anything else: stop
+hand.see.4	PRELOAD-NONE; PRELOAD-FILE: stop and send the screen
+hand.see.5	a count of 2 or more
+hand.see.6	a count
+hand.see.7	a count of at least 1
+hand.see.8	a count above 10; this line may look names up
+hand.see.9	a count close to that of line 8
+hand.slow	A command that has not come back after 60 seconds: press Ctrl-C once and type the next line.
+hand.title	HAND-TYPED LIST - host {host} - package {package}
+hand.when	Only when the collector cannot start and the auditor agreed. The work folder of the step card must exist.
+pk.block	One answer covers every line above. If you do not agree to one, tell the auditor which, and this sheet is void.
+pk.built.card	The step card for the operator; send it by another way than the package: {path}
+pk.built.declaration	The declaration sheet for the owner and the monitoring team, before the visit: {path}
+pk.built.hand-typed	The list to type by hand, only when the collector cannot start and the auditor agreed: {path}
+pk.built.next	Next: after the run, the person who receives the report types the block EXPECT {nonce} (receive.py expect).
+pk.built.package	What goes to the host: {path}
+pk.c1	{owner}, system owner, authorises collection on {host} for {case}, and that the result leaves for the analyst's machine.
+pk.c1.form	Form: {form}. Reference: {reference}. Ends: {end}.
+pk.c1.form.message	by message
+pk.c1.form.spoken	spoken
+pk.c1.form.written	written
+pk.c1.no-record	Authorisation reported by {who}, no record.
+pk.c1.relayed	The word is relayed by {who} (reported).
+pk.c1.scope	Scope: {scope}
+pk.c10	Collect data of a class that needs consent:
+pk.c10.step	{step}: {cls}
+pk.c12.agreed	Agreed on the owner's side by {who}.
+pk.c12.all	The content of the bundle may be read in full by {service} on {machine} (mode all).
+pk.c12.masked	The content of the bundle may be read by {service} on {machine}, with values shaped like a secret covered (mode masked).
+pk.c12.scripts-only	{service} on {machine} sees only tables made by the scripts and no content (mode scripts-only).
+pk.c12.transcripts	The session transcripts of the agent tool hold what the agent opened. They are kept {days} days.
+pk.c16.back	The bundle, which is restricted material as a whole, travels back over {channel}, which does not encrypt.
+pk.c16.in	The package travels in over {channel}, which does not encrypt. Its ticket and spec say what the audit looks for.
+pk.c2.halts	This host stops when its audit system cannot write (halt). The run adds audit records. This line confirms that risk.
+pk.c2.halts-unknown	It is not known whether this host stops when its audit system cannot write. If it is set to, the collector stops by itself.
+pk.c2.no-records	The owner says this host does not audit program starts. If it does, the collector stops by itself.
+pk.c2.not-told	Change control and the monitoring team were not told. Reason: {why}
+pk.c2.records	This host writes an audit record for every program that starts: expect records of up to {n} starts.
+pk.c2.records-unknown	It is not known whether this host writes an audit record for every program that starts. If it does, the collector stops by itself.
+pk.c2.told	Change control and the monitoring team know: reference {reference}. {contact} gets the detection card before the run.
+pk.c3.created-for-this-audit	An account made for this audit logs on: {account}. The owner first copied the account files and their backups aside.
+pk.c3.domain-administrator	A domain administrator logs on: {account}.
+pk.c3.exception	Exception, and what is done to make up for it: {text}
+pk.c3.existing-dedicated	The existing account for this kind of work logs on: {account}.
+pk.c3.home	Its home directory is taken to be {home}, because nobody said otherwise.
+pk.c3.path-su	Root through plain su. Never an account under investigation.
+pk.c3.path-sudo	Root through sudo. Never an account under investigation.
+pk.c3.shared-privileged	A shared privileged account logs on: {account}.
+pk.c4	Go on without the copy of the host that is recommended. Recommended: {wanted}. Existing: {have}.
+pk.c4.before-the-probe	That copy is to be taken before the probe. It does not exist yet.
+pk.c4.expires	What expires and is not taken in this version:
+pk.c4.items	These items need a view from outside the running system and stay not-verified without one: {items}
+pk.c4.later	Every run reduces what a later image of the disk can recover.
+pk.c4.no-memory	Without memory, what was running and connected, and code and keys that existed only in memory, are in no copy.
+pk.c4.not-known-good	A snapshot of a compromised host is no known-good reference: it lets the audit compare two views, it does not show that a file is good.
+pk.c4.taken	That copy was taken already.
+pk.c5	Write the output to {path}, on the system's own volume or on a filesystem that also holds logs.
+pk.c5.audit	audit daemon as read at the last visit: {actions}; space_left={left}; admin_space_left={admin}
+pk.c5.database-unknown	Nobody knows whether this volume holds the data of a database.
+pk.c5.database-yes	The owner says this volume holds the data or the log of a database. The streamed pull (--retrieve stream) halves what is written.
+pk.c5.image	Writing reuses free disk space, file records and the journal that a later image could otherwise recover.
+pk.c5.may-refuse	If the audit daemon is set to halt the host when space runs out, the collector refuses on the day. This consent cannot lift that.
+pk.c5.need	Always left free: at least {floor} MiB. Needed free at the start: at least {need} MiB. Free: {free} MiB. On a large filesystem the collector takes a percentage of its size, which can ask for more.
+pk.c5.not-read	Filesystem type, free space and the settings of the audit daemon: not yet read, before the probe.
+pk.c5.place	{mount} ({type}), free {free} MiB, {inodes} inodes free. It also holds: {holds}. Read on {at}.
+pk.c5.stream-chosen	The streamed pull was chosen, so the host is written once.
+pk.c5.stream-offered	Offered instead: the streamed pull, with nothing packed on the host, which writes it once. Not chosen.
+pk.c5.writes	This run writes at most {mib} MiB with the archive, about {files} files. This audit wrote {so_far} of at most {most} MiB so far.
+pk.c6	Start the script through bash on a mount that forbids execution (noexec). Package {package} reported FAILED: workdir noexec.
+pk.c7.kit	Run a collector that is DRAFT: kit {version}, hash {hash}. OS release of the host: {release}.
+pk.c7.manifest	manifest hash: {hash}
+pk.c7.probe	This is a probe, at the lowest caps. The rule is the same on a test machine and on a production machine.
+pk.c7.release-unknown	not yet known exactly; stated as {stated}
+pk.c7.relies	It rests on an earlier probe of this host: bundle {bundle} of package {package}.
+pk.c7.same	kit hash: {hash}; OS release: {release}
+pk.c7.state	{step} ended {status}: accepted as a state of this host
+pk.c7.tried	also tried on a non-production host of the stated group: audit {audit}, group {group}, manifest {manifest}, {day}. For information only.
+pk.c8	Let the package carry the {n} value(s) listed under "What this package shows someone watching the host".
+pk.c8.delcopy	Also let it hold step p-delcopy, which shows that we look at programs that were deleted and still run.
+pk.channel.back	back: {channel} (encrypts: {encrypts})
+pk.channel.in	in: {channel} (encrypts: {encrypts})
+pk.class-of.answer	a recorded answer
+pk.class-of.incident	from what we know about the incident
+pk.class-of.observed	seen in an earlier bundle
+pk.class-of.setting	the server's own setting
+pk.class.access	files that define access
+pk.class.cmdline	command lines of processes
+pk.class.config	settings
+pk.class.container	container details
+pk.class.env	environment of processes
+pk.class.general	plain facts of the host
+pk.class.history	command history
+pk.class.log	logs
+pk.class.persistence	what starts by itself
+pk.class.private-key	private keys
+pk.class.secret	age of passwords, without the hash
+pk.class.suspect-file	a copy of a suspected file or a deleted program
+pk.class.trust	public keys and trust files
+pk.consent-only	collected only with consent C10: {steps}
+pk.consents.audit	CONSENTS FOR THE WHOLE AUDIT - confirmed again with every package
+pk.consents.package	CONSENTS FOR THIS PACKAGE ONLY
+pk.cost.title	WHAT IT COSTS THE HOST
+pk.default	default {value}
+pk.effects.title	SIDE EFFECTS ON THE HOST
+pk.encrypts.no	no
+pk.encrypts.none	nothing travels
+pk.encrypts.yes	yes
+pk.floor.none	stop floor: none — the run starts whatever the load
+pk.floor.set	The owner's stop floor: stop-load-pct={load}, stop-mem-avail-pct={mem}. Beyond it at the start, nothing is run.
+pk.gap	the ticket says {days} days (gap-days); no date goes to the host
+pk.gap.default	This is the shipped default, because nobody gave a figure.
+pk.gate.again	A skipped step is tried once more after the last one.
+pk.gate.high	at this value the load half holds a step only on an overloaded host
+pk.gate.later	Steps that can wait: {steps}. The collector's own steps always run.
+pk.gate.memory-off	memory half: off
+pk.gate.never-waits	This run never waits: a step that cannot start is recorded as skipped (load) at once.
+pk.gate.not-again	A skipped step is not tried again in this run.
+pk.gate.probe	Only the bulk log copies can wait: {steps}. The rest of the probe always runs.
+pk.gate.waits	It waits at most {one} s before one step and {all} s in all, inside the wall clock. A step that still cannot start is recorded as skipped (load).
+pk.gate.when	Before such a step it waits when the one-minute load (less 1.00 for the collector itself) is above {pct} % of the number of processors, or when available memory is below {mem} % and below 1 GiB.
+pk.gate.when-load	Before such a step it waits when the one-minute load (less 1.00 for the collector itself) is above {pct} % of the number of processors.
+pk.given	(first given {at})
+pk.heavy.by-host	Heavy on some hosts only; the mark is not applied here, they run behind their deadlines and caps: {steps}
+pk.heavy.full	This set does not search for set-uid and set-gid files. That search is a heavy step of a gap package.
+pk.heavy.left-out	left out, nobody opted in: {step}. {serves} stays not-collected (heavy-not-opted-in).
+pk.heavy.logs-no	max-log-kib={kib}: of a log part larger than that, only what fits is taken, and the rest may be gone before the next visit. Nobody opted in to more (heavy-probe-logs).
+pk.heavy.logs-yes	max-log-kib={kib}: large log parts are taken, because {who} opted in (heavy-probe-logs).
+pk.heavy.none	none in this package
+pk.heavy.step	{step}: reads {reads}; output at most {mib} MiB; at most {seconds} s; opted in by {who}
+pk.holds.audit-log	the audit log
+pk.holds.system	system files
+pk.hours	target: {hostname}; folder on the host: {folder}; can be started for {hours} hours after the package is built
+pk.kit	kit {version}, hash {hash}: {state}
+pk.kit.draft	DRAFT - not yet tested on a real machine of this exact OS release
+pk.kit.tested	tested on a real machine of the same OS release
+pk.no-deadline	{steps}: read from tables of the kernel inside the collector; no program is started
+pk.none	none
+pk.preserve	at most {starts} program starts, enough for about {parts} log parts; at most {mib} MiB; at most {seconds} seconds
+pk.preserve.order	order: login logs, then audit logs, then the logs of the host's role, then the others; in each group what is overwritten soonest comes first. The run prints which logs were left out, and the findings say so.
+pk.priority	The collector lowers its own CPU and I/O priority before the first step that can wait, and sets the CPU priority back before the closing steps. That is a courtesy and no control.
+pk.priority.limits	The I/O class has an effect only under the schedulers bfq and cfq. The CPU priority has little effect against other sessions where the kernel groups by session. Where it cannot be set back, a closing step on a host whose processors are all busy can need ten times its idle time, and the pack can end with timeout.
+pk.reads	at most {mib} MiB; the collector lowers this by itself on a host with little memory
+pk.reads.cache	It reads up to {mib} MiB through the page cache; the same amount of the host's cached data can be pushed out.
+pk.reads.sockets	Steps that always run, and whose cost follows the number of processes and sockets: {steps}
+pk.restricted	collected, and limited in who reads it: {steps}
+pk.retrieve.admin	The archive is pulled by a logon as root from the operator's machine.
+pk.retrieve.operator	The operator copies the archive into a folder of the operator's own and pulls it from the operator's machine.
+pk.retrieve.stay	No file leaves the host; the summary is read from the screen.
+pk.retrieve.stream	Nothing is packed on the host; the folder is pulled as one stream.
+pk.rights.su	a root shell, through plain su after a logon as {account}
+pk.rights.sudo	a root shell, through sudo of the account {account}
+pk.row.busy	when the host is busy
+pk.row.channels	how the files travel
+pk.row.heavy	heavy steps
+pk.row.next-visit	next visit
+pk.row.no-deadline	steps without a deadline
+pk.row.preserve	log preservation
+pk.row.reads	read from disk
+pk.row.restricted	restricted material
+pk.row.rights	rights needed
+pk.row.services	services that work for the collector
+pk.row.starts	program starts
+pk.row.steps	steps
+pk.row.time	time
+pk.row.withheld	withheld outputs
+pk.row.writes	written to the host
+pk.service.auditctl	the audit subsystem of the kernel
+pk.service.fwd-zones	firewalld
+pk.service.unit-states	the service manager (systemd)
+pk.services	{names}
+pk.set.full	the shipped full baseline
+pk.set.gap	composed for this visit
+pk.set.probe	the shipped probe
+pk.set.quick	the shipped quick baseline
+pk.shows.no-other	no other value outside the shipped sets and the shipped defaults
+pk.shows.nothing	no value outside the shipped sets
+pk.shows.ticket	ticket
+pk.shows.title	WHAT THIS PACKAGE SHOWS SOMEONE WATCHING THE HOST
+pk.snapshot.disk-image	a disk image, without memory
+pk.snapshot.disk-not-quiesced	a disk snapshot, not quiesced, without memory
+pk.snapshot.disk-quiesced	a quiesced disk snapshot, without memory
+pk.snapshot.memory-capture	a memory capture, without the disk
+pk.snapshot.memory-not-quiesced	a snapshot with memory, not quiesced (on Hyper-V a standard checkpoint)
+pk.snapshot.memory-quiesced	a quiesced snapshot, which holds no memory
+pk.snapshot.none	none
+pk.snapshot.unknown	not known
+pk.starts.budget	budget {budget} (the figure above plus one quarter); ceiling of this stage {ceiling}
+pk.starts.pack	the pack may start up to {n} more, counted apart
+pk.starts.sum	at most {total} = fixed steps {fixed} + steps of the main set {steps} + reading file times {stat} + free-space checks {space}. Counted from the design, not measured.
+pk.steps	{total} = start-up {start} + snapshot {prelude} + main set {spec} + log preservation {preserve} + end {end}; {set}
+pk.stop-continued	Stop record {stop} is still open. Work goes on under consent C13, given at {at}.
+pk.time.measured	measured on this OS release: {seconds} seconds
+pk.time.most	at most {total} s ({minutes} minutes) = wall clock {wall} + closing steps {epilogue} + manifest {manifest} + pack {pack} + time given to programs to end {graces}
+pk.time.not-measured	not measured
+pk.timers	timer starts, counted apart: form fifo {fifo}; form sleep at most {sleep} (ceiling {ceiling}). The collector picks the form at the start.
+pk.title	CONSENT SHEET - package {package} - host {host} - stage {stage} ({kind})
+pk.traces	traces: logon records; access times of files; the staging folder and the work folder; copies the host's own backup may take. The full list is on the declaration sheet.
+pk.withheld	{steps}
+pk.writes	not measured; the output folder at most {mib} MiB; with one archive of it at most {twice} MiB; about {files} files at most
+pk.writes.copy	While the result is pulled there is one more copy of the archive in the operator's folder. The step card checks the free space first.
+pk.writes.once	No archive is made on the host in this run, so it is written once.
+pv.around	Around a read the collector takes the file times with stat, before and after, and checks the free space from time to time.
+pv.dirs	A program is looked for in these directories only, in this order: {dirs}
+pv.own	The collector's own commands
+pv.sets	The sets of files the commands above name
+pv.title	Every command that package {package} can start on the host - stage {stage} ({kind})
+pv.values	A value in angle brackets is filled in by the collector on the host. Program names parted by | are alternatives; the first that exists is used.
+trace.access-times	Access times of the files and folders that are read.
+trace.account	A temporary account: lines in the account files and their backups, a home, and their removal.
+trace.accounting	Process-accounting records where accounting is on.
+trace.archive-copy	A copy of the archive in {folder}, until it is removed.
+trace.audit-records	Audit records of up to {n} program starts.
+trace.backup	The host's own backup, snapshot or file index may take the kit and the output.
+trace.beside	The collector's working files in the output folder; they go with it.
+trace.blocked	A security product may stop the collector or cut the host off.
+trace.caches	The page cache grows; older kernel messages may be pushed out.
+trace.core	No core file is expected.
+trace.denials	Denial records of SELinux or AppArmor.
+trace.diag-modules	Modules of ss: used only when loaded already.
+trace.firewall-modules	Firewall modules: used only when loaded already.
+trace.first-use	First use of the account leaves marker files.
+trace.kit-and-output	{folder} and {out}, until they are removed.
+trace.left-child	A program that could not be stopped may stay (LEFT RUNNING:).
+trace.logon	The logon adds records to wtmp, lastlog and utmp.
+trace.mounts	No new mount: the mount table is read first.
+trace.nice	The collector's own priority changes during the run.
+trace.parents	The times of the parent folders change.
+trace.root-history	Where unset HISTFILE fails, a root shell rewrites root's history file and cuts it to its limit.
+trace.rpm	Lock files under /var/lib/rpm on old releases.
+trace.scanner	A security product may scan or quarantine an original.
+trace.session	Lines of SSH and the login manager in logs and journal; session files under /run.
+trace.shell-history	The start line in the operator's shell history.
+trace.staging	The staging folder {folder}, until it is removed.
+trace.su	A log line of su; root's interactive start file runs first.
+trace.sudo	A log line and a time-stamp file of sudo.
+trace.telemetry	Telemetry of an EDR or file-integrity agent.
+trace.working-copies	Working copies under {folder}. After removal their content lies in free disk space, so a later image can find a file that never existed on that disk.
+trace.xtables	The xtables lock file.
+trace.zones	Cache files of firewall-cmd.
+fx.kit	modified kit: DRAFT (field fix {n}), made from release {version}; hash {hash}. This hash is not a published one.
+fx.c7	Run a collector that was changed during this audit: modified kit, DRAFT (field fix {chain}), hash {hash}. {counts}
+fx.c7.programs	programs in no release: {names}
+fx.c7.notrun	not run by the qualifying probe: {rows}
+fx.c7.first	The answer to this sheet also covers the change of the collector on this fix sheet: {file}
+fx.c7.later	fix sheet {n} confirmed on {day}
+fx.decl	This collector is not a release. Changed during this audit: {counts}. The published hash of release {version} cannot be compared with it.
+fx.title	Field fix {chain} - host {host}
+fx.what	The collector was changed for this audit. Read what changed below before you agree to run it. Nobody outside this audit has tried it.
+fx.why	Why
+fx.sources	Sources declared by the agent
+fx.files	Files changed
+fx.runner	The runner
+fx.regions	regions changed: {names}
+fx.status	status logic changed: {word}
+fx.tokens	words that stand in no line of the release:
+fx.removed	checks removed:
+fx.miss	this list can miss a value that is put together when the runner runs
+fx.table	The table of commands
+fx.program	{name}: in no release; nothing shows that it only reads
+fx.failure	What will no longer count as a failure:
+fx.effects	Side effects of every new or changed row: not measured
+fx.seen	Words of the change that also stand in something collected from the host:
+fx.lint	kit check: no finding; {rows} rows, {lines} lines
+fx.hash	hash of the modified kit: {hash}
+fx.diff	The whole change

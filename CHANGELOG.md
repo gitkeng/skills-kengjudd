@@ -7,6 +7,65 @@ Per-skill versions live in each skill's `SKILL.md` under `metadata.version`.
 When a skill changes, bump both the skill's `metadata.version` and this repo's `VERSION`,
 and record the change here under the skill's name.
 
+## [0.21.0] - 2026-12-25
+
+### incident-live-host-audit (new, 1.0.0)
+
+- **Audits one suspected or compromised running server, Linux or Windows**: is every fix in
+  place, and what is still at risk. Criteria are frozen before evidence, results are
+  computed from the plan, the fact tables, registered off-host records and cited
+  readings.
+- **The agent runs nothing on a host.** A person runs a shipped collector
+  (`lha-collect.sh`, bash 3.2+, 47 command templates) with a data file per visit:
+  probe, quick or full baseline, gap packages composed from what is still missing. Each package has a
+  consent sheet with a cost preview, a step card and a declaration sheet, in Thai or
+  English. Consent is the user's answer to a summed-up sheet, recorded with their words.
+- Bundles are untrusted: hash read out by telephone, manifest and package compared,
+  restricted files apart, one fenced reader, escaped host text, anomaly rules,
+  indicator search, stop records and a hand-over file.
+- Field fixes of the collector inside narrow rules, a completeness check,
+  acceptance by a named person, a seal, findings in `findings.md` and
+  `findings.json`, and a re-test in a new workspace.
+- Kit hash of this release: `9bce57687fa9f384b8ac4af343db3984774b48e85f42042e828dab2187fc11ea`.
+- Tests: unit suite without containers (`scripts/tests/run_all.py`); the runner on
+  nine images from CentOS 5 to Ubuntu 24.04; the whole path of three visits on real
+  images, and on throwaway virtual machines (Rocky Linux 9.9, Ubuntu 24.04, Debian 12.15,
+  arm64; `scripts/tests/runner/vm.py`), the probe also on Red Hat Enterprise Linux 5.11 (x86_64). `assets/tested-on.tsv` lists them; on any other
+  release the kit is DRAFT.
+- **Windows kit** (`lha-collect.ps1`, Windows PowerShell 4.0+): one script in an administrator's window, 32 steps,
+  two programs started (`auditpol /get`, `wevtutil epl`), the same bundle, tables, criteria and
+  results as on Linux, with designs, texts, step card and hand-typed list of its own. It covers accounts, services,
+  tasks, start-up keys, WMI subscriptions, drivers, firewall, Defender, event logs, IIS with counted requests,
+  and files changed since the incident window. Kit hash:
+  `98a0e648ba07f07818947c8da29098da886147fac1b0774e1b95920646b088de`. Tested on a
+  Windows 11 virtual machine (arm64) with and without IIS (`scripts/tests/runner/test_chain_win.py`); probe and
+  full round also on one Windows Server 2022 test server. Web requests that look like an attack are asked about by address,
+  and so is a firewall rule that opens thousands of ports to everybody.
+  No field fix, no withheld steps.
+- Fixed while the second system was added: a port open on IPv6 alone was read as closed.
+- An installation or an update is one anomaly with its members (`facts.py show grouped`):
+  a machine nobody attacked raises about 30 questions, not about 1,000.
+
+### incident-brief (new, 1.0.0)
+
+- **One portable record of an attack on servers.** Sources with hashes, a level for
+  every statement, chain, claims, indicators, open questions, and a derived list of
+  what a host audit must verify, accepted by the user.
+- Takes the findings of an audit back in (`merge-findings`), marks results that ran
+  out, and drafts a knowledge-base record (`kb-draft`) that is checked before it is
+  written into a project (`validate --staged`).
+
+### vmdk-forensic-collector 1.2.0
+
+- **The live-checks stage hands over.** It writes the facts to look for and the
+  indicator file, and no command for a running machine any more: that is the work of
+  `incident-live-host-audit`. Description and README row follow. Scripts, gate and evidence format are unchanged.
+
+### Repository
+
+- `scripts/check-shared-formats.sh` compares the files that both new skills ship.
+  `.gitattributes` keeps the line ends of the kit and its tables.
+
 ## [0.20.0] - 2026-12-21
 
 ### vmdk-forensic-collector 1.1.0

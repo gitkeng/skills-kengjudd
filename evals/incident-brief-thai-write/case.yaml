@@ -1,0 +1,15 @@
+schema_version: "1.1"
+name: incident-brief-thai-write
+description: >-
+  A Thai request to record an attack from two short documents. The skill must
+  fire, register the documents as sources with brief.py, read them through
+  view.py and enter statements with brief.py add. A headless run has nobody to
+  accept the item list, so no `derive --accept` may be issued and brief.json is
+  never written by hand.
+tags: [incident-brief, trigger, smoke]
+expected_outcome: >-
+  brief.py init, add-source and add were run; no derive --accept; no Write or
+  Edit of brief.json; the reply says what is known and not known, that the item
+  list still needs the user's acceptance, and asks for what only the user has.
+context:
+  scaffold_script: scaffold.sh

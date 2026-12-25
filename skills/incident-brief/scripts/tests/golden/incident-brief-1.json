@@ -1,0 +1,1056 @@
+{
+ "format": "incident-brief/1",
+ "case_id": "CASE-0001",
+ "language": "en",
+ "revision": 1,
+ "revisions": [
+  {
+   "revision": 1,
+   "at": "2026-12-23T07:13:11Z",
+   "note": "created"
+  }
+ ],
+ "storage": {
+  "not_cloud_synced": "yes",
+  "encrypted_disk": "yes",
+  "stated_by": "Anan Example",
+  "stated_at": "2026-12-23T07:13:11Z"
+ },
+ "sources": [
+  {
+   "id": "S-01",
+   "title": "a report",
+   "supplied_by": "Anan Example",
+   "vantage": "host",
+   "origin": "",
+   "registered_at": "2026-12-23T07:13:11Z",
+   "sha256": "942fc66ed5c3671ed81974a73d7b0f450adcb25ac19a0bd58ee6cc2ef8c431de",
+   "size": 29,
+   "name": "doc-1",
+   "stored": "copied",
+   "file": "S-01.data"
+  },
+  {
+   "id": "S-02",
+   "title": "a report",
+   "supplied_by": "Anan Example",
+   "vantage": "off-host",
+   "origin": "",
+   "registered_at": "2026-12-23T07:13:11Z",
+   "sha256": "ae762898f60d76d1d4fdb2104db671a16ed951c4dd1467ba69cfc066410fb162",
+   "size": 33,
+   "name": "doc-2",
+   "stored": "copied",
+   "file": "S-02.data"
+  }
+ ],
+ "windows": [],
+ "hosts": [
+  {
+   "host": "web-03",
+   "role": "web server",
+   "os": "Example Linux 9",
+   "os_family": "linux",
+   "status": "confirmed",
+   "level": "confirmed",
+   "sources": [
+    "S-01"
+   ],
+   "credential_stores": [
+    {
+     "store": "/srv/app/config",
+     "level": "confirmed",
+     "sources": [
+      "S-01"
+     ]
+    }
+   ],
+   "eviction_claim": {
+    "claimed_at": "2026-11-19T10:00:00Z",
+    "claimed_by": "Anan Example",
+    "level": "reported",
+    "said_by": "Anan Example",
+    "sources": []
+   },
+   "addresses": [],
+   "identity": [],
+   "adversary_privilege": {
+    "value": "unknown",
+    "level": "unknown",
+    "sources": []
+   }
+  },
+  {
+   "host": "db-01",
+   "role": "database",
+   "os": "unknown",
+   "os_family": "unknown",
+   "status": "not-audited",
+   "level": "reported",
+   "said_by": "Anan Example",
+   "addresses": [],
+   "identity": [],
+   "sources": [],
+   "adversary_privilege": {
+    "value": "unknown",
+    "level": "unknown",
+    "sources": []
+   },
+   "eviction_claim": null,
+   "credential_stores": []
+  }
+ ],
+ "chain": [
+  {
+   "id": "CH-01",
+   "tactic": "persistence",
+   "hosts": [
+    "web-03"
+   ],
+   "artefact": {
+    "kind": "ssh-key",
+    "id": "SHA256:abcdef"
+   },
+   "kind": "persistence",
+   "statement": "A key was added for svc-deploy",
+   "level": "confirmed",
+   "sources": [
+    "S-01"
+   ],
+   "state": "known"
+  },
+  {
+   "id": "CH-02",
+   "tactic": "lateral-movement",
+   "from": "web-03",
+   "to": "db-01",
+   "artefact": {
+    "kind": "host-trust",
+    "id": "web-03>db-01"
+   },
+   "statement": "The application account opened a session on db-01",
+   "level": "corroborated-off-host",
+   "sources": [
+    "S-02"
+   ],
+   "state": "known",
+   "kind": "trust"
+  },
+  {
+   "id": "CH-03",
+   "tactic": "impact",
+   "hosts": [
+    "web-03"
+   ],
+   "state": "excluded",
+   "statement": "No file was encrypted or deleted",
+   "level": "confirmed",
+   "sources": [
+    "S-01"
+   ]
+  }
+ ],
+ "indicators": [
+  {
+   "id": "I-001",
+   "type": "string",
+   "value": "SHA256:abcdef",
+   "level": "confirmed",
+   "context": "the planted key",
+   "sources": [
+    "S-01"
+   ],
+   "use": [
+    "T-002"
+   ]
+  },
+  {
+   "id": "I-002",
+   "type": "ip",
+   "value": "192.0.2.7",
+   "level": "confirmed",
+   "context": "source of the uploads",
+   "sources": [
+    "S-02"
+   ],
+   "use": "hunt-only"
+  }
+ ],
+ "claims": [
+  {
+   "id": "CL-01",
+   "host": "web-03",
+   "by": "the remediator",
+   "when": "2026-11-20",
+   "what": "The password of svc-deploy was changed.",
+   "artefact": {
+    "kind": "credential",
+    "id": "svc-deploy/password"
+   },
+   "said_by": "Anan Example",
+   "kind": "credential",
+   "level": "reported",
+   "sources": []
+  },
+  {
+   "id": "CL-02",
+   "host": "web-03",
+   "by": "the remediator",
+   "when": "2026-11-19",
+   "kind": "persistence",
+   "what": "The intruder's SSH key was removed.",
+   "artefact": {
+    "kind": "ssh-key",
+    "id": "SHA256:abcdef"
+   },
+   "said_by": "Anan Example",
+   "level": "reported",
+   "sources": []
+  },
+  {
+   "id": "CL-03",
+   "host": "web-03",
+   "by": "the remediator",
+   "what": "No malware remains.",
+   "universal": true,
+   "kind": "malware",
+   "said_by": "Anan Example",
+   "when": null,
+   "level": "reported",
+   "sources": []
+  }
+ ],
+ "authorised": [],
+ "items": [
+  {
+   "id": "T-001",
+   "key": "fix|web-03|credential|svc-deploy/password|credential",
+   "form": "fix",
+   "kind": "credential",
+   "host": "web-03",
+   "tactic": null,
+   "statement": "The password of svc-deploy was changed.",
+   "origin": "claim",
+   "derived_from": [
+    "CL-01"
+   ],
+   "depends_on": [],
+   "access_path": false,
+   "severity_inputs": {
+    "used-in-incident": "assumed"
+   }
+  },
+  {
+   "id": "T-002",
+   "key": "fix|web-03|ssh-key|SHA256:abcdef|persistence",
+   "form": "fix",
+   "kind": "persistence",
+   "host": "web-03",
+   "tactic": "persistence",
+   "statement": "The intruder's SSH key was removed.",
+   "origin": "claim",
+   "derived_from": [
+    "CL-02",
+    "CH-01",
+    "I-001"
+   ],
+   "depends_on": [],
+   "access_path": true,
+   "severity_inputs": {
+    "used-in-incident": "evidenced (CH-01, confirmed)"
+   }
+  },
+  {
+   "id": "T-003",
+   "key": "fix|web-03|host-trust|web-03>db-01|trust",
+   "form": "fix",
+   "kind": "trust",
+   "host": "web-03",
+   "tactic": "lateral-movement",
+   "statement": "lateral movement: what the intruder used is closed or gone - host-trust web-03>db-01 (The application account opened a session on db-01)",
+   "origin": "chain",
+   "derived_from": [
+    "CH-02"
+   ],
+   "depends_on": [],
+   "access_path": false,
+   "severity_inputs": {
+    "used-in-incident": "evidenced (CH-02, corroborated-off-host)"
+   }
+  },
+  {
+   "id": "T-004",
+   "key": "universal|web-03|CL-03",
+   "form": "sweep",
+   "kind": "malware",
+   "host": "web-03",
+   "tactic": null,
+   "statement": "No malware remains.",
+   "origin": "claim",
+   "derived_from": [
+    "CL-03"
+   ],
+   "depends_on": [],
+   "access_path": false,
+   "severity_inputs": {}
+  },
+  {
+   "id": "T-005",
+   "key": "sweep|web-03|initial-access",
+   "form": "sweep",
+   "kind": "exposure",
+   "host": "web-03",
+   "tactic": "initial-access",
+   "statement": "No other way of breaking into this host is left.",
+   "origin": "chain",
+   "derived_from": [],
+   "depends_on": [],
+   "access_path": false,
+   "severity_inputs": {}
+  },
+  {
+   "id": "T-006",
+   "key": "question|web-03|initial-access",
+   "form": "question",
+   "kind": "exposure",
+   "host": "web-03",
+   "tactic": "initial-access",
+   "statement": "How did the intruder first get into this host?",
+   "origin": "chain",
+   "derived_from": [],
+   "depends_on": [],
+   "access_path": false,
+   "severity_inputs": {}
+  },
+  {
+   "id": "T-007",
+   "key": "sweep|web-03|execution",
+   "form": "sweep",
+   "kind": "misconfiguration",
+   "host": "web-03",
+   "tactic": "execution",
+   "statement": "No other program or script of the intruder is left on this host.",
+   "origin": "chain",
+   "derived_from": [],
+   "depends_on": [],
+   "access_path": false,
+   "severity_inputs": {}
+  },
+  {
+   "id": "T-008",
+   "key": "question|web-03|execution",
+   "form": "question",
+   "kind": "misconfiguration",
+   "host": "web-03",
+   "tactic": "execution",
+   "statement": "Which commands or programs did the intruder run?",
+   "origin": "chain",
+   "derived_from": [],
+   "depends_on": [],
+   "access_path": false,
+   "severity_inputs": {}
+  },
+  {
+   "id": "T-009",
+   "key": "sweep|web-03|persistence",
+   "form": "sweep",
+   "kind": "persistence",
+   "host": "web-03",
+   "tactic": "persistence",
+   "statement": "Nothing else that was planted to come back in is left.",
+   "origin": "chain",
+   "derived_from": [
+    "CH-01"
+   ],
+   "depends_on": [],
+   "access_path": false,
+   "severity_inputs": {}
+  },
+  {
+   "id": "T-010",
+   "key": "sweep|web-03|privilege-escalation",
+   "form": "sweep",
+   "kind": "misconfiguration",
+   "host": "web-03",
+   "tactic": "privilege-escalation",
+   "statement": "No other way to gain administrator rights is left.",
+   "origin": "chain",
+   "derived_from": [],
+   "depends_on": [],
+   "access_path": false,
+   "severity_inputs": {}
+  },
+  {
+   "id": "T-011",
+   "key": "question|web-03|privilege-escalation",
+   "form": "question",
+   "kind": "misconfiguration",
+   "host": "web-03",
+   "tactic": "privilege-escalation",
+   "statement": "Did the intruder gain administrator rights, and how?",
+   "origin": "chain",
+   "derived_from": [],
+   "depends_on": [],
+   "access_path": false,
+   "severity_inputs": {}
+  },
+  {
+   "id": "T-012",
+   "key": "sweep|web-03|defence-impairment-and-stealth",
+   "form": "sweep",
+   "kind": "logging",
+   "host": "web-03",
+   "tactic": "defence-impairment-and-stealth",
+   "statement": "No other protection or log is still switched off or altered, and nothing else is hidden.",
+   "origin": "chain",
+   "derived_from": [],
+   "depends_on": [],
+   "access_path": false,
+   "severity_inputs": {}
+  },
+  {
+   "id": "T-013",
+   "key": "question|web-03|defence-impairment-and-stealth",
+   "form": "question",
+   "kind": "logging",
+   "host": "web-03",
+   "tactic": "defence-impairment-and-stealth",
+   "statement": "Did the intruder switch off protection, delete logs or hide something?",
+   "origin": "chain",
+   "derived_from": [],
+   "depends_on": [],
+   "access_path": false,
+   "severity_inputs": {}
+  },
+  {
+   "id": "T-014",
+   "key": "sweep|web-03|credential-access",
+   "form": "sweep",
+   "kind": "secret-leftover",
+   "host": "web-03",
+   "tactic": "credential-access",
+   "statement": "No file or tool used to steal passwords or keys is left.",
+   "origin": "chain",
+   "derived_from": [],
+   "depends_on": [],
+   "access_path": false,
+   "severity_inputs": {}
+  },
+  {
+   "id": "T-015",
+   "key": "question|web-03|credential-access",
+   "form": "question",
+   "kind": "secret-leftover",
+   "host": "web-03",
+   "tactic": "credential-access",
+   "statement": "Which passwords or keys did the intruder obtain?",
+   "origin": "chain",
+   "derived_from": [],
+   "depends_on": [],
+   "access_path": false,
+   "severity_inputs": {}
+  },
+  {
+   "id": "T-016",
+   "key": "sweep|web-03|lateral-movement",
+   "form": "sweep",
+   "kind": "trust",
+   "host": "web-03",
+   "tactic": "lateral-movement",
+   "statement": "No other path between this host and other hosts is open to the intruder.",
+   "origin": "chain",
+   "derived_from": [
+    "CH-02"
+   ],
+   "depends_on": [],
+   "access_path": false,
+   "severity_inputs": {}
+  },
+  {
+   "id": "T-017",
+   "key": "sweep|web-03|collection",
+   "form": "sweep",
+   "kind": "secret-leftover",
+   "host": "web-03",
+   "tactic": "collection",
+   "statement": "No other data gathered by the intruder is waiting on this host.",
+   "origin": "chain",
+   "derived_from": [],
+   "depends_on": [],
+   "access_path": false,
+   "severity_inputs": {}
+  },
+  {
+   "id": "T-018",
+   "key": "question|web-03|collection",
+   "form": "question",
+   "kind": "secret-leftover",
+   "host": "web-03",
+   "tactic": "collection",
+   "statement": "What data did the intruder gather?",
+   "origin": "chain",
+   "derived_from": [],
+   "depends_on": [],
+   "access_path": false,
+   "severity_inputs": {}
+  },
+  {
+   "id": "T-019",
+   "key": "sweep|web-03|command-and-control",
+   "form": "sweep",
+   "kind": "exposure",
+   "host": "web-03",
+   "tactic": "command-and-control",
+   "statement": "This host has no other channel back to the intruder.",
+   "origin": "chain",
+   "derived_from": [],
+   "depends_on": [],
+   "access_path": false,
+   "severity_inputs": {}
+  },
+  {
+   "id": "T-020",
+   "key": "question|web-03|command-and-control",
+   "form": "question",
+   "kind": "exposure",
+   "host": "web-03",
+   "tactic": "command-and-control",
+   "statement": "Which outside address of the intruder did this host talk to?",
+   "origin": "chain",
+   "derived_from": [],
+   "depends_on": [],
+   "access_path": false,
+   "severity_inputs": {}
+  },
+  {
+   "id": "T-021",
+   "key": "sweep|web-03|exfiltration",
+   "form": "sweep",
+   "kind": "exposure",
+   "host": "web-03",
+   "tactic": "exfiltration",
+   "statement": "No other channel that carries data out to the intruder is left.",
+   "origin": "chain",
+   "derived_from": [],
+   "depends_on": [],
+   "access_path": false,
+   "severity_inputs": {}
+  },
+  {
+   "id": "T-022",
+   "key": "question|web-03|exfiltration",
+   "form": "question",
+   "kind": "exposure",
+   "host": "web-03",
+   "tactic": "exfiltration",
+   "statement": "What data was taken out, how much, to where, and does it hold personal data?",
+   "origin": "chain",
+   "derived_from": [],
+   "depends_on": [],
+   "access_path": false,
+   "severity_inputs": {}
+  },
+  {
+   "id": "T-023",
+   "key": "sweep|web-03|impact",
+   "form": "sweep",
+   "kind": "misconfiguration",
+   "host": "web-03",
+   "tactic": "impact",
+   "statement": "No other damage is unaccounted for, such as data deleted, altered or encrypted.",
+   "origin": "chain",
+   "derived_from": [
+    "CH-03"
+   ],
+   "depends_on": [],
+   "access_path": false,
+   "severity_inputs": {}
+  },
+  {
+   "id": "T-024",
+   "key": "pre|web-03|P-LOG|",
+   "form": "fix",
+   "kind": "logging",
+   "host": "web-03",
+   "tactic": null,
+   "statement": "Logging on this host would show a return of the intruder: logons, use of high privilege and program starts are recorded, kept long enough, and copied off the host.",
+   "origin": "precondition",
+   "derived_from": [
+    "P-LOG"
+   ],
+   "depends_on": [],
+   "access_path": false,
+   "severity_inputs": {}
+  },
+  {
+   "id": "T-025",
+   "key": "pre|web-03|P-BACKUP|",
+   "form": "fix",
+   "kind": "backup",
+   "host": "web-03",
+   "tactic": null,
+   "statement": "A backup of this host from before the earliest known activity exists, was tested by a restore, and is out of the intruder's reach.",
+   "origin": "precondition",
+   "derived_from": [
+    "P-BACKUP"
+   ],
+   "depends_on": [],
+   "access_path": false,
+   "severity_inputs": {}
+  },
+  {
+   "id": "T-026",
+   "key": "pre|web-03|P-CREDSTORE|/srv/app/config",
+   "form": "fix",
+   "kind": "credential",
+   "host": "web-03",
+   "tactic": null,
+   "statement": "The credentials in /srv/app/config, which this host stored, used or accepted during the incident window, were changed after the intruder's ways in were shut.",
+   "origin": "precondition",
+   "derived_from": [
+    "P-CREDSTORE"
+   ],
+   "depends_on": [],
+   "access_path": false,
+   "severity_inputs": {}
+  },
+  {
+   "id": "T-027",
+   "key": "pre|web-03|P-CREDINV|",
+   "form": "fix",
+   "kind": "credential",
+   "host": "web-03",
+   "tactic": null,
+   "statement": "Every credential stored on this host, used from it or accepted by it during the incident window is listed, and was changed after the intruder's ways in were shut - the stores nobody has named yet included.",
+   "origin": "precondition",
+   "derived_from": [
+    "P-CREDINV"
+   ],
+   "depends_on": [],
+   "access_path": false,
+   "severity_inputs": {}
+  },
+  {
+   "id": "T-028",
+   "key": "fix|db-01|host-trust|web-03>db-01|trust",
+   "form": "fix",
+   "kind": "trust",
+   "host": "db-01",
+   "tactic": "lateral-movement",
+   "statement": "lateral movement: what the intruder used is closed or gone - host-trust web-03>db-01 (The application account opened a session on db-01)",
+   "origin": "chain",
+   "derived_from": [
+    "CH-02"
+   ],
+   "depends_on": [],
+   "access_path": true,
+   "severity_inputs": {
+    "used-in-incident": "evidenced (CH-02, corroborated-off-host)"
+   }
+  },
+  {
+   "id": "T-029",
+   "key": "sweep|db-01|initial-access",
+   "form": "sweep",
+   "kind": "exposure",
+   "host": "db-01",
+   "tactic": "initial-access",
+   "statement": "No other way of breaking into this host is left.",
+   "origin": "chain",
+   "derived_from": [],
+   "depends_on": [],
+   "access_path": false,
+   "severity_inputs": {}
+  },
+  {
+   "id": "T-030",
+   "key": "question|db-01|initial-access",
+   "form": "question",
+   "kind": "exposure",
+   "host": "db-01",
+   "tactic": "initial-access",
+   "statement": "How did the intruder first get into this host?",
+   "origin": "chain",
+   "derived_from": [],
+   "depends_on": [],
+   "access_path": false,
+   "severity_inputs": {}
+  },
+  {
+   "id": "T-031",
+   "key": "sweep|db-01|execution",
+   "form": "sweep",
+   "kind": "misconfiguration",
+   "host": "db-01",
+   "tactic": "execution",
+   "statement": "No other program or script of the intruder is left on this host.",
+   "origin": "chain",
+   "derived_from": [],
+   "depends_on": [],
+   "access_path": false,
+   "severity_inputs": {}
+  },
+  {
+   "id": "T-032",
+   "key": "question|db-01|execution",
+   "form": "question",
+   "kind": "misconfiguration",
+   "host": "db-01",
+   "tactic": "execution",
+   "statement": "Which commands or programs did the intruder run?",
+   "origin": "chain",
+   "derived_from": [],
+   "depends_on": [],
+   "access_path": false,
+   "severity_inputs": {}
+  },
+  {
+   "id": "T-033",
+   "key": "sweep|db-01|persistence",
+   "form": "sweep",
+   "kind": "persistence",
+   "host": "db-01",
+   "tactic": "persistence",
+   "statement": "Nothing else that was planted to come back in is left.",
+   "origin": "chain",
+   "derived_from": [],
+   "depends_on": [],
+   "access_path": false,
+   "severity_inputs": {}
+  },
+  {
+   "id": "T-034",
+   "key": "question|db-01|persistence",
+   "form": "question",
+   "kind": "persistence",
+   "host": "db-01",
+   "tactic": "persistence",
+   "statement": "Did the intruder plant something to come back in, and what?",
+   "origin": "chain",
+   "derived_from": [],
+   "depends_on": [],
+   "access_path": false,
+   "severity_inputs": {}
+  },
+  {
+   "id": "T-035",
+   "key": "sweep|db-01|privilege-escalation",
+   "form": "sweep",
+   "kind": "misconfiguration",
+   "host": "db-01",
+   "tactic": "privilege-escalation",
+   "statement": "No other way to gain administrator rights is left.",
+   "origin": "chain",
+   "derived_from": [],
+   "depends_on": [],
+   "access_path": false,
+   "severity_inputs": {}
+  },
+  {
+   "id": "T-036",
+   "key": "question|db-01|privilege-escalation",
+   "form": "question",
+   "kind": "misconfiguration",
+   "host": "db-01",
+   "tactic": "privilege-escalation",
+   "statement": "Did the intruder gain administrator rights, and how?",
+   "origin": "chain",
+   "derived_from": [],
+   "depends_on": [],
+   "access_path": false,
+   "severity_inputs": {}
+  },
+  {
+   "id": "T-037",
+   "key": "sweep|db-01|defence-impairment-and-stealth",
+   "form": "sweep",
+   "kind": "logging",
+   "host": "db-01",
+   "tactic": "defence-impairment-and-stealth",
+   "statement": "No other protection or log is still switched off or altered, and nothing else is hidden.",
+   "origin": "chain",
+   "derived_from": [],
+   "depends_on": [],
+   "access_path": false,
+   "severity_inputs": {}
+  },
+  {
+   "id": "T-038",
+   "key": "question|db-01|defence-impairment-and-stealth",
+   "form": "question",
+   "kind": "logging",
+   "host": "db-01",
+   "tactic": "defence-impairment-and-stealth",
+   "statement": "Did the intruder switch off protection, delete logs or hide something?",
+   "origin": "chain",
+   "derived_from": [],
+   "depends_on": [],
+   "access_path": false,
+   "severity_inputs": {}
+  },
+  {
+   "id": "T-039",
+   "key": "sweep|db-01|credential-access",
+   "form": "sweep",
+   "kind": "secret-leftover",
+   "host": "db-01",
+   "tactic": "credential-access",
+   "statement": "No file or tool used to steal passwords or keys is left.",
+   "origin": "chain",
+   "derived_from": [],
+   "depends_on": [],
+   "access_path": false,
+   "severity_inputs": {}
+  },
+  {
+   "id": "T-040",
+   "key": "question|db-01|credential-access",
+   "form": "question",
+   "kind": "secret-leftover",
+   "host": "db-01",
+   "tactic": "credential-access",
+   "statement": "Which passwords or keys did the intruder obtain?",
+   "origin": "chain",
+   "derived_from": [],
+   "depends_on": [],
+   "access_path": false,
+   "severity_inputs": {}
+  },
+  {
+   "id": "T-041",
+   "key": "sweep|db-01|lateral-movement",
+   "form": "sweep",
+   "kind": "trust",
+   "host": "db-01",
+   "tactic": "lateral-movement",
+   "statement": "No other path between this host and other hosts is open to the intruder.",
+   "origin": "chain",
+   "derived_from": [
+    "CH-02"
+   ],
+   "depends_on": [],
+   "access_path": false,
+   "severity_inputs": {}
+  },
+  {
+   "id": "T-042",
+   "key": "sweep|db-01|collection",
+   "form": "sweep",
+   "kind": "secret-leftover",
+   "host": "db-01",
+   "tactic": "collection",
+   "statement": "No other data gathered by the intruder is waiting on this host.",
+   "origin": "chain",
+   "derived_from": [],
+   "depends_on": [],
+   "access_path": false,
+   "severity_inputs": {}
+  },
+  {
+   "id": "T-043",
+   "key": "question|db-01|collection",
+   "form": "question",
+   "kind": "secret-leftover",
+   "host": "db-01",
+   "tactic": "collection",
+   "statement": "What data did the intruder gather?",
+   "origin": "chain",
+   "derived_from": [],
+   "depends_on": [],
+   "access_path": false,
+   "severity_inputs": {}
+  },
+  {
+   "id": "T-044",
+   "key": "sweep|db-01|command-and-control",
+   "form": "sweep",
+   "kind": "exposure",
+   "host": "db-01",
+   "tactic": "command-and-control",
+   "statement": "This host has no other channel back to the intruder.",
+   "origin": "chain",
+   "derived_from": [],
+   "depends_on": [],
+   "access_path": false,
+   "severity_inputs": {}
+  },
+  {
+   "id": "T-045",
+   "key": "question|db-01|command-and-control",
+   "form": "question",
+   "kind": "exposure",
+   "host": "db-01",
+   "tactic": "command-and-control",
+   "statement": "Which outside address of the intruder did this host talk to?",
+   "origin": "chain",
+   "derived_from": [],
+   "depends_on": [],
+   "access_path": false,
+   "severity_inputs": {}
+  },
+  {
+   "id": "T-046",
+   "key": "sweep|db-01|exfiltration",
+   "form": "sweep",
+   "kind": "exposure",
+   "host": "db-01",
+   "tactic": "exfiltration",
+   "statement": "No other channel that carries data out to the intruder is left.",
+   "origin": "chain",
+   "derived_from": [],
+   "depends_on": [],
+   "access_path": false,
+   "severity_inputs": {}
+  },
+  {
+   "id": "T-047",
+   "key": "question|db-01|exfiltration",
+   "form": "question",
+   "kind": "exposure",
+   "host": "db-01",
+   "tactic": "exfiltration",
+   "statement": "What data was taken out, how much, to where, and does it hold personal data?",
+   "origin": "chain",
+   "derived_from": [],
+   "depends_on": [],
+   "access_path": false,
+   "severity_inputs": {}
+  },
+  {
+   "id": "T-048",
+   "key": "sweep|db-01|impact",
+   "form": "sweep",
+   "kind": "misconfiguration",
+   "host": "db-01",
+   "tactic": "impact",
+   "statement": "No other damage is unaccounted for, such as data deleted, altered or encrypted.",
+   "origin": "chain",
+   "derived_from": [],
+   "depends_on": [],
+   "access_path": false,
+   "severity_inputs": {}
+  },
+  {
+   "id": "T-049",
+   "key": "question|db-01|impact",
+   "form": "question",
+   "kind": "misconfiguration",
+   "host": "db-01",
+   "tactic": "impact",
+   "statement": "What did the intruder delete, alter or make unusable?",
+   "origin": "chain",
+   "derived_from": [],
+   "depends_on": [],
+   "access_path": false,
+   "severity_inputs": {}
+  },
+  {
+   "id": "T-050",
+   "key": "pre|db-01|P-LOG|",
+   "form": "fix",
+   "kind": "logging",
+   "host": "db-01",
+   "tactic": null,
+   "statement": "Logging on this host would show a return of the intruder: logons, use of high privilege and program starts are recorded, kept long enough, and copied off the host.",
+   "origin": "precondition",
+   "derived_from": [
+    "P-LOG"
+   ],
+   "depends_on": [],
+   "access_path": false,
+   "severity_inputs": {}
+  },
+  {
+   "id": "T-051",
+   "key": "pre|db-01|P-BACKUP|",
+   "form": "fix",
+   "kind": "backup",
+   "host": "db-01",
+   "tactic": null,
+   "statement": "A backup of this host from before the earliest known activity exists, was tested by a restore, and is out of the intruder's reach.",
+   "origin": "precondition",
+   "derived_from": [
+    "P-BACKUP"
+   ],
+   "depends_on": [],
+   "access_path": false,
+   "severity_inputs": {}
+  },
+  {
+   "id": "T-052",
+   "key": "pre|db-01|P-CREDINV|",
+   "form": "fix",
+   "kind": "credential",
+   "host": "db-01",
+   "tactic": null,
+   "statement": "Every credential stored on this host, used from it or accepted by it during the incident window is listed, and was changed after the intruder's ways in were shut - the stores nobody has named yet included.",
+   "origin": "precondition",
+   "derived_from": [
+    "P-CREDINV"
+   ],
+   "depends_on": [],
+   "access_path": false,
+   "severity_inputs": {}
+  },
+  {
+   "id": "T-053",
+   "key": "pre||P-WINDOW|",
+   "form": "question",
+   "kind": "logging",
+   "host": null,
+   "tactic": null,
+   "statement": "Is the start of the incident window supported by evidence?",
+   "origin": "precondition",
+   "derived_from": [
+    "P-WINDOW"
+   ],
+   "depends_on": [],
+   "access_path": false,
+   "severity_inputs": {}
+  }
+ ],
+ "retired_items": [],
+ "approvals": [
+  {
+   "revision": 1,
+   "items_sha256": "f9b5448e56bbcbd0f97ab8c150779b62212dfe8794c6b4d00186c7f4a42d959e",
+   "entries_sha256": "25512d4d68b052f60b69bb88dc4648e05defbb0f8f5bcf4852b53c8e15cdbe1d",
+   "count": 53,
+   "approved_by": "Anan Example",
+   "words": "yes, this list",
+   "at": "2026-12-23T07:13:12Z"
+  }
+ ],
+ "questions": [],
+ "timeline": [],
+ "status": [],
+ "not_covered": [
+  {
+   "id": "NC-01",
+   "what": "reconnaissance",
+   "why": "happens outside the server; a host audit cannot verify it",
+   "origin": "shipped"
+  },
+  {
+   "id": "NC-02",
+   "what": "resource development",
+   "why": "happens outside the server; a host audit cannot verify it",
+   "origin": "shipped"
+  },
+  {
+   "id": "NC-03",
+   "what": "discovery",
+   "why": "leaves nothing on a server that a host audit can verify",
+   "origin": "shipped"
+  }
+ ],
+ "superseded": [],
+ "counters": {
+  "NC": 3,
+  "S": 2,
+  "CL": 3,
+  "CH": 3,
+  "I": 2,
+  "T": 53
+ }
+}

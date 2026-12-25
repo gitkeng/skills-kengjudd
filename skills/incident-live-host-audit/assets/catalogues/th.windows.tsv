@@ -1,0 +1,239 @@
+key	text
+plan.cat.B-05.win	นโยบาย audit (Security log บันทึกอะไรบ้าง)
+plan.cat.B-08.win	การเชื่อมต่อ TCP ที่เปิดอยู่ และโปรแกรมเจ้าของ
+plan.cat.B-09.win	named pipe และ raw socket
+plan.cat.B-11.win	เหตุการณ์ logon จาก Security log และ Remote Desktop
+plan.cat.B-14.win	ไฟล์โปรแกรมของแต่ละ process พร้อม hash และเวอร์ชัน
+plan.cat.B-15.win	process ที่ไฟล์โปรแกรมไม่อยู่แล้ว
+plan.cat.B-16.win	environment ของ process
+plan.cat.B-19.win	driver และสถานะการทำงาน
+plan.cat.B-20.win	volume และไดรฟ์ที่ต่อไว้
+plan.cat.B-23.win	โฟลเดอร์ชั่วคราว โฟลเดอร์สาธารณะ และ Downloads
+plan.cat.B-24.win	ข้อความจาก kernel
+plan.cat.B-25.win	session ของการ trace
+plan.cat.B-26.win	ค่าตั้ง exploit protection
+plan.cat.B-27.win	Windows Firewall ที่ทำงานอยู่: profile และกฎ
+plan.cat.B-28.win	การแปลงที่อยู่เครือข่ายและ port proxy
+plan.cat.B-29.win	กฎ firewall ที่บันทึกไว้ ทั้งในเครื่องและจาก policy
+plan.cat.B-30.win	สถานะ firewall profile และ service ที่เกี่ยวข้อง
+plan.cat.B-32.win	เจ้าของ สิทธิ์ เวลา และ hash ของไฟล์ที่ระบุ
+plan.cat.B-33.win	ไฟล์ที่ยกสิทธิ์ได้เอง
+plan.cat.B-34.win	alternate data stream
+plan.cat.B-35.win	โฟลเดอร์โปรแกรมของระบบทั้งชุด
+plan.cat.B-38.win	บัญชีและกลุ่มในเครื่อง
+plan.cat.B-39.win	อายุรหัสผ่านในเครื่อง และบัญชีที่ปิดไว้
+plan.cat.B-40.win	สิทธิ์ผู้ดูแล: สมาชิกกลุ่มและค่าตั้ง UAC
+plan.cat.B-41.win	SSH key ที่ระบบยอมรับ (ถ้าติดตั้ง OpenSSH)
+plan.cat.B-42.win	private key และที่เก็บ credential
+plan.cat.B-43.win	การเข้าจากระยะไกล: Remote Desktop, WinRM, SMB, SSH server
+plan.cat.B-44.win	แพ็กเกจความปลอดภัยของการ logon (LSA) และการป้องกัน credential
+plan.cat.B-45.win	ประวัติคำสั่ง PowerShell
+plan.cat.B-46.win	scheduled task
+plan.cat.B-47.win	service
+plan.cat.B-48.win	โปรแกรมที่เริ่มเองตอน logon (Run key และโฟลเดอร์ Startup)
+plan.cat.B-49.win	WMI event subscription
+plan.cat.B-50.win	ค่าตั้ง logon shell, Winlogon และ command processor
+plan.cat.B-51.win	library ที่ถูกโหลดเข้าทุกโปรแกรม (AppInit, AppCert)
+plan.cat.B-52.win	driver ที่ติดตั้งไว้
+plan.cat.B-53.win	จุดแทรกอื่น: debugger ของโปรแกรม, print monitor, netsh helper, time provider, โปรแกรมบนหน้าจอ logon
+plan.cat.B-54.win	ไฟล์ hosts, โฟลเดอร์ที่แชร์ และ root certificate ที่เชื่อถือ
+plan.cat.B-55.win	Microsoft Defender และ antivirus อื่น: สถานะ ข้อยกเว้น และการตรวจพบ
+plan.cat.B-56.win	ค่าตั้ง log: PowerShell logging, command line ใน event ของ process, การส่งต่อ
+plan.cat.B-57.win	นโยบาย logon และค่าตั้งเวลา
+plan.cat.B-58.win	shadow copy
+plan.cat.B-59.win	การ restart ที่ค้างอยู่
+plan.cat.B-60.win	Windows update และโปรแกรมที่ติดตั้ง
+plan.cat.B-61.win	วันเวลาที่ติดตั้ง update
+plan.cat.B-62.win	การเทียบไฟล์ระบบกับต้นฉบับของ Windows
+plan.cat.B-63.win	รายการ event log
+plan.cat.B-65.win	event log: บัญชี, service, task, log ที่ถูกล้าง
+plan.cat.B-66.win	บันทึกสคริปต์ของ PowerShell
+plan.cat.B-68.win	IIS worker process ที่ทำงานอยู่ และสิ่งที่มันสั่งรัน
+plan.cat.B-69.win	ค่าตั้ง IIS: site, pool, binding และสิ่งที่ web.config แต่ละไฟล์โหลด
+plan.cat.B-70.win	web root ของ IIS: สคริปต์และโปรแกรม พร้อม hash
+plan.cat.B-71.win	log ของ IIS: รายการไฟล์ และหน้าใดถูกเรียก กี่ครั้ง จากที่ใด
+plan.cat.B-72.win	module, filter และ handler ของ IIS
+plan.cat.B-78.win	การอ่าน disk โดยตรง
+plan.gap.B-04.win	ไม่ได้เทียบโปรแกรมของเครื่องที่ตัวเก็บข้อมูลใช้
+plan.gap.B-05.win	ค่าที่ domain policy จะตั้งในรอบถัดไป
+plan.gap.B-09.win	ไม่ได้อ่าน named pipe และ raw socket
+plan.gap.B-14.win	ลายเซ็นดิจิทัล และไฟล์ของ process ที่ระบบป้องกันไว้
+plan.gap.B-16.win	ไม่ได้อ่าน environment ของ process
+plan.gap.B-18.win	ไม่ได้อ่านรายการไฟล์ที่เปิดอยู่
+plan.gap.B-20.win	ไดรฟ์ที่ผู้ใช้คนอื่นต่อไว้
+plan.gap.B-24.win	ไม่ได้อ่านโดยตรง บางส่วนอยู่ใน System log
+plan.gap.B-25.win	ไม่ได้อ่าน session ของการ trace
+plan.gap.B-26.win	ไม่ได้อ่านค่าตั้ง exploit protection
+plan.gap.B-28.win	อ่านเฉพาะ port proxy
+plan.gap.B-33.win	ไม่ได้ค้นหา
+plan.gap.B-34.win	ไม่ได้อ่าน alternate data stream
+plan.gap.B-35.win	แสดงเฉพาะไฟล์ที่เปลี่ยนในช่วงเวลาเหตุการณ์ และเฉพาะ full baseline
+plan.gap.B-36.win	ไม่ได้ค้นหา ตัวเก็บข้อมูลจะไม่รันถ้ามีโฟลเดอร์เดิมอยู่
+plan.gap.B-37.win	มีเฉพาะ serial ของ volume
+plan.gap.B-40.win	การกำหนด user right ใน security policy
+plan.gap.B-42.win	ไม่ได้แสดง private key และที่เก็บ credential
+plan.gap.B-43.win	รายละเอียด listener ของ WinRM
+plan.gap.B-48.win	Run key ของผู้ใช้ที่ไม่ได้ logon อยู่
+plan.gap.B-54.win	สิทธิ์ของโฟลเดอร์ที่แชร์ และค่าตั้ง proxy
+plan.gap.B-55.win	ค่าตั้งของผลิตภัณฑ์อื่นนอกจาก Microsoft Defender
+plan.gap.B-58.win	อ่านเฉพาะเมื่อ service ของ shadow copy ทำงานอยู่แล้ว
+plan.gap.B-60.win	โปรแกรมที่ติดตั้งไว้เฉพาะผู้ใช้คนเดียว
+plan.gap.B-61.win	การถอนและการติดตั้งที่ไม่สำเร็จ
+plan.gap.B-62.win	ไม่ได้เทียบไฟล์ระบบกับต้นฉบับของ Windows
+plan.gap.B-64.win	log ที่ archive ไว้มีแค่รายการ ไม่ได้อ่านเนื้อหา
+plan.gap.B-65.win	event นอกเลขที่กำหนด และ log ทั้งไฟล์มีเฉพาะตอน probe
+plan.gap.B-66.win	ว่าง ถ้าไม่ได้เปิด PowerShell script logging
+plan.gap.B-73.win	ไม่ได้ตรวจ container runtime
+plan.gap.B-74.win	ไม่ได้อ่าน socket ใน container
+plan.say.exposure-blocked.r1.win	firewall service เริ่มทำงานเอง กฎที่บันทึกไว้จึงมีผลหลัง restart
+plan.say.service-off.c1.win	{unit} ถูกปิดไว้ และไม่มี service หรือ task อื่นสั่งให้เริ่ม
+plan.say.file-permission.c1.win	เจ้าของและสิทธิ์ของ {path} และสิ่งที่อยู่ข้างใน ไม่ให้สิทธิ์เขียนแก่ {account}
+plan.say.cred-local-pw.c2.win	{account} มีรหัสผ่าน หรือถูกปิดไว้ (ไม่มีการอ่านรหัสผ่าน)
+plan.say.cred-local-pw.e1.win	ไม่มี logon session ของ {account} ที่เก่ากว่าวันที่เปลี่ยน
+plan.say.acct-closed.c1.win	{account} ถูกลบหรือถูกปิดแล้ว
+plan.say.acct-closed.c3.win	ไม่มี service, task หรือรายการเริ่มเองที่ทำงานในชื่อ {account}
+plan.say.acct-closed.e1.win	ไม่มี logon session ของ {account} เหลืออยู่
+plan.say.acct-restricted.c1.win	{account} ไม่ได้เป็นสมาชิกกลุ่ม Administrators
+plan.say.persist-ssh-key.e1.win	ค่าตั้งของ SSH server ไม่ได้ชี้ไปยังไฟล์ key อื่น, โปรแกรมให้ key, certificate authority, Match block หรือไฟล์ที่ include
+plan.say.persist-ssh-key.e7.win	ไม่มี logon session ของ {account} ที่เก่ากว่าการแก้ไฟล์ key ครั้งล่าสุด
+plan.say.persist-job.c1.win	ไม่มี scheduled task ชื่อ {job}
+plan.say.persist-unit.c1.win	ไม่มี service ชื่อ {unit}
+plan.say.persist-unit.e1.win	service {unit} ไม่ได้ทำงาน
+plan.say.persist-module.c1.win	ไม่มี driver ชื่อ {module}
+plan.say.persist-module.c2.win	ไฟล์ของ {module} ไม่อยู่แล้ว
+plan.say.persist-module.e1.win	driver {module} ไม่ได้ทำงาน
+plan.say.logging-host.c4.win	log แต่ละตัวมีขนาดพอเก็บได้ครบจำนวนวันตามกฎขององค์กร ดูจากเวลาของรายการเก่าสุดและใหม่สุด
+plan.say.logging-host.r1.win	ไม่มี policy ที่ปิด log เหล่านี้หรือลดขนาดลง
+plan.say.trust-host.c1.win	ไม่มีโฟลเดอร์ที่แชร์, key ที่ยอมรับ หรือรายการใน hosts ของเครื่องนี้ที่ชี้ไปอีกฝั่ง ({origin} ไป {target})
+plan.say.trust-host.r1.win	ไม่มี service หรือ task ที่เชื่อมสองเครื่องอีกครั้งตอนเริ่มระบบ
+plan.say.h-05.c1.win	audit policy บันทึก event ใดบ้าง
+plan.say.h-08.e2.win	process ที่ไฟล์โปรแกรมไม่อยู่แล้ว
+next.no-collector.win	รุ่นนี้ไม่มีตัวเก็บข้อมูลสำหรับเครื่องนี้ ให้แจ้งผู้ใช้ ห้ามสร้างแพ็กเกจหรือเขียนคำสั่งเอง
+ask.declared-audit-halt.win	เครื่องตั้งให้หยุดทำงานเมื่อเขียน Security log ไม่ได้หรือไม่ (CrashOnAuditFail)
+ask.declared-exec-audit.win	เครื่องบันทึกทุกครั้งที่โปรแกรมเริ่มลง Security log หรือไม่ (event 4688)
+ask.account-home.win	โฟลเดอร์ profile ของ account นั้นอยู่ที่ใด ตอบเฉพาะเมื่อไม่ใช่ C:\Users\ตามด้วยชื่อ account
+kind.path.win	path เต็ม เช่น C:\Data
+ask.privilege-path.win	ผู้ปฏิบัติงานเปิด PowerShell แบบ Run as administrator บนเครื่องได้หรือไม่ ถ้าได้ คำตอบคือ elevated
+value.privilege-path.elevated	ในหน้าต่าง PowerShell ที่เปิดแบบ administrator
+card.access.elevated	เข้าเครื่องด้วย {account} ({kind}) แล้วเปิด PowerShell แบบ administrator ห้ามใช้บัญชีที่กำลังถูกตรวจสอบ
+card.back.busy.win	เครื่องทำงานหนัก: ตัวเก็บข้อมูลรอเองและพิมพ์ WAIT load รอรวมไม่เกิน {wait} วินาทีแล้วข้ามขั้นนั้น ตอนจบให้รายงาน {skipped}
+pk.rights.elevated	หน้าต่าง PowerShell ของผู้ดูแล หลังเข้าเครื่องด้วย {account}
+pk.c3.path-elevated	ใช้สิทธิ์ผู้ดูแลผ่านหน้าต่าง PowerShell ที่เปิดแบบ administrator ห้ามใช้บัญชีที่กำลังถูกตรวจสอบ
+pk.c2.no-records.win	เจ้าของระบบแจ้งว่าเครื่องนี้ไม่บันทึกการเริ่มโปรแกรม ตัวเก็บข้อมูลเองเริ่มโปรแกรมอื่นน้อยมาก
+pk.c2.records-unknown.win	ไม่ทราบว่าเครื่องนี้บันทึกทุกครั้งที่โปรแกรมเริ่มหรือไม่ ถ้าบันทึก จะมีรายการของโปรแกรมที่ตัวเก็บข้อมูลเริ่ม ซึ่งมีน้อยมาก
+pk.c2.halts.win	เครื่องนี้จะหยุดทำงานเมื่อเขียน Security log ไม่ได้ และการรันครั้งนี้เพิ่มรายการใน log ดังกล่าว บรรทัดนี้คือการยืนยันว่ารับความเสี่ยงนั้น
+pk.c5.win	เขียนผลลัพธ์ลง {path} ซึ่งอยู่บน volume ของระบบ
+pk.c5.not-read.win	พื้นที่ว่าง: ตัวเก็บข้อมูลตรวจก่อนเขียน และไม่ทำงานถ้าเหลือน้อยกว่าสองเท่าของเพดานบวก 200 MiB
+pk.c5.may-refuse.win	ถ้าเครื่องนี้หยุดทำงานเมื่อเขียน Security log ไม่ได้ ตัวเก็บข้อมูลจะไม่ทำงาน เว้นแต่เจ้าของระบบแจ้งไว้ก่อน
+pk.c5.image.win	การเขียนใช้พื้นที่ว่างและรายการไฟล์ซ้ำ ซึ่ง disk image ที่ทำภายหลังอาจกู้คืนได้
+pk.c5.stream-offered.win	ไฟล์ archive อยู่ข้างโฟลเดอร์บนเครื่องจนกว่าจะลบทั้งสอง
+pk.time.most.win	ไม่เกิน {total} วินาที ({minutes} นาที) = เวลารัน {wall} + การปิดงาน
+pk.starts.sum.win	ไม่เกิน {total} ครั้ง นอกจาก PowerShell เอง: auditpol หนึ่งครั้ง ที่เหลืออ่านภายใน PowerShell
+pk.starts.budget.win	probe เริ่ม wevtutil อีกหนึ่งครั้งต่อ event log ที่คัดลอก
+pk.preserve.win	event log ไม่เกิน {parts} ตัว คัดลอกทั้งไฟล์ด้วย wevtutil รวมไม่เกิน {mib} MiB
+pk.preserve.order.win	ลำดับ: Security ก่อน ตามด้วย log ที่การรันนี้เขียนลงไป แล้วจึงตัวอื่น ตอนจบจะแสดงว่า log ใดไม่ได้เก็บ และรายงานผลจะระบุไว้
+pk.reads.win	ยังไม่ได้วัด ส่วนใหญ่เป็น registry และรายการของระบบ ไม่ได้อ่านทั้ง disk
+pk.reads.cache.win	full baseline จะไล่ดูโฟลเดอร์ระบบ โปรแกรม และ profile เพื่อหาไฟล์ที่เปลี่ยนในช่วงเหตุการณ์ด้วย
+pk.writes.copy.win	ระหว่างนำผลกลับ จะมีสำเนา archive อีกหนึ่งชุดในโฟลเดอร์ของผู้ปฏิบัติงาน
+pk.gate.later.win	ขั้นที่รอได้: {steps} ขั้นอื่นรันเสมอ
+pk.gate.probe.win	ขั้นที่รอได้: {steps} ส่วนที่เหลือของ probe รันเสมอ
+pk.gate.when.win	ก่อนขั้นดังกล่าวจะรอ เมื่อ CPU ถูกใช้เกิน {pct} % หรือหน่วยความจำว่างต่ำกว่า {mem} % และต่ำกว่า 1 GiB
+pk.gate.when-load.win	ก่อนขั้นดังกล่าวจะรอ เมื่อ CPU ถูกใช้เกิน {pct} %
+pk.gate.waits.win	รอรวมไม่เกิน {all} วินาที ภายในเวลารัน ขั้นที่ยังเริ่มไม่ได้จะบันทึกเป็น skipped (load)
+pk.gate.again.win	ขั้นที่ข้ามจะไม่ลองใหม่ในการรันนี้
+pk.priority.win	ตัวเก็บข้อมูลลดลำดับความสำคัญ CPU ของตัวเองก่อนอ่าน เป็นการเกรงใจเครื่อง ไม่ใช่การรับประกัน
+pk.priority.limits.win	ลำดับที่ต่ำลงช่วยโปรแกรมอื่นเฉพาะตอนที่ CPU เต็ม
+pk.heavy.full.win	ชุดนี้ไล่ดูโฟลเดอร์ของระบบ โปรแกรม และ profile เพื่อหาไฟล์ที่เปลี่ยนในช่วงเหตุการณ์
+pk.heavy.logs-no.win	max-log-kib={kib}: event log ที่ใหญ่กว่านี้ไม่ถูกคัดลอก แต่ event ตามเลขที่กำหนดยังถูกอ่านตามปกติ
+pk.traces.win	ร่องรอย: บันทึก logon, เวลาเข้าถึงไฟล์, โฟลเดอร์พักไฟล์และโฟลเดอร์ทำงาน, event ของ PowerShell เอง รายการเต็มอยู่ในใบแจ้ง
+effect.writes-into-log.win	การ logon, PowerShell และ WMI เพิ่มรายการใน event log ({templates})
+effect.opens-processes.win	อ่านรายการ process พร้อม command line ({templates})
+decl.detect.account.win	บัญชี: {account} ในหน้าต่าง PowerShell ที่เปิดแบบ administrator
+decl.detect.alerts.win	การแจ้งเตือนที่คาดได้: powershell.exe รันสคริปต์จากโฟลเดอร์ใหม่ด้วย -ExecutionPolicy RemoteSigned, อ่าน WMI และ registry จำนวนมาก, อ่าน command line ของทุก process, auditpol /get, wevtutil epl ทั้ง log, อ่าน Security log, การสร้างไฟล์ archive
+decl.detect.files.win	SHA-256 ของทุกไฟล์ในแพ็กเกจ ไฟล์ที่สั่งรันคือ kit/lha-collect.ps1
+decl.expires.1.win	หน่วยความจำของ process
+decl.expires.2.win	environment ของ process
+decl.expires.3.win	การเชื่อมต่อเครือข่ายที่จบก่อนการรัน
+decl.expires.4.win	named pipe และ raw socket
+decl.expires.5.win	เนื้อหาไฟล์ในโฟลเดอร์ชั่วคราว: มีแค่รายการ
+decl.expires.6.win	ไฟล์ที่ process เปิดค้างอยู่
+decl.expires.7.win	module ที่ process โหลดไว้ รวมถึงโค้ดที่ถูกแทรก
+decl.expires.8.win	session ของการ trace
+decl.expires.9.win	Kerberos ticket และข้อมูลลับของการ logon ในหน่วยความจำ: ไม่อ่าน
+decl.expires.10.win	event ที่ถูกเขียนทับไปแล้วใน log ที่เต็ม
+pv.around.win	ขั้นที่ขึ้นว่า "built in" อ่านภายใน PowerShell และไม่เริ่มโปรแกรมใด ตัวเก็บข้อมูลตรวจพื้นที่ว่างก่อนเขียน
+pv.sets.win	kit นี้ไม่มีชุดไฟล์
+pv.own.win	ตัวเก็บข้อมูลไม่เริ่มคำสั่งอื่น
+wc.window	เปิด Windows PowerShell แบบ "Run as administrator" (ตัว 64-bit ไม่ใช่ PowerShell 7 หรือ ISE) พิมพ์ทุกบรรทัดของเครื่องในหน้าต่างนี้ บรรทัดแรก:
+wc.window.message	ถ้าขึ้นข้อความแดงหลังบรรทัดนี้: รายงานแล้วทำต่อ
+wc.own.do	บนเครื่องของคุณ ในโฟลเดอร์แพ็กเกจ ก่อนคัดลอก ให้เทียบค่าตรวจ:
+wc.own.see	ค่าตรวจที่พิมพ์ไว้ด้านบน
+wc.own.go	ค่าตรงกัน ถ้าไม่ตรงให้หยุดและแจ้งผู้ตรวจ
+wc.staging.do	บนเครื่อง: สร้างโฟลเดอร์พักไฟล์
+wc.staging.own	บนเครื่องของคุณ ในโฟลเดอร์แพ็กเกจ: คัดลอก
+wc.staging.other	คัดลอก kit, spec, ticket และ SHA256SUMS ผ่าน {channel} ไปไว้ที่ {folder}
+wc.staging.go	มีครบทั้งสี่ ถ้าขึ้นว่าโฟลเดอร์มีอยู่แล้วให้หยุด
+wc.work.first	บนเครื่อง: สร้างโฟลเดอร์ทำงานที่เข้าได้เฉพาะผู้ดูแล
+wc.work.later	บนเครื่อง: โฟลเดอร์ทำงานของครั้งก่อน พิมพ์อีกสามบรรทัดเฉพาะเมื่อบรรทัดแรกพิมพ์ False
+wc.work.copy	คัดลอกแพ็กเกจเข้าไปและลบโฟลเดอร์พักไฟล์
+wc.work.see	"Successfully processed 1 files" หลังบรรทัด icacls แต่ละบรรทัด และไม่มีข้อความแดง
+wc.work.go	พิมพ์ครบทุกบรรทัด ถ้ามีข้อความแดงให้หยุดและส่งภาพหน้าจอ ห้ามเปิด {work} ใน File Explorer เพราะ Windows จะเพิ่มสิทธิ์ให้บัญชีของคุณ แล้วตัวเก็บจะไม่ยอมเริ่ม
+wc.verify.do	บนเครื่อง: ตรวจอีกครั้ง
+wc.verify.see	ค่าตรวจเดียวกับขั้น {step} แล้วตามด้วย {total} บรรทัดที่ลงท้ายด้วย OK
+wc.verify.go	ตรงทั้งหมด ถ้าไม่ตรงแปลว่าสำเนาเสีย ให้หยุด
+wc.start.go	เห็นบรรทัด GATE ถ้าเห็น FAILED: ดูด้านหลัง
+wc.gates.do	เทียบบรรทัด GATE กับตารางด้านหลัง การรันเดินต่อเอง
+wc.gates.see	ทุกบรรทัดที่มีค่ากำหนดแสดงค่านั้น
+wc.end.see	บรรทัด HOSTCLOCK ครั้งที่สอง, บรรทัด MANIFEST ที่มี hash และบรรทัด ARCHIVE
+wc.end.send	บรรทัด MANIFEST ทั้งบรรทัด และบรรทัด skipped (load): คัดลอกหรือถ่ายภาพจอก่อนปิดหน้าต่างนี้
+wc.end.go	ไม่มี FAILED: หรือ INCOMPLETE:
+wc.back.do	นำผลกลับ บนเครื่อง คัดลอก archive ไปไว้ในโฟลเดอร์ของคุณ:
+wc.back.other	นำ {file} จาก {folder} มาที่เครื่องของคุณผ่าน {channel} แล้วพิมพ์ที่เครื่องของคุณ:
+wc.back.stay	ไม่มีไฟล์ออกจากเครื่อง ให้ถ่ายภาพหน้าจอตั้งแต่บรรทัด GATE แรกจนจบ
+wc.close.out	a) หลังเจ้าของระบบย้ายหรือคัดลอก {out} ไปที่เก็บของตนแล้ว ให้ลบ:
+wc.close.kit	b) ลบแพ็กเกจและสำเนา:
+wc.stop	ถ้าค่าต่างจากตาราง: กด Ctrl-C หนึ่งครั้ง อย่ารันอะไรต่อ อย่า log off และส่งภาพหน้าจอ
+wc.gate.hostname	host= เป็น {hostname} และ match=yes ถ้าไม่ใช่ ตัวเก็บข้อมูลหยุดเอง
+wc.gate.elevation	elevated=yes และรายงานชื่อบัญชี
+wc.gate.engine	mode=FullLanguage และรายงาน version กับ policy
+wc.gate.audit	halt=no เว้นแต่เจ้าของระบบแจ้งไว้
+wc.gate.inject	ทุกตัวเลขเป็น 0 ถ้าไม่ใช่ แปลว่ามีบางอย่างถูกโหลดเข้าโปรแกรม ให้ส่งบรรทัดนี้ทันที
+wc.gate.sessions	รายงานตัวเลข
+wc.gate.load	รายงานทั้งบรรทัด ไม่ต้องเทียบ
+wc.gate.place	others=none
+wc.gate.clock	รายงานทั้งบรรทัด
+wc.failed	บรรทัด FAILED: ยังไม่ได้เก็บอะไร เว้นแต่มีบรรทัด GATE clock อยู่ด้านบน อย่าแก้เอง ให้ส่งภาพหน้าจอ
+wc.failed.language	PowerShell ถูกจำกัดบนเครื่องนี้ (AppLocker หรือ WDAC): ตัวเก็บข้อมูลรันไม่ได้ ให้ใช้รายการพิมพ์มือ
+wc.failed.engine	PowerShell เก่ากว่า 4.0
+wc.failed.bitness	นี่คือ PowerShell 32-bit ให้เปิดตัว 64-bit แล้วเริ่มใหม่
+wc.failed.elevated	หน้าต่างนี้ไม่ได้เปิดแบบ administrator ให้เปิดใหม่แล้วเริ่มอีกครั้ง
+wc.failed.place	โฟลเดอร์ทำงานเปิดให้ผู้อื่นเข้าได้ (เกิดได้จากการเปิดใน File Explorer) หรืออยู่คนละที่กับในการ์ด
+wc.failed.output	โฟลเดอร์ผลลัพธ์มีอยู่แล้ว: แพ็กเกจนี้เคยรันแล้ว
+wc.failed.ticket	ไฟล์ของแพ็กเกจไม่ตรงกับ hash หรือแพ็กเกจหมดเวลาแล้ว
+wc.failed.hostname	ชื่อเครื่องไม่ตรงกับในตั๋ว: ผิดเครื่อง
+wc.failed.audit	เครื่องหยุดทำงานเมื่อเขียน Security log ไม่ได้ และไม่มีใครแจ้งไว้
+wc.failed.space	พื้นที่ว่างไม่พอ
+wc.failed.busy	เกินเกณฑ์หยุดของเจ้าของระบบ ยังไม่ได้รันอะไร พิมพ์บรรทัดเริ่มใหม่ภายหลังได้
+wc.policy	ถ้าขึ้น "running scripts is disabled" หรือ "not digitally signed": policy ของเครื่องไม่อนุญาต ห้ามแก้ policy ให้ส่งภาพหน้าจอ
+wc.blocked	ถ้าผลิตภัณฑ์ความปลอดภัยหยุดสคริปต์หรือตัดเครื่องออกจากเครือข่าย: หยุด รายงาน และอย่าปิดผลิตภัณฑ์
+wc.dropped	ถ้า remote session หลุด: การรันยังเดินต่อ ให้เข้าใหม่ด้วยบัญชีเดิมแล้วดูที่หน้าต่างเดิม ถ้าหน้าต่างหายไปและมี {out} อยู่ อย่าเริ่มใหม่ ให้แจ้งผู้ตรวจ
+wc.side	ถ้ามีบรรทัด "side effect:" ตอนท้าย: มี service หรือ driver เริ่มทำงานระหว่างการรัน อาจเริ่มเองหรือเพราะถูกเรียก ให้รายงาน
+wc.incomplete	INCOMPLETE: การรันไปไม่ถึงตอนจบ ให้นำผลกลับตามปกติและแจ้งผู้ตรวจ
+wc.stopping	Ctrl-C จะจบการรันและทำให้แพ็กเกจนี้ใช้ไม่ได้อีก อย่ากดเพียงเพราะเครื่องช้าหรือหน้าจอนิ่งไปหลายนาที
+wc.click	อย่าคลิกในหน้าต่างระหว่างรัน เพราะการเลือกข้อความทำให้หยุดชั่วคราว ถ้าเผลอคลิกให้กด Esc หนึ่งครั้ง
+wc.hand.how	พิมพ์ในหน้าต่าง PowerShell ที่เปิดแบบ administrator ทีละบรรทัดตามลำดับ ให้ตรงตามที่พิมพ์ไว้
+wc.hand.count	ตัวเลขมากกว่า 0
+wc.hand.tag	{tag}
+wc.hand.name	{hostname} ถ้าเป็นอย่างอื่นให้หยุด
+wc.hand.clock	เวลา UTC ให้จดเวลาจากนาฬิกาที่เชื่อถือได้ตอนนี้
+wc.hand.any	ตัวเลข เป็น 0 ได้ ให้จดไว้
+wc.hand.last	hash หนึ่งค่า ให้ถ่ายภาพไว้
+wc.trace.staging	โฟลเดอร์พักไฟล์ {folder} และโฟลเดอร์ทำงาน {work} จนกว่าจะลบ
+wc.trace.logon	event การ logon ของผู้ปฏิบัติงาน และไฟล์ session ของ Remote Desktop ถ้าใช้
+wc.trace.powershell	event ของ PowerShell และ WMI ใน log ของมันเอง ถ้าเปิด script logging จะมีข้อความของตัวเก็บข้อมูลด้วย
+wc.trace.security	รายการใน Security log ของการเริ่มโปรแกรมและการอ่านตามที่ audit policy กำหนด รายการเก่าอาจถูกดันออก
+wc.trace.prefetch	บันทึก Prefetch, Amcache และที่คล้ายกันของ powershell.exe, auditpol.exe และ wevtutil.exe
+wc.trace.times	เวลาเข้าถึงของไฟล์ที่ถูกอ่าน ถ้า volume เก็บค่านี้
+wc.trace.scanner	ผลิตภัณฑ์ความปลอดภัยอาจสแกน กักกัน หรือรายงานตัวเก็บข้อมูลและไฟล์ที่อ่าน
+wc.trace.copy	สำเนา archive ใน {folder} จนกว่าจะลบ
+wc.trace.space	หลังลบ เนื้อหาของโฟลเดอร์เหล่านี้ยังอยู่ในพื้นที่ว่างของ disk และ disk image ภายหลังอาจพบได้

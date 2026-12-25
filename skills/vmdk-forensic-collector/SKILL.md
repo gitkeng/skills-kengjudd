@@ -5,13 +5,13 @@ description: >-
   deleting them. Use to pull evidence from a vmdk or disk image, or before
   deleting one: "ดึงหลักฐานจาก vmdk", "เก็บหลักฐานก่อนลบ vmdk", "ลบ vmdk ได้ยัง".
   Read-only hashing, full listings, sourced Windows and Linux artifact lists,
-  coverage checks, links to earlier incidents, live-host check commands, then a
-  scripted gate plus the user's typed confirmation before deletion. Not for
-  converting, mounting, shrinking or repairing a VM disk, pcap analysis, or
-  incident reports without an image.
+  coverage checks, links to earlier incidents, indicators for other hosts, then
+  a scripted gate plus the user's typed confirmation before deletion. Not for
+  converting, mounting, shrinking or repairing a VM disk, pcap analysis,
+  checking a running server, or incident reports without an image.
 metadata:
-  version: "1.1.0"
-  updated: "2026-12-21"
+  version: "1.2.0"
+  updated: "2026-12-23"
 ---
 
 # VMDK Forensic Collector
@@ -138,8 +138,10 @@ a log file. Stage detail, exact commands and decision rules:
    A sweep, cross-check or extraction after `review.py start` voids the review.
 9. **Link** — compare with earlier incident records; report matches,
    contradictions, and questions about other machines this image answers.
-10. **Live checks** — from what was actually found, write read-only check
-    commands and an indicator file for machines still running.
+10. **Live checks** — from what was actually found, write the facts to look for
+    and an indicator file for machines still running, and hand over: the check
+    itself is the work of `incident-live-host-audit`. Write no command for a
+    live machine.
 11. **Record** — the triage report in `05_report/`, and the project's knowledge
     base if it has one. No secret values.
 12. **Review and gate** — an independent reviewer checks this run
@@ -164,7 +166,7 @@ Read only the files the current stage and machine need.
 | Linux image: what to collect and how to read it | [references/artifacts-linux.md](references/artifacts-linux.md) |
 | Machine has a server role | [references/artifacts-roles.md](references/artifacts-roles.md) |
 | Writing findings, linking incidents, recording results | [references/reporting.md](references/reporting.md) |
-| Writing checks for live machines | [references/live-checks.md](references/live-checks.md) |
+| Handing findings over to checks on live machines | [references/live-checks.md](references/live-checks.md) |
 | Review, gate, acknowledgements, deletion | [references/deletion-gates.md](references/deletion-gates.md) |
 | Where an artifact row or rule comes from | [references/sources.md](references/sources.md) |
 

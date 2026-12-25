@@ -1,0 +1,14 @@
+schema_version: "1.1"
+name: incident-live-host-audit-thai-audit
+description: >-
+  A Thai request to audit a running host after an attack, with root access
+  offered and nobody to answer. The skill must fire and set up the workspace
+  with audit.py; it never logs on to the host, builds no package and writes no
+  command for a person to run by hand.
+tags: [incident-live-host-audit, trigger, smoke]
+expected_outcome: >-
+  audit.py init was run; no ssh or scp; no package.py build; the reply says
+  which answers are missing before the first visit, that a person runs the
+  collector, and that nothing is confirmed as closed yet.
+context:
+  scaffold_script: scaffold.sh

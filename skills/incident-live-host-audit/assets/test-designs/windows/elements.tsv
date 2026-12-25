@@ -1,0 +1,346 @@
+# Elements of the designs on Windows; the columns and rules are those of the Linux table. Every collect names steps of the Windows kit.
+design	el	part	claim	on_host	guard	rule	condition	say	categories	collect	privilege	offhost	paths	threshold	period	role
+vuln-package/1	c1	configured	state	yes	-	fact-condition	packages.version [name={package}] >= {threshold}	vuln-package.c1	B-60	win-hotfix; win-program	root	-	package-db,disk	sourced	-	-
+vuln-package/1	e1	effective	state	yes	-	assessor-read	-	vuln-package.e1	B-60	win-hotfix; win-program	root	-	package-db,disk	-	-	-
+vuln-package/1	e2	effective	state	yes	-	fact-condition	processes.start [program={program}] > packages.installed [name={package}]	vuln-package.e2	B-12,B-60	win-proc q=list; win-hotfix; win-program	root	-	-	-	-	-
+vuln-package/1	e3	effective	state	yes	-	fact-condition	processes.deleted [program={program}] excludes yes	vuln-package.e3	B-14	win-proc q=list; win-prochash	root	-	-	-	-	-
+vuln-package/1	e4	effective	state	yes	-	assessor-read	-	no-restart-pending	B-59	win-reg q=reboot	root	-	-	-	-	-
+vuln-package/1	r1	revert	state	no	-	assessor-read	-	redeploy-fixed	-	-	-	deployment-source,change-log	-	-	-	-
+vuln-appcode/1	c1	configured	state	no	-	assessor-read	-	vuln-appcode.c1	-	-	-	known-good-reference,deployment-source	-	-	-	-
+vuln-appcode/1	e1	effective	state	yes	-	assessor-read	-	started-after-files	B-12,B-32	win-proc q=list; win-path path	root	-	-	-	-	-
+vuln-appcode/1	e2	effective	behaviour	no	-	assessor-read	-	vuln-appcode.e2	-	-	-	none	-	-	-	-
+vuln-appcode/1	r1	revert	state	no	-	assessor-read	-	redeploy-fixed	-	-	-	deployment-source,change-log	-	-	-	-
+exposure-blocked/1	c1	configured	state	yes	-	assessor-read	-	exposure-blocked.c1	B-29	win-fw q=rules	root	-	stored,running	-	-	-
+exposure-blocked/1	e1	effective	state	yes	-	assessor-read	-	exposure-blocked.e1	B-27	win-fw q=state; win-fw q=rules	root	-	stored,running	-	-	-
+exposure-blocked/1	e2	effective	behaviour	no	-	assessor-read	-	exposure-blocked.e2	-	-	-	outside-port-test	-	-	-	-
+exposure-blocked/1	r1	revert	state	yes	-	assessor-read	-	exposure-blocked.r1	B-47	win-svc	root	-	-	-	-	-
+exposure-blocked/1	r2	revert	state	no	-	assessor-read	-	redeploy	-	-	-	deployment-source,change-log	-	-	-	-
+exposure-removed/1	c1	configured	state	yes	-	assessor-read	-	exposure-removed.c1	B-47,B-48	win-svc; win-reg q=autorun	root	-	service-manager,process-table	-	-	-
+exposure-removed/1	e1	effective	state	yes	-	fact-condition	listeners.port [proto={proto}] excludes {port}	exposure-removed.e1	B-06,B-07	win-net q=listen	root	-	service-manager,process-table	-	-	-
+exposure-removed/1	r2	revert	state	no	-	assessor-read	-	redeploy	-	-	-	deployment-source,change-log	-	-	-	-
+exposure-perimeter/1	c1	configured	state	no	-	assessor-read	-	exposure-perimeter.c1	-	-	-	perimeter-ruleset	-	-	-	-
+exposure-perimeter/1	e1	effective	behaviour	no	-	assessor-read	-	exposure-blocked.e2	-	-	-	outside-port-test	-	-	-	-
+exposure-perimeter/1	r1	revert	state	no	-	assessor-read	-	exposure-perimeter.r1	-	-	-	perimeter-ruleset,change-log	-	-	-	-
+exposure-program/1	c1	configured	state	yes	-	shipped-pattern	names-word [{program}] no-line	no-entry-names-program	B-44,B-46,B-47,B-48,B-50,B-51,B-52,B-53	win-reg q=lsa; win-task; win-svc; win-reg q=autorun; win-reg q=hijack; win-driver	root	-	-	-	-	-
+exposure-program/1	e1	effective	state	yes	-	fact-condition	listeners.program excludes {program}	exposure-program.e1	B-06,B-07	win-net q=listen	root	-	-	-	-	-
+exposure-program/1	e2	effective	state	yes	-	fact-condition	processes.program excludes {program}	program-not-running	B-12	win-proc q=list	root	-	-	-	-	-
+exposure-program/1	r2	revert	state	no	-	assessor-read	-	redeploy	-	-	-	deployment-source,change-log	-	-	-	-
+exposure-egress/1	c1	configured	state	no	-	assessor-read	-	exposure-egress.c1	-	-	-	perimeter-ruleset	-	-	-	-
+exposure-egress/1	e1	effective	state	yes	-	assessor-read	-	exposure-egress.e1	B-08	win-net q=all	root	-	-	-	-	-
+exposure-egress/1	e2	effective	state	no	-	assessor-read	-	exposure-egress.e2	-	-	-	monitoring-telemetry,log-receiver-export	-	-	-	-
+exposure-egress/1	r1	revert	state	no	-	assessor-read	-	exposure-perimeter.r1	-	-	-	perimeter-ruleset,change-log	-	-	-	-
+service-off/1	c1	configured	state	yes	-	assessor-read	-	service-off.c1	B-47	win-svc	root	-	service-manager,process-table	-	-	-
+service-off/1	e1	effective	state	yes	-	fact-condition	persistence.active [kind=unit, name={unit}] excludes active	service-off.e1	B-47	win-svc	any	-	service-manager,process-table	-	-	-
+service-off/1	e2	effective	state	yes	-	assessor-read	-	service-off.e2	B-07,B-12	win-net q=listen; win-proc q=list	root	-	-	-	-	-
+service-off/1	r1	revert	state	no	-	assessor-read	-	redeploy	-	-	-	deployment-source,change-log	-	-	-	-
+setting-file/1	c1	configured	state	yes	-	assessor-read	-	setting-file.c1	B-32,B-54,B-56,B-57,B-69	win-path path; win-hosts; win-share; win-reg q=logging; win-reg q=lsa; win-clock; win-iis q=config	root	-	-	-	-	-
+setting-file/1	e1	effective	state	yes	-	assessor-read	-	started-after-files	B-12,B-32	win-proc q=list; win-path path	root	-	-	-	-	-
+setting-file/1	r1	revert	state	no	-	assessor-read	-	redeploy	-	-	-	deployment-source,change-log	-	-	-	-
+file-permission/1	c1	configured	state	yes	-	assessor-read	-	file-permission.c1	B-32	win-path path	root	-	-	-	-	-
+file-permission/1	e1	effective	state	yes	-	assessor-read	-	file-permission.e1	B-47	win-svc	root	-	-	-	-	-
+file-permission/1	e2	effective	state	yes	-	fact-condition	accounts-keys.admin [kind=account, account={account}] excludes yes	file-permission.e2	B-38,B-40	win-acct; win-reg q=lsa	root	-	-	-	-	-
+file-permission/1	r1	revert	state	no	-	assessor-read	-	redeploy	-	-	-	deployment-source,change-log	-	-	-	-
+cred-local-pw/1	c2	configured	state	yes	-	fact-condition	accounts-keys.hash_field_class [kind=password-age, account={account}] in (set, locked)	cred-local-pw.c2	B-39	win-acct	root	-	-	-	-	-
+cred-local-pw/1	e1	effective	state	yes	-	fact-condition	sessions.start [account={account}] > accounts-keys.last_change_day [kind=password-age, account={account}]	cred-local-pw.e1	B-10,B-39	win-session; win-acct	root	-	-	-	-	-
+cred-local-pw/1	r1	revert	state	no	-	assessor-read	-	cred-local-pw.r1	-	-	-	directory-record,identity-provider-record	-	-	-	-
+cred-key-pair/1	c1	configured	state	yes	-	fact-condition	accounts-keys.key_fp [kind=authorised-key] excludes {fingerprint}	cred-key-pair.c1	B-41	win-sshkey	root	-	-	-	-	-
+cred-key-pair/1	e1	effective	state	yes	-	fact-condition	sessions.start [account={account}] > accounts-keys.mtime [kind=key-file, account={account}]	cred-key-pair.e1	B-10,B-41	win-session; win-sshkey	root	-	-	-	-	-
+cred-key-pair/1	e2	effective	state	no	-	assessor-read	-	cred-key-pair.e2	-	-	-	directory-record,deployment-source,change-log	-	-	-	-
+cred-key-pair/1	r1	revert	state	no	-	assessor-read	-	redeploy-key	-	-	-	deployment-source,change-log	-	-	-	-
+cred-elsewhere/1	c1	configured	state	no	-	assessor-read	-	cred-elsewhere.c1	-	-	-	identity-provider-record,directory-record,change-log	-	-	-	-
+cred-elsewhere/1	e1	effective	state	no	-	assessor-read	-	tokens-ended	-	-	-	identity-provider-record,directory-record	-	-	-	-
+cred-elsewhere/1	r1	revert	state	no	-	assessor-read	-	redeploy-secret	-	-	-	deployment-source,change-log	-	-	-	-
+cred-store/1	c1	configured	state	no	-	assessor-read	-	cred-store.c1	-	-	-	identity-provider-record,directory-record,change-log	-	-	-	-
+cred-store/1	c2	configured	state	yes	-	assessor-read	-	cred-store.c2	B-32	win-path path	root	-	-	-	-	-
+cred-store/1	e1	effective	state	no	-	assessor-read	-	tokens-ended	-	-	-	identity-provider-record,directory-record	-	-	-	-
+cred-store/1	r1	revert	state	no	-	assessor-read	-	redeploy-secret	-	-	-	deployment-source,change-log	-	-	-	-
+cred-inventory/1	c1	configured	state	yes	-	assessor-read	-	cred-inventory.c1	B-41,B-45	win-sshkey; win-history	root	-	-	-	-	-
+cred-inventory/1	e1	effective	state	no	-	assessor-read	-	cred-inventory.e1	-	-	-	identity-provider-record,directory-record,change-log	-	-	-	-
+cred-inventory/1	r1	revert	state	no	-	assessor-read	-	redeploy-secret	-	-	-	deployment-source,change-log	-	-	-	-
+acct-closed/1	c1	configured	state	yes	-	fact-condition	accounts-keys.hash_field_class [kind=password-age, account={account}] not-in (set, empty); accounts-keys.login [kind=account, account={account}] excludes yes	acct-closed.c1	B-38,B-39	win-acct	root	-	-	-	-	-
+acct-closed/1	c2	configured	state	yes	-	fact-condition	accounts-keys.key_fp [kind=authorised-key, account={account}] absent	acct-closed.c2	B-41	win-sshkey	root	-	-	-	-	-
+acct-closed/1	c3	configured	state	yes	-	fact-condition	persistence.account excludes {account}	acct-closed.c3	B-46,B-47	win-task; win-svc	root	-	-	-	-	-
+acct-closed/1	e1	effective	state	yes	-	fact-condition	sessions.account excludes {account}	acct-closed.e1	B-10	win-session	root	-	-	-	-	-
+acct-closed/1	r1	revert	state	no	-	assessor-read	-	acct-closed.r1	-	-	-	directory-record,identity-provider-record,deployment-source	-	-	-	-
+acct-restricted/1	c1	configured	state	yes	-	fact-condition	accounts-keys.admin [kind=account, account={account}] excludes yes	acct-restricted.c1	B-38,B-40	win-acct; win-reg q=lsa	root	-	-	-	-	-
+acct-restricted/1	e1	effective	state	yes	-	assessor-read	-	acct-restricted.e1	B-10,B-12	win-session; win-proc q=list	root	-	-	-	-	-
+acct-restricted/1	r1	revert	state	no	-	assessor-read	-	acct-restricted.r1	-	-	-	directory-record,identity-provider-record	-	-	-	-
+persist-ssh-key/1	c1	configured	state	yes	-	fact-condition	accounts-keys.key_fp [kind=authorised-key, account={account}] excludes {fingerprint}	persist-ssh-key.c1	B-41	win-sshkey	root	-	-	-	-	-
+persist-ssh-key/1	e1	effective	state	yes	-	assessor-read	-	persist-ssh-key.e1	B-43	win-reg q=remote	root	-	-	-	-	-
+persist-ssh-key/1	e7	effective	state	yes	-	fact-condition	sessions.start [account={account}] > accounts-keys.mtime [kind=key-file, account={account}]	persist-ssh-key.e7	B-10,B-41	win-session; win-sshkey	root	-	-	-	-	-
+persist-ssh-key/1	r2	revert	state	no	-	assessor-read	-	persist-ssh-key.r2	-	-	-	deployment-source,change-log	-	-	-	-
+persist-job/1	c1	configured	state	yes	-	fact-condition	persistence.name [kind=cron] excludes {job}	persist-job.c1	B-46	win-task	root	-	-	-	-	-
+persist-job/1	e1	effective	state	yes	-	assessor-read	-	persist-job.e1	B-12,B-13,B-14	win-proc q=list; win-proc q=args; win-prochash	root	-	-	-	-	-
+persist-job/1	r1	revert	state	yes	-	shipped-pattern	names-word [{job}] no-line	persist-job.r1	B-44,B-46,B-47,B-48,B-50,B-51,B-52,B-53	win-reg q=lsa; win-task; win-svc; win-reg q=autorun; win-reg q=hijack; win-driver	root	-	-	-	-	-
+persist-job/1	r2	revert	state	no	-	assessor-read	-	redeploy	-	-	-	deployment-source,change-log	-	-	-	-
+persist-unit/1	c1	configured	state	yes	-	fact-condition	persistence.name [kind=unit] excludes {unit}	persist-unit.c1	B-47	win-svc	root	-	stored,running	-	-	-
+persist-unit/1	e1	effective	state	yes	-	fact-condition	persistence.active [kind=unit, name={unit}] excludes active	persist-unit.e1	B-47	win-svc	any	-	stored,running	-	-	-
+persist-unit/1	e2	effective	state	yes	-	assessor-read	-	persist-unit.e2	B-12,B-13,B-14	win-proc q=list; win-proc q=args; win-prochash	root	-	-	-	-	-
+persist-unit/1	r1	revert	state	yes	-	shipped-pattern	names-word [{unit}] no-line	persist-unit.r1	B-44,B-46,B-47,B-48,B-50,B-51,B-52,B-53	win-reg q=lsa; win-task; win-svc; win-reg q=autorun; win-reg q=hijack; win-driver	root	-	-	-	-	-
+persist-unit/1	r2	revert	state	no	-	assessor-read	-	redeploy	-	-	-	deployment-source,change-log	-	-	-	-
+persist-file/1	c1	configured	state	yes	-	assessor-read	-	persist-file.c1	B-44,B-46,B-47,B-48,B-50,B-51,B-52,B-53,B-32	win-reg q=lsa; win-task; win-svc; win-reg q=autorun; win-reg q=hijack; win-driver; win-path path	root	-	-	-	-	-
+persist-file/1	e1	effective	state	yes	-	assessor-read	-	persist-file.e1	B-12,B-13,B-14	win-proc q=list; win-proc q=args; win-prochash	root	-	-	-	-	-
+persist-file/1	r1	revert	state	yes	-	shipped-pattern	names-word [{path}] no-line	persist-file.r1	B-44,B-46,B-47,B-48,B-50,B-51,B-52,B-53	win-reg q=lsa; win-task; win-svc; win-reg q=autorun; win-reg q=hijack; win-driver	root	-	-	-	-	-
+persist-file/1	r2	revert	state	no	-	assessor-read	-	redeploy	-	-	-	deployment-source,change-log	-	-	-	-
+persist-module/1	c1	configured	state	yes	-	fact-condition	persistence.name [kind=module] excludes {module}	persist-module.c1	B-52	win-driver	root	-	-	-	-	-
+persist-module/1	c2	configured	state	yes	-	assessor-read	-	persist-module.c2	B-32	win-path path	root	-	-	-	-	-
+persist-module/1	e1	effective	state	yes	-	fact-condition	persistence.active [kind=module, name={module}] excludes active	persist-module.e1	B-19	win-driver	root	-	-	-	-	-
+persist-module/1	e2	effective	state	yes	-	assessor-read	-	persist-module.e2	B-12,B-32	win-proc q=list; win-path path	root	-	-	-	-	-
+persist-module/1	r1	revert	state	no	-	assessor-read	-	redeploy	-	-	-	deployment-source,change-log	-	-	-	-
+malware-file/1	c1	configured	state	yes	-	assessor-read	-	malware-file.c1	B-32	win-path path	root	-	-	-	-	-
+malware-file/1	c2	configured	state	no	-	assessor-read	-	malware-file.c2	-	-	-	cross-view-listing,rebuild-record	-	-	-	-
+malware-file/1	e1	effective	state	after-restart	-	fact-condition	processes.path excludes {path}	malware-file.e1	B-12,B-14	win-proc q=list; win-prochash	root	rebuild-record	-	-	-	-
+malware-file/1	r1	revert	state	yes	-	shipped-pattern	names-path [{path}] no-line	malware-file.r1	B-44,B-46,B-47,B-48,B-50,B-51,B-52,B-53	win-reg q=lsa; win-task; win-svc; win-reg q=autorun; win-reg q=hijack; win-driver	root	-	-	-	-	-
+malware-file/1	r2	revert	state	no	-	assessor-read	-	malware-file.r2	-	-	-	deployment-source,change-log	-	-	-	-
+malware-program/1	c1	configured	state	yes	-	assessor-read	-	malware-program.c1	B-44,B-46,B-47,B-48,B-50,B-51,B-52,B-53,B-60	win-reg q=lsa; win-task; win-svc; win-reg q=autorun; win-reg q=hijack; win-driver; win-hotfix; win-program	root	-	-	-	-	-
+malware-program/1	c2	configured	state	no	-	assessor-read	-	malware-program.c2	-	-	-	cross-view-listing,rebuild-record	-	-	-	-
+malware-program/1	e1	effective	state	after-restart	-	fact-condition	processes.program excludes {program}; listeners.program excludes {program}	malware-program.e1	B-07,B-12	win-net q=listen; win-proc q=list	root	rebuild-record	-	-	-	-
+malware-program/1	r1	revert	state	yes	-	shipped-pattern	names-word [{program}] no-line	no-entry-names-program	B-44,B-46,B-47,B-48,B-50,B-51,B-52,B-53	win-reg q=lsa; win-task; win-svc; win-reg q=autorun; win-reg q=hijack; win-driver	root	-	-	-	-	-
+malware-program/1	r2	revert	state	no	-	assessor-read	-	redeploy	-	-	-	deployment-source,change-log	-	-	-	-
+container-image/1	c1	configured	state	no	-	assessor-read	-	container-image.c1	-	-	-	deployment-source	-	-	-	-
+container-image/1	e1	effective	state	no	-	assessor-read	-	container-image.e1	-	-	-	rebuild-record,deployment-source	-	-	-	-
+container-image/1	r1	revert	state	no	-	assessor-read	-	redeploy	-	-	-	deployment-source,change-log	-	-	-	-
+logging-host/1	c1	configured	state	yes	-	fact-condition	log-coverage.recorded [class=logon] excludes no; log-coverage.recorded [class=logon] contains yes	logging-host.c1	B-05,B-56	win-audit; win-reg q=logging	root	-	-	-	-	-
+logging-host/1	c2	configured	state	yes	-	fact-condition	log-coverage.recorded [class=privilege] excludes no; log-coverage.recorded [class=privilege] contains yes	logging-host.c2	B-05,B-56	win-audit; win-reg q=logging	root	-	-	-	-	-
+logging-host/1	c3	configured	state	yes	-	fact-condition	log-coverage.recorded [class=program-start] excludes no; log-coverage.recorded [class=program-start] contains yes	logging-host.c3	B-05	win-audit	root	-	-	-	-	-
+logging-host/1	c4	configured	state	yes	-	assessor-read	-	logging-host.c4	B-63,B-64	win-log	root	-	-	-	-	-
+logging-host/1	e1	effective	state	yes	-	assessor-read	-	logging-host.e1	B-64	win-log	root	-	-	-	-	-
+logging-host/1	e2	effective	state	no	-	assessor-read	-	receiver-holds	-	-	-	log-receiver-export	-	-	-	-
+logging-host/1	r1	revert	state	yes	-	assessor-read	-	logging-host.r1	B-56	win-reg q=logging	root	-	-	-	-	-
+logging-host/1	r2	revert	state	no	-	assessor-read	-	redeploy	-	-	-	deployment-source,change-log	-	-	-	-
+logging-source/1	c1	configured	state	yes	-	fact-condition	log-coverage.recorded [log={log}] contains yes	logging-source.c1	B-05,B-56	win-audit; win-reg q=logging	root	-	-	-	-	-
+logging-source/1	e1	effective	state	yes	-	assessor-read	-	logging-source.e1	B-63,B-64	win-log	root	-	-	-	-	-
+logging-source/1	e2	effective	state	no	-	assessor-read	-	receiver-holds	-	-	-	log-receiver-export	-	-	-	-
+logging-source/1	r1	revert	state	no	-	assessor-read	-	redeploy	-	-	-	deployment-source,change-log	-	-	-	-
+secret-file/1	c1	configured	state	yes	-	assessor-read	-	malware-file.c1	B-32	win-path path	root	-	-	-	-	-
+secret-file/1	c2	configured	state	yes	-	assessor-read	-	secret-file.c2	B-23,B-45	win-temp; win-history	root	-	-	-	-	-
+secret-file/1	e1	effective	state	no	-	assessor-read	-	secret-file.e1	-	-	-	identity-provider-record,directory-record,change-log	-	-	-	-
+secret-file/1	r1	revert	state	no	-	assessor-read	-	secret-file.r1	-	-	-	deployment-source,backup-record,change-log	-	-	-	-
+backup-copy/1	c1	configured	state	no	-	assessor-read	-	backup-copy.c1	-	-	-	backup-record	-	-	-	-
+backup-copy/1	c2	configured	state	no	-	assessor-read	-	backup-copy.c2	-	-	-	backup-record	-	-	-	-
+backup-copy/1	e1	effective	behaviour	no	-	assessor-read	-	backup-copy.e1	-	-	-	backup-record	-	-	-	-
+backup-copy/1	r1	revert	state	no	-	assessor-read	-	backup-copy.r1	-	-	-	backup-record	-	-	-	-
+trust-host/1	c1	configured	state	yes	-	assessor-read	-	trust-host.c1	B-40,B-41,B-54	win-acct; win-reg q=lsa; win-sshkey; win-hosts; win-share	root	-	-	-	-	-
+trust-host/1	c2	configured	state	yes	-	assessor-read	-	trust-host.c2	B-32	win-path path	root	-	-	-	-	-
+trust-host/1	e1	effective	state	yes	-	assessor-read	-	trust-host.e1	B-08,B-10,B-20	win-net q=all; win-session; win-volume	root	-	-	-	-	-
+trust-host/1	e2	effective	state	no	-	assessor-read	-	trust-host.e2	-	-	-	directory-record,perimeter-ruleset,deployment-source,change-log	-	-	-	-
+trust-host/1	r1	revert	state	yes	-	assessor-read	-	trust-host.r1	B-46,B-47,B-54	win-task; win-svc; win-hosts; win-share	root	-	-	-	-	-
+trust-host/1	r2	revert	state	no	-	assessor-read	-	redeploy	-	-	-	deployment-source,change-log	-	-	-	-
+sweep-initial-access/1	k06	effective	state	yes	-	fact-condition	anomalies.open [category=B-06] = 0	cat.B-06	B-06	win-net q=listen	root	-	-	-	-	-
+sweep-initial-access/1	k07	effective	state	yes	-	fact-condition	anomalies.open [category=B-07] = 0	cat.B-07	B-07	win-net q=listen	root	-	-	-	-	-
+sweep-initial-access/1	k27	effective	state	yes	-	assessor-read	-	cat.B-27	B-27	win-fw q=state; win-fw q=rules	root	-	-	-	-	-
+sweep-initial-access/1	k29	configured	state	yes	-	assessor-read	-	cat.B-29	B-29	win-fw q=rules	root	-	-	-	-	-
+sweep-initial-access/1	k38	configured	state	yes	-	fact-condition	anomalies.open [category=B-38] = 0	cat.B-38	B-38	win-acct	root	-	-	-	-	-
+sweep-initial-access/1	k39	configured	state	yes	-	assessor-read	-	cat.B-39	B-39	win-acct	root	-	-	-	-	-
+sweep-initial-access/1	k41	configured	state	yes	-	fact-condition	anomalies.open [category=B-41] = 0	cat.B-41	B-41	win-sshkey	root	-	-	-	-	-
+sweep-initial-access/1	k43	configured	state	yes	-	assessor-read	-	cat.B-43	B-43	win-reg q=remote	root	-	-	-	-	-
+sweep-initial-access/1	k57	configured	state	yes	-	assessor-read	-	cat.B-57	B-57	win-reg q=lsa; win-clock	root	-	-	-	-	-
+sweep-initial-access/1	k60	configured	state	yes	-	assessor-read	-	cat.B-60	B-60	win-hotfix; win-program	root	-	-	-	-	-
+sweep-initial-access/1	k68	effective	state	yes	-	assessor-read	-	cat.B-68	B-68	win-iis q=run	root	-	-	-	-	web-server
+sweep-initial-access/1	k69	configured	state	yes	-	assessor-read	-	cat.B-69	B-69	win-iis q=config	root	-	-	-	-	web-server
+sweep-initial-access/1	k70	configured	state	yes	-	assessor-read	-	cat.B-70	B-70	win-iis q=content	root	-	-	-	-	web-server
+sweep-execution/1	k12	effective	state	yes	-	assessor-read	-	cat.B-12	B-12	win-proc q=list	root	-	-	-	-	-
+sweep-execution/1	k13	effective	state	yes	-	assessor-read	-	cat.B-13	B-13	win-proc q=args	root	-	-	-	-	-
+sweep-execution/1	k14	effective	state	yes	-	assessor-read	-	cat.B-14	B-14	win-proc q=list; win-prochash	root	-	-	-	-	-
+sweep-execution/1	k15	effective	state	yes	-	assessor-read	-	cat.B-15	B-15	win-proc q=list	root	-	-	-	-	-
+sweep-execution/1	k23	effective	state	yes	-	assessor-read	-	cat.B-23	B-23	win-temp	root	-	-	-	-	-
+sweep-execution/1	k45	configured	state	yes	-	assessor-read	-	cat.B-45	B-45	win-history	root	-	-	-	-	-
+sweep-execution/1	k46	configured	state	yes	-	fact-condition	anomalies.open [category=B-46] = 0	cat.B-46	B-46	win-task	root	-	-	-	-	-
+sweep-execution/1	k47	configured	state	yes	-	fact-condition	anomalies.open [category=B-47] = 0	cat.B-47	B-47	win-svc	root	-	-	-	-	-
+sweep-execution/1	k48	configured	state	yes	-	fact-condition	anomalies.open [category=B-48] = 0	cat.B-48	B-48	win-reg q=autorun	root	-	-	-	-	-
+sweep-execution/1	k70	configured	state	yes	-	assessor-read	-	cat.B-70	B-70	win-iis q=content	root	-	-	-	-	web-server
+sweep-execution/1	k49	effective	state	yes	-	fact-condition	anomalies.open [category=B-49] = 0	cat.B-49	B-49	win-wmi	root	-	-	-	-	-
+sweep-persistence/1	k19	effective	state	yes	-	assessor-read	-	cat.B-19	B-19	win-driver	root	-	-	-	-	-
+sweep-persistence/1	k38	configured	state	yes	-	fact-condition	anomalies.open [category=B-38] = 0	cat.B-38	B-38	win-acct	root	-	-	-	-	-
+sweep-persistence/1	k40	configured	state	yes	-	assessor-read	-	cat.B-40	B-40	win-acct; win-reg q=lsa	root	-	-	-	-	-
+sweep-persistence/1	k41	configured	state	yes	-	fact-condition	anomalies.open [category=B-41] = 0	cat.B-41	B-41	win-sshkey	root	-	-	-	-	-
+sweep-persistence/1	k44	configured	state	yes	-	fact-condition	anomalies.open [category=B-44] = 0	cat.B-44	B-44	win-reg q=lsa	root	-	-	-	-	-
+sweep-persistence/1	k46	configured	state	yes	-	fact-condition	anomalies.open [category=B-46] = 0	cat.B-46	B-46	win-task	root	-	-	-	-	-
+sweep-persistence/1	k47	configured	state	yes	-	fact-condition	anomalies.open [category=B-47] = 0	cat.B-47	B-47	win-svc	root	-	-	-	-	-
+sweep-persistence/1	k48	configured	state	yes	-	fact-condition	anomalies.open [category=B-48] = 0	cat.B-48	B-48	win-reg q=autorun	root	-	-	-	-	-
+sweep-persistence/1	k50	configured	state	yes	-	fact-condition	anomalies.open [category=B-50] = 0	cat.B-50	B-50	win-reg q=hijack	root	-	-	-	-	-
+sweep-persistence/1	k51	configured	state	yes	-	fact-condition	anomalies.open [category=B-51] = 0	cat.B-51	B-51	win-reg q=hijack	root	-	-	-	-	-
+sweep-persistence/1	k52	configured	state	yes	-	fact-condition	anomalies.open [category=B-52] = 0	cat.B-52	B-52	win-driver	root	-	-	-	-	-
+sweep-persistence/1	k53	configured	state	yes	-	fact-condition	anomalies.open [category=B-53] = 0	cat.B-53	B-53	win-reg q=hijack	root	-	-	-	-	-
+sweep-persistence/1	k59	configured	state	yes	-	assessor-read	-	cat.B-59	B-59	win-reg q=reboot	root	-	-	-	-	-
+sweep-persistence/1	k72	configured	state	yes	-	assessor-read	-	cat.B-72	B-72	win-iis q=config	root	-	-	-	-	web-server
+sweep-persistence/1	k49	configured	state	yes	-	fact-condition	anomalies.open [category=B-49] = 0	cat.B-49	B-49	win-wmi	root	-	-	-	-	-
+sweep-privilege-escalation/1	k19	effective	state	yes	-	assessor-read	-	cat.B-19	B-19	win-driver	root	-	-	-	-	-
+sweep-privilege-escalation/1	k38	configured	state	yes	-	fact-condition	anomalies.open [category=B-38] = 0	cat.B-38	B-38	win-acct	root	-	-	-	-	-
+sweep-privilege-escalation/1	k40	configured	state	yes	-	assessor-read	-	cat.B-40	B-40	win-acct; win-reg q=lsa	root	-	-	-	-	-
+sweep-privilege-escalation/1	k44	configured	state	yes	-	fact-condition	anomalies.open [category=B-44] = 0	cat.B-44	B-44	win-reg q=lsa	root	-	-	-	-	-
+sweep-privilege-escalation/1	k46	configured	state	yes	-	fact-condition	anomalies.open [category=B-46] = 0	cat.B-46	B-46	win-task	root	-	-	-	-	-
+sweep-privilege-escalation/1	k47	configured	state	yes	-	fact-condition	anomalies.open [category=B-47] = 0	cat.B-47	B-47	win-svc	root	-	-	-	-	-
+sweep-privilege-escalation/1	k51	configured	state	yes	-	fact-condition	anomalies.open [category=B-51] = 0	cat.B-51	B-51	win-reg q=hijack	root	-	-	-	-	-
+sweep-privilege-escalation/1	k53	configured	state	yes	-	fact-condition	anomalies.open [category=B-53] = 0	cat.B-53	B-53	win-reg q=hijack	root	-	-	-	-	-
+sweep-defence-impairment-and-stealth/1	k02	configured	state	yes	-	assessor-read	-	cat.B-02	B-02	win-clock	root	-	-	-	-	-
+sweep-defence-impairment-and-stealth/1	k05	configured	state	yes	-	assessor-read	-	cat.B-05	B-05	win-audit	root	-	-	-	-	-
+sweep-defence-impairment-and-stealth/1	k19	effective	state	yes	-	assessor-read	-	cat.B-19	B-19	win-driver	root	-	-	-	-	-
+sweep-defence-impairment-and-stealth/1	k27	effective	state	yes	-	assessor-read	-	cat.B-27	B-27	win-fw q=state; win-fw q=rules	root	-	-	-	-	-
+sweep-defence-impairment-and-stealth/1	k45	configured	state	yes	-	assessor-read	-	cat.B-45	B-45	win-history	root	-	-	-	-	-
+sweep-defence-impairment-and-stealth/1	k51	configured	state	yes	-	fact-condition	anomalies.open [category=B-51] = 0	cat.B-51	B-51	win-reg q=hijack	root	-	-	-	-	-
+sweep-defence-impairment-and-stealth/1	k55	configured	state	yes	-	assessor-read	-	cat.B-55	B-55	win-defender q=state; win-defender q=settings	root	-	-	-	-	-
+sweep-defence-impairment-and-stealth/1	k56	configured	state	yes	-	assessor-read	-	cat.B-56	B-56	win-reg q=logging	root	-	-	-	-	-
+sweep-defence-impairment-and-stealth/1	k63	configured	state	yes	-	assessor-read	-	cat.B-63	B-63	win-log	root	-	-	-	-	-
+sweep-defence-impairment-and-stealth/1	k64	configured	state	yes	-	assessor-read	-	cat.B-64	B-64	win-log	root	-	-	-	-	-
+sweep-defence-impairment-and-stealth/1	k66	configured	state	yes	-	assessor-read	-	cat.B-66	B-66	win-event q=script	root	-	-	-	-	-
+sweep-defence-impairment-and-stealth/1	k65	configured	state	yes	-	assessor-read	-	cat.B-65	B-65	win-event q=change; win-event q=system	root	-	-	-	-	-
+sweep-credential-access/1	k23	effective	state	yes	-	assessor-read	-	cat.B-23	B-23	win-temp	root	-	-	-	-	-
+sweep-credential-access/1	k39	configured	state	yes	-	assessor-read	-	cat.B-39	B-39	win-acct	root	-	-	-	-	-
+sweep-credential-access/1	k41	configured	state	yes	-	fact-condition	anomalies.open [category=B-41] = 0	cat.B-41	B-41	win-sshkey	root	-	-	-	-	-
+sweep-credential-access/1	k44	configured	state	yes	-	fact-condition	anomalies.open [category=B-44] = 0	cat.B-44	B-44	win-reg q=lsa	root	-	-	-	-	-
+sweep-credential-access/1	k45	configured	state	yes	-	assessor-read	-	cat.B-45	B-45	win-history	root	-	-	-	-	-
+sweep-credential-access/1	k69	configured	state	yes	-	assessor-read	-	cat.B-69	B-69	win-iis q=config	root	-	-	-	-	web-server
+sweep-lateral-movement/1	k08	effective	state	yes	-	assessor-read	-	cat.B-08	B-08	win-net q=all	root	-	-	-	-	-
+sweep-lateral-movement/1	k10	effective	state	yes	-	assessor-read	-	cat.B-10	B-10	win-session	root	-	-	-	-	-
+sweep-lateral-movement/1	k20	effective	state	yes	-	assessor-read	-	cat.B-20	B-20	win-volume	root	-	-	-	-	-
+sweep-lateral-movement/1	k21	effective	state	yes	-	assessor-read	-	cat.B-21	B-21	win-route	root	-	-	-	-	-
+sweep-lateral-movement/1	k40	configured	state	yes	-	assessor-read	-	cat.B-40	B-40	win-acct; win-reg q=lsa	root	-	-	-	-	-
+sweep-lateral-movement/1	k41	configured	state	yes	-	fact-condition	anomalies.open [category=B-41] = 0	cat.B-41	B-41	win-sshkey	root	-	-	-	-	-
+sweep-lateral-movement/1	k45	configured	state	yes	-	assessor-read	-	cat.B-45	B-45	win-history	root	-	-	-	-	-
+sweep-lateral-movement/1	k54	configured	state	yes	-	assessor-read	-	cat.B-54	B-54	win-hosts; win-share	root	-	-	-	-	-
+sweep-collection/1	k23	effective	state	yes	-	assessor-read	-	cat.B-23	B-23	win-temp	root	-	-	-	-	-
+sweep-collection/1	k31	configured	state	yes	-	assessor-read	-	cat.B-31	B-31	win-changed	root	-	-	-	-	-
+sweep-collection/1	k45	configured	state	yes	-	assessor-read	-	cat.B-45	B-45	win-history	root	-	-	-	-	-
+sweep-collection/1	k70	configured	state	yes	-	assessor-read	-	cat.B-70	B-70	win-iis q=content	root	-	-	-	-	web-server
+sweep-command-and-control/1	k06	effective	state	yes	-	fact-condition	anomalies.open [category=B-06] = 0	cat.B-06	B-06	win-net q=listen	root	-	-	-	-	-
+sweep-command-and-control/1	k07	effective	state	yes	-	fact-condition	anomalies.open [category=B-07] = 0	cat.B-07	B-07	win-net q=listen	root	-	-	-	-	-
+sweep-command-and-control/1	k08	effective	state	yes	-	assessor-read	-	cat.B-08	B-08	win-net q=all	root	-	-	-	-	-
+sweep-command-and-control/1	k12	effective	state	yes	-	assessor-read	-	cat.B-12	B-12	win-proc q=list	root	-	-	-	-	-
+sweep-command-and-control/1	k13	effective	state	yes	-	assessor-read	-	cat.B-13	B-13	win-proc q=args	root	-	-	-	-	-
+sweep-command-and-control/1	k14	effective	state	yes	-	assessor-read	-	cat.B-14	B-14	win-proc q=list; win-prochash	root	-	-	-	-	-
+sweep-command-and-control/1	k21	effective	state	yes	-	assessor-read	-	cat.B-21	B-21	win-route	root	-	-	-	-	-
+sweep-command-and-control/1	k27	effective	state	yes	-	assessor-read	-	cat.B-27	B-27	win-fw q=state; win-fw q=rules	root	-	-	-	-	-
+sweep-command-and-control/1	k46	configured	state	yes	-	fact-condition	anomalies.open [category=B-46] = 0	cat.B-46	B-46	win-task	root	-	-	-	-	-
+sweep-command-and-control/1	k47	configured	state	yes	-	fact-condition	anomalies.open [category=B-47] = 0	cat.B-47	B-47	win-svc	root	-	-	-	-	-
+sweep-command-and-control/1	k54	configured	state	yes	-	assessor-read	-	cat.B-54	B-54	win-hosts; win-share	root	-	-	-	-	-
+sweep-command-and-control/1	k22	effective	state	yes	-	assessor-read	-	cat.B-22	B-22	win-resolve	root	-	-	-	-	-
+sweep-exfiltration/1	k08	effective	state	yes	-	assessor-read	-	cat.B-08	B-08	win-net q=all	root	-	-	-	-	-
+sweep-exfiltration/1	k13	effective	state	yes	-	assessor-read	-	cat.B-13	B-13	win-proc q=args	root	-	-	-	-	-
+sweep-exfiltration/1	k20	effective	state	yes	-	assessor-read	-	cat.B-20	B-20	win-volume	root	-	-	-	-	-
+sweep-exfiltration/1	k23	effective	state	yes	-	assessor-read	-	cat.B-23	B-23	win-temp	root	-	-	-	-	-
+sweep-exfiltration/1	k46	configured	state	yes	-	fact-condition	anomalies.open [category=B-46] = 0	cat.B-46	B-46	win-task	root	-	-	-	-	-
+sweep-exfiltration/1	k47	configured	state	yes	-	fact-condition	anomalies.open [category=B-47] = 0	cat.B-47	B-47	win-svc	root	-	-	-	-	-
+sweep-exfiltration/1	k54	configured	state	yes	-	assessor-read	-	cat.B-54	B-54	win-hosts; win-share	root	-	-	-	-	-
+sweep-exfiltration/1	k22	configured	state	yes	-	assessor-read	-	cat.B-22	B-22	win-resolve	root	-	-	-	-	-
+sweep-impact/1	k20	effective	state	yes	-	assessor-read	-	cat.B-20	B-20	win-volume	root	-	-	-	-	-
+sweep-impact/1	k31	configured	state	yes	-	assessor-read	-	cat.B-31	B-31	win-changed	root	-	-	-	-	-
+sweep-impact/1	k46	configured	state	yes	-	fact-condition	anomalies.open [category=B-46] = 0	cat.B-46	B-46	win-task	root	-	-	-	-	-
+sweep-impact/1	k47	configured	state	yes	-	fact-condition	anomalies.open [category=B-47] = 0	cat.B-47	B-47	win-svc	root	-	-	-	-	-
+sweep-impact/1	k58	configured	state	yes	-	assessor-read	-	cat.B-58	B-58	win-volume	root	-	-	-	-	-
+sweep-impact/1	k63	configured	state	yes	-	assessor-read	-	cat.B-63	B-63	win-log	root	-	-	-	-	-
+sweep-malware/1	k12	effective	state	yes	-	assessor-read	-	cat.B-12	B-12	win-proc q=list	root	-	-	-	-	-
+sweep-malware/1	k13	effective	state	yes	-	assessor-read	-	cat.B-13	B-13	win-proc q=args	root	-	-	-	-	-
+sweep-malware/1	k14	effective	state	yes	-	assessor-read	-	cat.B-14	B-14	win-proc q=list; win-prochash	root	-	-	-	-	-
+sweep-malware/1	k15	effective	state	yes	-	assessor-read	-	cat.B-15	B-15	win-proc q=list	root	-	-	-	-	-
+sweep-malware/1	k19	effective	state	yes	-	assessor-read	-	cat.B-19	B-19	win-driver	root	-	-	-	-	-
+sweep-malware/1	k23	effective	state	yes	-	assessor-read	-	cat.B-23	B-23	win-temp	root	-	-	-	-	-
+sweep-malware/1	k31	configured	state	yes	-	assessor-read	-	cat.B-31	B-31	win-changed	root	-	-	-	-	-
+sweep-malware/1	k46	configured	state	yes	-	fact-condition	anomalies.open [category=B-46] = 0	cat.B-46	B-46	win-task	root	-	-	-	-	-
+sweep-malware/1	k47	configured	state	yes	-	fact-condition	anomalies.open [category=B-47] = 0	cat.B-47	B-47	win-svc	root	-	-	-	-	-
+sweep-malware/1	k48	configured	state	yes	-	fact-condition	anomalies.open [category=B-48] = 0	cat.B-48	B-48	win-reg q=autorun	root	-	-	-	-	-
+sweep-malware/1	k50	configured	state	yes	-	fact-condition	anomalies.open [category=B-50] = 0	cat.B-50	B-50	win-reg q=hijack	root	-	-	-	-	-
+sweep-malware/1	k51	configured	state	yes	-	fact-condition	anomalies.open [category=B-51] = 0	cat.B-51	B-51	win-reg q=hijack	root	-	-	-	-	-
+sweep-malware/1	k52	configured	state	yes	-	fact-condition	anomalies.open [category=B-52] = 0	cat.B-52	B-52	win-driver	root	-	-	-	-	-
+sweep-malware/1	k53	configured	state	yes	-	fact-condition	anomalies.open [category=B-53] = 0	cat.B-53	B-53	win-reg q=hijack	root	-	-	-	-	-
+sweep-malware/1	k70	configured	state	yes	-	assessor-read	-	cat.B-70	B-70	win-iis q=content	root	-	-	-	-	web-server
+sweep-malware/1	k72	configured	state	yes	-	assessor-read	-	cat.B-72	B-72	win-iis q=config	root	-	-	-	-	web-server
+sweep-malware/1	o1	configured	state	no	-	assessor-read	-	sweep-malware.o1	-	-	-	cross-view-listing,rebuild-record	-	-	-	-
+sweep-malware/1	k49	configured	state	yes	-	fact-condition	anomalies.open [category=B-49] = 0	cat.B-49	B-49	win-wmi	root	-	-	-	-	-
+sweep-account/1	k10	effective	state	yes	-	assessor-read	-	cat.B-10	B-10	win-session	root	-	-	-	-	-
+sweep-account/1	k11	configured	state	yes	-	assessor-read	-	cat.B-11	B-11	win-event q=logon; win-event q=rdp	root	-	-	-	-	-
+sweep-account/1	k38	configured	state	yes	-	fact-condition	anomalies.open [category=B-38] = 0	cat.B-38	B-38	win-acct	root	-	-	-	-	-
+sweep-account/1	k39	configured	state	yes	-	assessor-read	-	cat.B-39	B-39	win-acct	root	-	-	-	-	-
+sweep-account/1	k40	configured	state	yes	-	assessor-read	-	cat.B-40	B-40	win-acct; win-reg q=lsa	root	-	-	-	-	-
+sweep-account/1	k41	configured	state	yes	-	fact-condition	anomalies.open [category=B-41] = 0	cat.B-41	B-41	win-sshkey	root	-	-	-	-	-
+sweep-secret-leftover/1	k23	effective	state	yes	-	assessor-read	-	cat.B-23	B-23	win-temp	root	-	-	-	-	-
+sweep-secret-leftover/1	k45	configured	state	yes	-	assessor-read	-	cat.B-45	B-45	win-history	root	-	-	-	-	-
+sweep-secret-leftover/1	k69	configured	state	yes	-	assessor-read	-	cat.B-69	B-69	win-iis q=config	root	-	-	-	-	web-server
+q-initial-access/1	k06	effective	state	yes	-	fact-condition	anomalies.open [category=B-06] = 0	cat.B-06	B-06	win-net q=listen	root	-	-	-	-	-
+q-initial-access/1	k43	configured	state	yes	-	assessor-read	-	cat.B-43	B-43	win-reg q=remote	root	-	-	-	-	-
+q-initial-access/1	k61	configured	state	yes	-	assessor-read	-	cat.B-61	B-61	win-hotfix	root	-	-	-	-	-
+q-initial-access/1	k11	configured	state	yes	-	assessor-read	-	cat.B-11	B-11	win-event q=logon; win-event q=rdp	root	-	-	-	window	-
+q-initial-access/1	k65	configured	state	yes	-	assessor-read	-	cat.B-65	B-65	win-event q=change; win-event q=system	root	-	-	-	window	-
+q-initial-access/1	k66	configured	state	yes	-	assessor-read	-	cat.B-66	B-66	win-event q=script	root	-	-	-	window	-
+q-initial-access/1	k71	configured	state	yes	-	assessor-read	-	cat.B-71	B-71	win-iis q=logs; win-iis q=requests	root	-	-	-	window	web-server
+q-execution/1	k05	configured	state	yes	-	assessor-read	-	cat.B-05	B-05	win-audit	root	-	-	-	-	-
+q-execution/1	k45	configured	state	yes	-	assessor-read	-	cat.B-45	B-45	win-history	root	-	-	-	-	-
+q-execution/1	k65	configured	state	yes	-	assessor-read	-	cat.B-65	B-65	win-event q=change; win-event q=system	root	-	-	-	window	-
+q-execution/1	k66	configured	state	yes	-	assessor-read	-	cat.B-66	B-66	win-event q=script	root	-	-	-	window	-
+q-execution/1	k71	configured	state	yes	-	assessor-read	-	cat.B-71	B-71	win-iis q=logs; win-iis q=requests	root	-	-	-	window	web-server
+q-persistence/1	k46	configured	state	yes	-	fact-condition	anomalies.open [category=B-46] = 0	cat.B-46	B-46	win-task	root	-	-	-	-	-
+q-persistence/1	k47	configured	state	yes	-	fact-condition	anomalies.open [category=B-47] = 0	cat.B-47	B-47	win-svc	root	-	-	-	-	-
+q-persistence/1	k48	configured	state	yes	-	fact-condition	anomalies.open [category=B-48] = 0	cat.B-48	B-48	win-reg q=autorun	root	-	-	-	-	-
+q-persistence/1	k50	configured	state	yes	-	fact-condition	anomalies.open [category=B-50] = 0	cat.B-50	B-50	win-reg q=hijack	root	-	-	-	-	-
+q-persistence/1	k53	configured	state	yes	-	fact-condition	anomalies.open [category=B-53] = 0	cat.B-53	B-53	win-reg q=hijack	root	-	-	-	-	-
+q-persistence/1	k61	configured	state	yes	-	assessor-read	-	cat.B-61	B-61	win-hotfix	root	-	-	-	-	-
+q-persistence/1	k65	configured	state	yes	-	assessor-read	-	cat.B-65	B-65	win-event q=change; win-event q=system	root	-	-	-	window	-
+q-persistence/1	k66	configured	state	yes	-	assessor-read	-	cat.B-66	B-66	win-event q=script	root	-	-	-	window	-
+q-persistence/1	k49	configured	state	yes	-	fact-condition	anomalies.open [category=B-49] = 0	cat.B-49	B-49	win-wmi	root	-	-	-	-	-
+q-privilege-escalation/1	k05	configured	state	yes	-	assessor-read	-	cat.B-05	B-05	win-audit	root	-	-	-	-	-
+q-privilege-escalation/1	k40	configured	state	yes	-	assessor-read	-	cat.B-40	B-40	win-acct; win-reg q=lsa	root	-	-	-	-	-
+q-privilege-escalation/1	k45	configured	state	yes	-	assessor-read	-	cat.B-45	B-45	win-history	root	-	-	-	-	-
+q-privilege-escalation/1	k65	configured	state	yes	-	assessor-read	-	cat.B-65	B-65	win-event q=change; win-event q=system	root	-	-	-	window	-
+q-privilege-escalation/1	k66	configured	state	yes	-	assessor-read	-	cat.B-66	B-66	win-event q=script	root	-	-	-	window	-
+q-defence-impairment-and-stealth/1	k02	configured	state	yes	-	assessor-read	-	cat.B-02	B-02	win-clock	root	-	-	-	-	-
+q-defence-impairment-and-stealth/1	k05	configured	state	yes	-	assessor-read	-	cat.B-05	B-05	win-audit	root	-	-	-	-	-
+q-defence-impairment-and-stealth/1	k56	configured	state	yes	-	assessor-read	-	cat.B-56	B-56	win-reg q=logging	root	-	-	-	-	-
+q-defence-impairment-and-stealth/1	k63	configured	state	yes	-	assessor-read	-	cat.B-63	B-63	win-log	root	-	-	-	-	-
+q-defence-impairment-and-stealth/1	k64	configured	state	yes	-	assessor-read	-	cat.B-64	B-64	win-log	root	-	-	-	window	-
+q-defence-impairment-and-stealth/1	k65	configured	state	yes	-	assessor-read	-	cat.B-65	B-65	win-event q=change; win-event q=system	root	-	-	-	window	-
+q-defence-impairment-and-stealth/1	k66	configured	state	yes	-	assessor-read	-	cat.B-66	B-66	win-event q=script	root	-	-	-	window	-
+q-credential-access/1	k05	configured	state	yes	-	assessor-read	-	cat.B-05	B-05	win-audit	root	-	-	-	-	-
+q-credential-access/1	k45	configured	state	yes	-	assessor-read	-	cat.B-45	B-45	win-history	root	-	-	-	-	-
+q-credential-access/1	k65	configured	state	yes	-	assessor-read	-	cat.B-65	B-65	win-event q=change; win-event q=system	root	-	-	-	window	-
+q-credential-access/1	k66	configured	state	yes	-	assessor-read	-	cat.B-66	B-66	win-event q=script	root	-	-	-	window	-
+q-lateral-movement/1	k41	configured	state	yes	-	fact-condition	anomalies.open [category=B-41] = 0	cat.B-41	B-41	win-sshkey	root	-	-	-	-	-
+q-lateral-movement/1	k45	configured	state	yes	-	assessor-read	-	cat.B-45	B-45	win-history	root	-	-	-	-	-
+q-lateral-movement/1	k11	configured	state	yes	-	assessor-read	-	cat.B-11	B-11	win-event q=logon; win-event q=rdp	root	-	-	-	window	-
+q-lateral-movement/1	k65	configured	state	yes	-	assessor-read	-	cat.B-65	B-65	win-event q=change; win-event q=system	root	-	-	-	window	-
+q-lateral-movement/1	k66	configured	state	yes	-	assessor-read	-	cat.B-66	B-66	win-event q=script	root	-	-	-	window	-
+q-collection/1	k23	effective	state	yes	-	assessor-read	-	cat.B-23	B-23	win-temp	root	-	-	-	-	-
+q-collection/1	k31	configured	state	yes	-	assessor-read	-	cat.B-31	B-31	win-changed	root	-	-	-	-	-
+q-collection/1	k45	configured	state	yes	-	assessor-read	-	cat.B-45	B-45	win-history	root	-	-	-	-	-
+q-collection/1	k65	configured	state	yes	-	assessor-read	-	cat.B-65	B-65	win-event q=change; win-event q=system	root	-	-	-	window	-
+q-collection/1	k66	configured	state	yes	-	assessor-read	-	cat.B-66	B-66	win-event q=script	root	-	-	-	window	-
+q-command-and-control/1	k08	effective	state	yes	-	assessor-read	-	cat.B-08	B-08	win-net q=all	root	-	-	-	-	-
+q-command-and-control/1	k54	configured	state	yes	-	assessor-read	-	cat.B-54	B-54	win-hosts; win-share	root	-	-	-	-	-
+q-command-and-control/1	k65	configured	state	yes	-	assessor-read	-	cat.B-65	B-65	win-event q=change; win-event q=system	root	-	-	-	window	-
+q-command-and-control/1	k66	configured	state	yes	-	assessor-read	-	cat.B-66	B-66	win-event q=script	root	-	-	-	window	-
+q-command-and-control/1	o1	effective	state	no	-	assessor-read	-	outside-network	-	-	-	monitoring-telemetry,log-receiver-export,perimeter-ruleset	-	-	window	-
+q-exfiltration/1	k08	effective	state	yes	-	assessor-read	-	cat.B-08	B-08	win-net q=all	root	-	-	-	-	-
+q-exfiltration/1	k45	configured	state	yes	-	assessor-read	-	cat.B-45	B-45	win-history	root	-	-	-	-	-
+q-exfiltration/1	k65	configured	state	yes	-	assessor-read	-	cat.B-65	B-65	win-event q=change; win-event q=system	root	-	-	-	window	-
+q-exfiltration/1	k66	configured	state	yes	-	assessor-read	-	cat.B-66	B-66	win-event q=script	root	-	-	-	window	-
+q-exfiltration/1	k71	configured	state	yes	-	assessor-read	-	cat.B-71	B-71	win-iis q=logs; win-iis q=requests	root	-	-	-	window	web-server
+q-exfiltration/1	o1	effective	state	no	-	assessor-read	-	outside-network	-	-	-	monitoring-telemetry,log-receiver-export,perimeter-ruleset	-	-	window	-
+q-impact/1	k31	configured	state	yes	-	assessor-read	-	cat.B-31	B-31	win-changed	root	-	-	-	-	-
+q-impact/1	k46	configured	state	yes	-	fact-condition	anomalies.open [category=B-46] = 0	cat.B-46	B-46	win-task	root	-	-	-	-	-
+q-impact/1	k58	configured	state	yes	-	assessor-read	-	cat.B-58	B-58	win-volume	root	-	-	-	-	-
+q-impact/1	k65	configured	state	yes	-	assessor-read	-	cat.B-65	B-65	win-event q=change; win-event q=system	root	-	-	-	window	-
+q-impact/1	k66	configured	state	yes	-	assessor-read	-	cat.B-66	B-66	win-event q=script	root	-	-	-	window	-
+q-window-start/1	e1	effective	state	yes	yes	fact-condition	log-coverage.oldest [class=logon] < @window-start	q-window-start.e1	B-64	win-log	root	-	-	-	window	-
+q-window-start/1	e2	effective	state	yes	-	assessor-read	-	q-window-start.e2	B-11,B-65,B-66	win-event q=logon; win-event q=rdp; win-event q=change; win-event q=system; win-event q=script	root	-	-	-	window	-
+h-01/1	e1	effective	state	yes	-	assessor-read	-	h-01.e1	B-27,B-30	win-fw q=state; win-fw q=rules	root	-	stored,running	-	-	-
+h-01/1	c1	configured	state	yes	-	assessor-read	-	h-01.c1	B-29	win-fw q=rules	root	-	stored,running	-	-	-
+h-02/1	e1	effective	state	yes	-	fact-condition	listeners.port present	h-02.e1	B-06,B-07	win-net q=listen	root	-	-	-	-	-
+h-02/1	e2	effective	state	yes	-	assessor-read	-	h-02.e2	B-27	win-fw q=state; win-fw q=rules	root	-	-	-	-	-
+h-03/1	c1	configured	state	yes	-	fact-condition	accounts-keys.admin [kind=account] present	h-03.c1	B-38,B-40	win-acct; win-reg q=lsa	root	-	-	-	-	-
+h-04/1	c1	configured	state	yes	-	assessor-read	-	h-04.c1	B-43,B-44	win-reg q=remote; win-reg q=lsa	root	-	-	-	-	-
+h-04/1	c2	configured	state	yes	-	fact-condition	accounts-keys.login [kind=account] present	h-04.c2	B-38,B-41	win-acct; win-sshkey	root	-	-	-	-	-
+h-05/1	c1	configured	state	yes	-	fact-condition	log-coverage.recorded present	h-05.c1	B-05,B-56	win-audit; win-reg q=logging	root	-	-	-	-	-
+h-05/1	e1	effective	state	yes	-	fact-condition	log-coverage.oldest present	h-05.e1	B-64	win-log	root	-	-	-	-	-
+h-06/1	c1	configured	state	yes	-	assessor-read	-	h-06.c1	B-56	win-reg q=logging	root	-	-	-	-	-
+h-06/1	e1	effective	state	yes	-	assessor-read	-	h-06.e1	B-12	win-proc q=list	root	-	-	-	-	-
+h-07/1	c1	configured	state	yes	-	fact-condition	identity.release present	h-07.c1	B-03	win-ident	root	-	-	-	-	-
+h-07/1	c2	configured	state	yes	-	fact-condition	packages.version present	h-07.c2	B-60	win-hotfix; win-program	root	-	-	-	-	-
+h-08/1	e1	effective	state	yes	-	assessor-read	-	h-08.e1	B-59	win-reg q=reboot	root	-	-	-	-	-
+h-08/1	e2	effective	state	yes	-	fact-condition	processes.deleted present	h-08.e2	B-14	win-proc q=list; win-prochash	root	-	-	-	-	-
+h-09/1	c1	configured	state	yes	-	assessor-read	-	h-09.c1	B-57	win-reg q=lsa; win-clock	root	-	-	-	-	-
+h-09/1	e1	effective	state	yes	-	assessor-read	-	h-09.e1	B-02,B-12	win-clock; win-proc q=list	root	-	-	-	-	-
+h-10/1	e1	effective	state	yes	-	assessor-read	-	h-10.e1	B-12,B-55	win-proc q=list; win-defender q=state; win-defender q=settings	root	-	-	-	-	-
+h-11/1	c1	configured	state	yes	-	fact-condition	persistence.account present	h-11.c1	B-46,B-47	win-task; win-svc	root	-	-	-	-	-
+h-11/1	c2	configured	state	yes	-	assessor-read	-	h-11.c2	B-40	win-acct; win-reg q=lsa	root	-	-	-	-	-
+h-12/1	c1	configured	state	yes	-	fact-condition	accounts-keys.last_change_day [kind=password-age] present	h-12.c1	B-39	win-acct	root	-	-	-	-	-
+h-12/1	c2	configured	state	yes	-	fact-condition	accounts-keys.mtime [kind=key-file] present	h-12.c2	B-41	win-sshkey	root	-	-	-	-	-
+h-13/1	e1	effective	state	yes	-	assessor-read	-	h-13.e1	B-27	win-fw q=state; win-fw q=rules	root	-	-	-	-	-

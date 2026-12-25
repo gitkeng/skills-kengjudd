@@ -1,0 +1,5 @@
+# Shipped patterns for the Windows kit: a pattern is matched against a whole line, printed as name=value parted by two blanks.
+# {p} is the parameter, taken literally, in any letter case. fixture must match with the same parameter; other must not.
+pattern	takes	values	reads	regex	fixture	other	source
+names-path	path	-	every line of a step, as name=value	(?i).*(?<![\w.$-]){p}(?![\w.$-]).*	name=x  line="{p}" -k run	name=x  line=x{p} -k run	JUDGEMENT
+names-word	name	-	every line of a step, as name=value	(?i).*(?<![\w.$-]){p}(?![\w.$-]).*	name=x  line="{p}" -k run	name=x  line=x{p} -k run	JUDGEMENT

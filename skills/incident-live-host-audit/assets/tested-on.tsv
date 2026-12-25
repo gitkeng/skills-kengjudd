@@ -1,0 +1,25 @@
+# Tested combinations of the kit, shipped outside the hashed kit. A row counts for one kit hash and one exact OS release (the ids of
+# the host's own release file, such as "ubuntu 24.04"). It lifts the label DRAFT only where real_kernel is yes: no container, the
+# host's own init, a disk root. That word is derived from the bundle by receive.py and never typed. The other columns are
+# recorded: language_mode with the script policy, ui_language with the regional format and the calendar, security_product with
+# its mode; "-" where a column says nothing on that system. stage_kind, seconds, starts and output_kib are what was measured.
+kit_sha256	os_release	real_kernel	shell	language_mode	ui_language	security_product	role	session_kind	stage_kind	seconds	starts	output_kib	date	evidence
+9bce57687fa9f384b8ac4af343db3984774b48e85f42042e828dab2187fc11ea	rocky 9.9	yes	bash 5.1.8(1)-release	-	-	-	none	sudo	probe	4	128	11789	2026-12-24	manifest 9bbb38f205a697a6, arm64 virtual machine
+9bce57687fa9f384b8ac4af343db3984774b48e85f42042e828dab2187fc11ea	rocky 9.9	yes	bash 5.1.8(1)-release	-	-	-	none	sudo	quick	4	120	2428	2026-12-24	manifest f5eb9db0262cc655, arm64 virtual machine
+9bce57687fa9f384b8ac4af343db3984774b48e85f42042e828dab2187fc11ea	rocky 9.9	yes	bash 5.1.8(1)-release	-	-	-	web-server	sudo	probe	2	128	11913	2026-12-24	manifest 53641890a8cb1550, arm64 virtual machine
+9bce57687fa9f384b8ac4af343db3984774b48e85f42042e828dab2187fc11ea	rocky 9.9	yes	bash 5.1.8(1)-release	-	-	-	web-server	sudo	full	4	168	4063	2026-12-24	manifest d7d7f9770ba81eee, arm64 virtual machine
+9bce57687fa9f384b8ac4af343db3984774b48e85f42042e828dab2187fc11ea	ubuntu 24.04	yes	bash 5.2.21(1)-release	-	-	-	none	sudo	probe	4	133	13058	2026-12-24	manifest d83b69c73d6d177d, arm64 virtual machine
+9bce57687fa9f384b8ac4af343db3984774b48e85f42042e828dab2187fc11ea	ubuntu 24.04	yes	bash 5.2.21(1)-release	-	-	-	none	sudo	quick	4	113	3214	2026-12-24	manifest b99f6a3ebddec59b, arm64 virtual machine
+9bce57687fa9f384b8ac4af343db3984774b48e85f42042e828dab2187fc11ea	ubuntu 24.04	yes	bash 5.2.21(1)-release	-	-	-	web-server	sudo	probe	3	133	13189	2026-12-24	manifest 330f8c14275d4e00, arm64 virtual machine
+9bce57687fa9f384b8ac4af343db3984774b48e85f42042e828dab2187fc11ea	ubuntu 24.04	yes	bash 5.2.21(1)-release	-	-	-	web-server	sudo	full	5	164	4829	2026-12-24	manifest f7e33fa24f6461cd, arm64 virtual machine
+9bce57687fa9f384b8ac4af343db3984774b48e85f42042e828dab2187fc11ea	debian 12.15	yes	bash 5.2.15(1)-release	-	-	-	none	sudo	probe	3	127	4713	2026-12-24	manifest 4917b1375a0f2ca7, arm64 virtual machine
+9bce57687fa9f384b8ac4af343db3984774b48e85f42042e828dab2187fc11ea	debian 12.15	yes	bash 5.2.15(1)-release	-	-	-	none	sudo	quick	3	117	2618	2026-12-24	manifest 31ed3bd07edab7ed, arm64 virtual machine
+9bce57687fa9f384b8ac4af343db3984774b48e85f42042e828dab2187fc11ea	debian 12.15	yes	bash 5.2.15(1)-release	-	-	-	web-server	sudo	probe	2	127	5452	2026-12-24	manifest abf5cc56b82ab438, arm64 virtual machine
+9bce57687fa9f384b8ac4af343db3984774b48e85f42042e828dab2187fc11ea	debian 12.15	yes	bash 5.2.15(1)-release	-	-	-	web-server	sudo	full	4	163	4198	2026-12-24	manifest 893b188a66acf5a5, arm64 virtual machine
+9bce57687fa9f384b8ac4af343db3984774b48e85f42042e828dab2187fc11ea	rhel 5.11	yes	bash 3.2.25(1)-release	-	-	none	none	sudo	probe	16	123	5514	2026-12-24	manifest a48cbc687e73ccb2, x86_64 virtual machine
+98a0e648ba07f07818947c8da29098da886147fac1b0774e1b95920646b088de	windows-client 10.0.26300	yes	powershell 5.1.26100.9549	FullLanguage	-	-	none	elevated	probe	32	10	58926	2026-12-25	manifest adf1185a313a4106, arm64 virtual machine
+98a0e648ba07f07818947c8da29098da886147fac1b0774e1b95920646b088de	windows-client 10.0.26300	yes	powershell 5.1.26100.9549	FullLanguage	-	-	none	elevated	quick	9	1	874	2026-12-25	manifest 7b434796bcaf5093, arm64 virtual machine
+98a0e648ba07f07818947c8da29098da886147fac1b0774e1b95920646b088de	windows-client 10.0.26300	yes	powershell 5.1.26100.9549	FullLanguage	-	-	web-server	elevated	probe	31	10	60068	2026-12-25	manifest e6ee22799ec542fc, arm64 virtual machine
+98a0e648ba07f07818947c8da29098da886147fac1b0774e1b95920646b088de	windows-client 10.0.26300	yes	powershell 5.1.26100.9549	FullLanguage	-	-	web-server	elevated	full	22	1	3633	2026-12-25	manifest 9ec1faf70d9af4ff, arm64 virtual machine
+98a0e648ba07f07818947c8da29098da886147fac1b0774e1b95920646b088de	windows-server 10.0.20348	yes	powershell 5.1.20348.2031	FullLanguage	-	other	web-server	elevated	probe	103	10	99493	2026-12-25	manifest 5a3f68c4ff6317d0, x86_64 virtual machine
+98a0e648ba07f07818947c8da29098da886147fac1b0774e1b95920646b088de	windows-server 10.0.20348	yes	powershell 5.1.20348.2031	FullLanguage	-	other	web-server	elevated	full	82	1	2456	2026-12-25	manifest 6469ad7f26d754e8, x86_64 virtual machine

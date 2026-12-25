@@ -1,0 +1,12 @@
+key	text
+receive.expect.title	Type this block in your own message, with the values the operator reported to you. Do not take a value from the returned files.
+receive.expect.hash	hash: the 64 digits of the last MANIFEST line. If they cannot be carried: "hash16 <first 16> <last 16> <size in bytes>". Not reported: "hash none".
+receive.expect.clock	clock: what a trusted clock showed when the first HOSTCLOCK line appeared, in UTC, such as 2026-12-31T09:15:00Z. Not noted: "clock none".
+receive.expect.route	route: photo, read-out, written-note or same-as-bundle. by: the name of the person who reported.
+receive.expect.channel	channel: how the bundle travelled - ssh-copy, remote-session-copy, file-share, removable-media or encrypted-container - and encrypts yes or no. It did not travel: "channel none".
+open.title	Open one raw file: {id}   audit {audit}   host {host}
+open.file	File {id}, data class {cls}, SHA-256 {sha}
+open.lines	Lines {first} to {last}
+open.because	Why the masked rendering is not enough: {why}
+open.effect	The agent then sees these lines without masking. Passwords, keys and personal data in them go to the AI service and stay in the session transcript.
+open.c15	The agent may open file {id}, lines {first} to {last}, unmasked, once.

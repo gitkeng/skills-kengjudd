@@ -1,0 +1,56 @@
+# Lines the runner prints that a person must recognise. The one table behind the step card and the runner's text:
+# a test holds the fixed words of every form against the runner file and against the reader of a bundle. Never translated.
+# start: what the card names the line by. form: the line; <...> is a value, | parts alternatives. must: words that have to
+# stand in it on a healthy start. report: the value the operator sends back.
+key	kind	start	form	must	report
+hostname	gate	GATE hostname	GATE hostname host=<name> ticket=<name> match=<yes|no>	match=yes	-
+running-as	gate	GATE RUNNING AS	GATE RUNNING AS uid=<n> euid=<n> gid=<n> caps=<full|partial> nnp=<n|unknown> seccomp=<n|unknown> context=<text> ns-vs-pid1=<same|other|unknown> pidns=<initial|other|unknown> userns=<initial|other|unknown> hints=<words>	uid=0 caps=full pidns=initial userns=initial	hints=
+audit	gate	GATE audit	GATE audit halt=<yes|no|unknown> halting=<list> actions=<list> space_left=<value> admin_space_left=<value> -f=<0|1|2|unset> -e=<0|1|2|unset> exec rule: <yes|no> audit=<value> log-fs=<pending|same|other|none> source=<files|kernel>	-	log-fs=
+core	gate	GATE core	GATE core pattern=<text>	-	pattern=
+sessions	gate	GATE sessions	GATE sessions total=<n> other=<n|unknown> waiting=<n>	other=0	waiting=
+preload	gate	GATE preload	GATE preload entries=<n> declared=<n> undeclared=<n> mapped-outside=<n> deleted=<n>	undeclared=0 mapped-outside=0 deleted=0	entries=
+loader-vars	gate	GATE loader-vars	GATE loader-vars <none|names>	none	-
+logind	gate	GATE logind	GATE logind kill-user-processes=<yes|no|unknown>	-	kill-user-processes=
+load	gate	GATE load	GATE load cpus=<n> load1=<n.nn> load-pct=<n> mem-avail-kib=<n> mem-total-kib=<n> over=<none|load|mem|both>	-	over=
+load-not-measured	gate	GATE load	GATE load not-measured	-	not-measured
+workdir	gate	GATE workdir	GATE workdir owner=<n> mode=<octal> parents=<root-only|other> mount=<path> type=<type> noexec=<yes|no>	owner=0 mode=700 parents=root-only noexec=no	-
+kit	gate	GATE kit	GATE kit bytes=not-checked algorithm=<sha1|md5|none>	-	algorithm=
+timer	gate	GATE timer	GATE timer form=<fifo|sleep>	-	form=
+clock	gate	GATE clock	GATE clock bracket=<inside|outside> host=<time> uptime=<n>	bracket=inside	bracket=
+hostclock	run	HOSTCLOCK	HOSTCLOCK utc=<time> local=<time> zone=<name> offset=<+hhmm> uptime=<n.nn>	-	-
+end-by	run	END BY:	END BY: <host time> + <n> s	-	-
+wait-load	run	WAIT load	WAIT load before=<step id> up to <n> s	-	-
+side-effect	run	side effect:	side effect: <step id> <+|-> <row>	-	-
+log-left-out	run	LOG LEFT OUT:	LOG LEFT OUT: log=<path> files=<n> kib=<n> cause=<over-max-log-kib|budget|load>	-	-
+skipped-load	run	skipped (load):	skipped (load): <n>	-	-
+left-running	run	LEFT RUNNING:	LEFT RUNNING: <pid> <step id>	-	-
+incomplete	run	INCOMPLETE:	INCOMPLETE: no MANIFEST0.<algorithm>	-	-
+withheld	run	WITHHELD:	WITHHELD: step=<step id> file=<path> bytes=<n> withheld=<yes|no>	-	-
+manifest0	run	MANIFEST0	MANIFEST0 <algorithm>=<hex digits> bytes=<n>	-	-
+manifest	run	MANIFEST	MANIFEST <algorithm>=<hex digits> bytes=<n>	-	-
+f-environment	failed	FAILED: environment	FAILED: environment name=<name>	-	-
+f-hostname	failed	FAILED: hostname	FAILED: hostname host=<name> ticket=<name>	-	-
+f-preload	failed	FAILED: preload	FAILED: preload undeclared=<path>	-	-
+f-preload-hash	failed	FAILED: preload	FAILED: preload hash path=<path>	-	-
+f-audit	failed	FAILED: audit	FAILED: audit declared=<value> found=<value>	-	-
+f-audit-place	failed	FAILED: audit	FAILED: audit log-fs=same action=<setting>:<word>	-	-
+f-second-runner	failed	FAILED: second runner	FAILED: second runner pid=<n>	-	-
+f-host-busy	failed	FAILED: host-busy	FAILED: host-busy load1=<n.nn> load-pct=<n> mem-avail-kib=<n> mem-total-kib=<n>	-	-
+f-noexec	failed	FAILED: workdir noexec	FAILED: workdir noexec	-	-
+f-workdir	failed	FAILED: workdir	FAILED: workdir parent=<path> owner=<n> mode=<octal>	-	-
+f-workdir-outside	failed	FAILED: workdir	FAILED: workdir runner outside	-	-
+f-ticket	failed	FAILED: ticket	FAILED: ticket <rule id> line=<n>	-	-
+f-ticket-hash	failed	FAILED: ticket	FAILED: ticket hash file=<path>	-	-
+f-ticket-grant	failed	FAILED: ticket	FAILED: ticket grant=C5	-	-
+f-ticket-bracket	failed	FAILED: ticket	FAILED: ticket bracket=outside host=<time> built=<time> not-after=<time>	-	-
+f-spec	failed	FAILED: spec	FAILED: spec <rule id> line=<n>	-	-
+f-package-folder	failed	FAILED: package folder	FAILED: package folder entry=<name>	-	-
+f-space-type	failed	FAILED: space	FAILED: space type=<type>	-	-
+f-space-free	failed	FAILED: space	FAILED: space free-kib=<n> need-kib=<n>	-	-
+f-space-inodes	failed	FAILED: space	FAILED: space free-inodes=<n> need-inodes=<n>	-	-
+f-out-exists	failed	FAILED: out exists	FAILED: out exists	-	-
+f-pack-child	failed	FAILED: pack child	FAILED: pack child pid=<n> step=<step id> wait=<n> s	-	-
+f-pack-done	failed	FAILED: pack done	FAILED: pack done	-	-
+f-pack-running	failed	FAILED: pack running	FAILED: pack running	-	-
+f-pack-step	failed	FAILED: pack step	FAILED: pack step=<step id>	-	-
+f-ended	failed	FAILED: ended	FAILED: ended step=<step id>	-	-
