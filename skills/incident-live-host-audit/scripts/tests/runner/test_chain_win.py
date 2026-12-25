@@ -3,7 +3,8 @@
 
 NAME is a Parallels virtual machine made for this test, FOLDER a folder of this computer that the machine sees as
 \\\\Mac\\<name of the folder>, or as \\\\Mac\\$LHA_WIN_SHARE_NAME. Brief, plan, freeze, package, the typed lines of the step card, the reported hash, ingest,
-facts, coverage and the results; a probe, a baseline (LHA_BASELINE, quick or full) and a gap package. The lines are
+facts, coverage and the results; a probe, a baseline (LHA_BASELINE, quick or full) and a gap package; or, with LHA_FIX=yes,
+a probe and a probe from a corrected copy of the kit. The lines are
 run as SYSTEM, one PowerShell for each. The test makes and removes C:\\lha and C:\\Users\\lha-op: use no other machine.
 """
 import base64
@@ -68,6 +69,42 @@ class ChainWindows(WithVulnerability):
         if os.environ.get("LHA_KEEP"):
             shutil.copytree(self.dir, os.environ["LHA_KEEP"])
 
+    def test_fix(self):
+        """A corrected copy of the kit, from its reason to a probe with it: LHA_FIX=yes. The failed line is made up; a plain machine gives none."""
+        clean = "Remove-Item -Recurse -Force -ErrorAction SilentlyContinue C:\\lha, %s" % HOME
+        powershell(clean)
+        self.addCleanup(powershell, clean)
+        self.start(os_family="windows", expect_hostname=powershell("[Net.Dns]::GetHostName()")[1].strip(), role_list=ROLE, privilege_path="elevated", host_os="Windows test machine")
+        self.freeze(self.inputs())
+        probe = self.visit("probe")
+        self.closed(probe, baseline=True)
+        ws = self.ws()
+        ws.record_answer("failed-line:" + probe, "FAILED: made up by the test", "Dara Example")
+        ws.save()
+        self.run_script("kitfix.py", "open", "--workspace", self.dir, "--failed", probe)
+        path = os.path.join(self.dir, "kitfix", "1", "kit", "lha-collect.ps1")
+        with open(path, "rb") as fh:
+            data = fh.read()
+        old = b"type = $d.DriveType;"
+        self.assertEqual(data.count(old), 1)
+        with open(path, "wb") as fh:
+            fh.write(data.replace(old, b"type = [string]$d.DriveType; fixed = 1 + 1;"))
+        print(self.run_script("kitfix.py", "diff", "--workspace", self.dir, "1", "--source", "tool-manual"))
+        fixed = self.visit("probe", "--kit-fix", "1")
+        self.assertEqual(self.load()["packages"][fixed]["kit_fix"], 1)
+        self.run_script("plan.py", "coverage", "--workspace", self.dir)
+        self.run_script("verdict.py", "set", "--workspace", self.dir)
+        self.assertIn(b"modified-collector", self.all_of("40_verdicts"))
+        self.assertRegex(self.all_of("11_restricted") + self.all_of("10_bundles"), rb'"fixed":\s*"?2')     # the corrected line ran on the machine
+
+    def all_of(self, folder):
+        out = b""
+        for base, _dirs, files in os.walk(os.path.join(self.dir, folder)):
+            for name in files:
+                with open(os.path.join(base, name), "rb") as fh:
+                    out += fh.read()
+        return out
+
     def closed(self, ident, baseline=False):
         self.audit("close-visit", "--package", ident, "--moved-off", "yes", "--kit-removed", "yes", "--account-rotated", "yes", "--by", "Dara Example")
         ws = self.ws()
@@ -76,8 +113,8 @@ class ChainWindows(WithVulnerability):
             ws.record_answer("baseline-kind", BASELINE, "Dara Example")
         ws.save()
 
-    def visit(self, kind):
-        sheet = self.sheet(self.run_script("package.py", "plan", "--workspace", self.dir, kind))
+    def visit(self, kind, *more):
+        sheet = self.sheet(self.run_script("package.py", "plan", "--workspace", self.dir, kind, *more))
         ident = re.search(r"build-(p-[0-9a-f]{16})", sheet).group(1)
         self.run_script("package.py", "build", "--workspace", self.dir, ident, stdin=block_of(sheet))
         folder = os.path.join(self.dir, "02_packages", ident)
@@ -99,7 +136,7 @@ class ChainWindows(WithVulnerability):
         shutil.copytree(os.path.join(folder, "package"), shared)
         enter("Copy-Item -Recurse \\\\Mac\\%s\\p\\* %s\\lha-in" % (NAME, HOME))
         lines = typed(3)
-        if kind != "probe":                                     # the work folder is there from the first visit
+        if kind != "probe" or more:                             # the work folder is there from the first visit
             self.assertEqual(enter(lines[0]).strip(), "True")
             lines = lines[4:]
         for ln in lines:
@@ -143,4 +180,4 @@ class ChainWindows(WithVulnerability):
 if __name__ == "__main__":
     if not VM or not os.path.isdir(SHARE):
         sys.exit("LHA_WIN and LHA_WIN_SHARE name the machine and the shared folder")
-    unittest.main(argv=[sys.argv[0], "ChainWindows.test_chain"])
+    unittest.main(argv=[sys.argv[0], "ChainWindows.test_fix" if os.environ.get("LHA_FIX") else "ChainWindows.test_chain"])

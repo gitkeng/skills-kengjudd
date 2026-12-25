@@ -7,6 +7,16 @@ Per-skill versions live in each skill's `SKILL.md` under `metadata.version`.
 When a skill changes, bump both the skill's `metadata.version` and this repo's `VERSION`,
 and record the change here under the skill's name.
 
+## [0.22.0] - 2026-12-25
+
+### incident-live-host-audit (1.1.0)
+
+- **Field fix for the Windows kit.** When a step fails on a Windows host, the agent can correct
+  a copy of the collector for that audit, as on Linux: `kitfix.py open`, `diff`, then
+  `package.py plan --kit-fix N`. A fix changes only the inside of a step and the time limits, in a
+  few forms that touch nothing on the host; the person sees the whole change before it runs.
+- The Windows kit itself is unchanged: same published hash.
+
 ## [0.21.0] - 2026-12-25
 
 ### incident-live-host-audit (new, 1.0.0)

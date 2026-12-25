@@ -86,6 +86,23 @@ draft record on containers then found, in this order:
   counts as partial, whatever its status word says.
 - Porting finds faults of the first system: comparing `tcp` with `tcp6` had made a port that is open on IPv6 alone "closed".
 
+## Letting an agent correct a script in the field
+
+- Users in the field cannot update an installed skill, so the correction is a copy that lives in one audit, never a
+  change of the release: the published hash and the machines it was tested on stay valid.
+- In a rich shell a list of words does not hold, neither of bad ones nor of the ones the release uses. The first gate
+  compared words, passed its own 60 refusals, and an independent reviewer went around it in twelve ways: a comment that
+  starts behind a quote, `./cmd.exe`, `ForEach-Object('Delete')`, a name put together from two texts.
+- What held: walk the changed text beside the release, word by word. A word is the release's in its place or part of a
+  few forms that are read by a small grammar; what fits no form is refused. That costs some honest changes.
+- A comment can be code: `#Requires` loads a module before the first line runs. And a harmless report cell can print
+  what the release keeps back on purpose, such as a stored password.
+- A line can be a guard without looking like one: a filter that asks whether a service runs stands before the question
+  that would start it.
+- Test that a refusal is for the line and not for its place: the first cases were refused because nothing could be
+  added where they stood.
+- The release must pass its own check, and a list of forbidden lines must fail it, each for the reason meant.
+
 ## Rules to take away
 
 - Write the end-to-end chain before the second feature, on real images, and keep it in the repository.

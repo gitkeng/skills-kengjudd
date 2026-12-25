@@ -120,7 +120,7 @@ What comes back is a hand-typed bundle; every result that rests on it carries
 
 ## Field fixes
 
-Linux kit only. The kit is wrong on this host: a tool prints another form, an option is unknown, a step fails.
+The kit is wrong on this host: a tool prints another form, an option is unknown, a step fails.
 
 1. Tell the user first. A failed step on a suspected host may be interference.
 2. `kitfix.py open --workspace DIR --step b-...:STEP` (or `--failed PACKAGE`, `--item T-NNN`)
@@ -131,6 +131,27 @@ Linux kit only. The kit is wrong on this host: a tool prints another form, an op
 4. `lint_kit.py` rules run inside `kitfix.py diff --workspace DIR N --source tool-manual`.
    The sheet holds the whole difference. Show it word for word.
 5. `package.py plan ... --kit-fix N`: the first package of a fix needs C7 with a line `FIX`.
+
+On Windows the two files are `lha-collect.ps1` and `templates.tsv`, and a fix may change less.
+The check walks the changed step beside the release, word by word. It takes only these forms,
+inside a step (`function win-...`); write the correction in one of them:
+
+- another plain text after `-match`, `-notmatch`, `-replace`, `-split`, or after `-Filter` outside
+  of a condition and never in a `catch`; `-ErrorAction` of a `Get-...` command;
+  `-OperationTimeoutSec` of `Get-CimInstance`; a smaller limit of `Walk` or `EventRows`;
+- another value of a cell of `Row @{ ... }`, or one more cell;
+- `| Where-Object { ... }`, `| Sort-Object Name`, `| Select-Object -First N` before the `)` of a
+  list that a `Get-...` command or `Walk` gives;
+- statements of its own with **new** variable names: an assignment, `Row`, `Write-Error`, `if`,
+  `foreach`, `try`/`catch`, `continue`, `return`. Their values come from variables, texts, numbers
+  and from a few harmless classes by `Get-CimInstance`; of a variable the step
+  has, only what the step reports already. No comments;
+- `try { ... } catch { ... }` or `if (...) { ... }` around statements that check no path;
+- in the table only `deadline`, up to 300 seconds; no new row.
+
+A new path, registry key, command or method is refused, and so is every change of what is checked
+before something is opened. That is corrected by a release: tell the owner of this skill, and use
+the hand-typed list meanwhile. Do not look for another way to write a refused line.
 
 A fix has one sheet; another change is a new fix. Results from it carry
 `modified-collector`. It exists only in this workspace: `kitfix.py export` writes what the

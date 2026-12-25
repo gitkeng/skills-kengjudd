@@ -57,7 +57,8 @@ def card_front(say, p: dict) -> list:
     def step(name, do, see, send, go):
         out.extend(_step(say, n[name], do, see, send, go))
 
-    put(say("card.id", kit=say("card.kit", version=p["kit"]["version"]) + (" (DRAFT)" if p["kit"]["draft"] else ""), host=p["host"], stage=p["stage"],
+    put(say("card.id", kit="modified kit: DRAFT (field fix %d), made from release %s" % (p["fix"]["n"], p["kit"]["version"]) if p.get("fix")
+            else say("card.kit", version=p["kit"]["version"]) + (" (DRAFT)" if p["kit"]["draft"] else ""), host=p["host"], stage=p["stage"],
             kind=p["kind"], package=p["package"]))
     put(say("card.until", **clock(i["not_after"])))
     put(say("card.route"))

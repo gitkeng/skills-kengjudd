@@ -790,7 +790,7 @@ def kit_with(folder: str = ""):
     release = kit.load()
     if not folder:
         return release
-    return kit.Kit(release.path, dict(release.data, **{"templates.tsv": core.read_bytes(os.path.join(folder, "templates.tsv"))}))
+    return type(release)(release.path, dict(release.data, **{"templates.tsv": core.read_bytes(os.path.join(folder, "templates.tsv"))}))
 
 
 def step_records(ws) -> list:

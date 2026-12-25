@@ -13,7 +13,13 @@ import view
 
 from . import core, kit
 
-FILES = (kit.RUNNER_FILE, "templates.tsv")
+
+
+def files() -> tuple:
+    """The two files a fix may change: the runner and the table of its steps."""
+    return (kit.WIN_RUNNER_FILE if core.OS == "windows" else kit.RUNNER_FILE, "templates.tsv")
+
+
 BESIDE = ("kit", "SHA256SUMS", "fix.diff", "fix.sheet.txt", "export")
 
 
@@ -30,12 +36,12 @@ def record(ws, n) -> dict:
 def two_files(ws, n) -> dict:
     """{name: bytes} of the runner and the table of fix n; each is opened once and never through a link."""
     folder = ws.at("kitfix", str(n))
-    for where, allowed in ((folder, BESIDE), (os.path.join(folder, "kit"), FILES)):
+    for where, allowed in ((folder, BESIDE), (os.path.join(folder, "kit"), files())):
         for name in sorted(os.listdir(where)):
             if name not in allowed:
                 raise core.Refused("something stands under kitfix/%s that no script writes: %s" % (n, core.escape(name[:60])))
     out = {}
-    for name in FILES:
+    for name in files():
         path = os.path.join(folder, "kit", name)
         if not os.path.lexists(path) or not stat.S_ISREG(os.lstat(path).st_mode):
             raise core.Refused("kitfix/%s/kit/%s is missing or no regular file" % (n, name))
@@ -44,11 +50,11 @@ def two_files(ws, n) -> dict:
     return out
 
 
-def merged(release, files: dict):
+def merged(release, changed: dict):
     """The kit with the two files laid over it and a list of its own."""
-    data = {k: v for k, v in dict(release.data, **files).items() if k != kit.LIST_FILE}
-    data[kit.LIST_FILE] = kit.Kit("", data).sums()
-    return kit.Kit(release.path, data)
+    data = {k: v for k, v in dict(release.data, **changed).items() if k != kit.LIST_FILE}
+    data[kit.LIST_FILE] = type(release)("", data).sums()
+    return type(release)(release.path, data)
 
 
 def load(ws, n):
