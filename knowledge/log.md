@@ -1,5 +1,10 @@
 # Knowledge Base Log
 
+## 2026-12-25
+
+- **`incident-live-host-audit` 1.1.0** (repo v0.22.0): field fix for the Windows kit. How a script in a rich shell
+  is held to small changes is in [host-run collectors](skill-authoring/host-run-collectors.md).
+
 ## 2026-12-23
 
 - **`incident-live-host-audit` collects from Windows hosts** (2026-12-24): what a second system taught is in
