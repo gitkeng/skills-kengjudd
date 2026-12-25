@@ -442,7 +442,7 @@ The script refuses a missing file, a symlink, a file outside `05_report/`, one
 under 200 bytes or with fewer than 5 non-blank lines, a copy of another
 file, and a file already used by another stage (`triage.md` belongs
 to Identify; `record.md` says where the results were recorded and lists the
-final report files). The gate checks the files again. When there is nothing to link to or no finding to derive a check from,
+final report files). The gate checks the files again. When there is nothing to link to or no finding that gives a fact to look for,
 the file says so and what was compared; it is not left out. If the project has
 a knowledge base or a machine register, follow its format and its maintenance
 rules, and show the user the drafts before changing an existing record.
