@@ -26,7 +26,7 @@ import io                # noqa: E402
 import re                # noqa: E402
 
 import lint_kit          # noqa: E402
-from lha import core, fixes, kit, reading, sheets                # noqa: E402
+from lha import core, fixes, kit, reading, sheets, winfix        # noqa: E402
 from lha.catalogue import Catalogue                              # noqa: E402
 
 CELLS = ("pattern", "deadline", "exit_ok", "err_ok")       # what a fix may change in a row the release has
@@ -70,13 +70,11 @@ def ceiling(ws) -> None:
 
 
 def cmd_open(ws, args, ids) -> None:
-    if core.OS == "windows":
-        raise core.Refused("a field fix is made for the Linux kit only; on Windows use the hand-typed list, and tell the owner of this skill what failed")
     ceiling(ws)
     grounds = grounds_of(ws, args)
     release = kit.load()
     release.check_files()
-    files, chain = {n: release.data[n] for n in fixes.FILES}, []
+    files, chain = {n: release.data[n] for n in fixes.files()}, []
     if args.parent:
         parent = fixes.record(ws, args.parent)
         fixes.load(ws, args.parent)
@@ -91,7 +89,7 @@ def cmd_open(ws, args, ids) -> None:
     ws.save()
     ids.append(n)
     print("field fix %d opened: %s\nedit only these two files, then run kitfix.py diff %d:" % (n, "; ".join(core.escape(g) for g in grounds), n))
-    print("\n".join(os.path.join(folder, x) for x in fixes.FILES))
+    print("\n".join(os.path.join(folder, x) for x in fixes.files()))
 
 
 # ------------------------------------------------------------ the runner
@@ -113,6 +111,8 @@ def changed_lines(old: list, new: list) -> tuple:
 
 def runner_change(old: bytes, new: bytes) -> dict:
     """What changed in the runner, region by region; a change of a fixed one is refused."""
+    if core.OS == "windows":
+        return winfix.runner_change(old, new)
     a, b = fixes.regions(old), fixes.regions(new)
     if [(n, k) for n, k, _l in a] != [(n, k) for n, k, _l in b]:
         raise core.Refused("a mark of a region was changed, moved, added or dropped")
@@ -166,6 +166,8 @@ def table_change(old: bytes, new: bytes) -> tuple:
     head2, cols2, b = table_of(new)
     if cols != cols2 or head != head2:
         raise core.Refused("the heading of the table is not the release's")
+    if core.OS == "windows":
+        return {"cells": winfix.table_change(cols, a, b, MOST_SECONDS), "rows": [], "programs": [], "failure": []}, new
     have, out = {r["id"]: r for r in a}, {"cells": [], "rows": [], "programs": [], "failure": []}
     if [r["id"] for r in b[:len(a)]] != [r["id"] for r in a]:
         raise core.Refused("the rows of the release stay where they are, in their order; a new row goes behind them")
@@ -227,7 +229,7 @@ def seen_in_bundles(ws, new_words: set, text: bytes) -> list:
         for f in reading.record_of(ws, p["returned"]["bundle"])["files"]:
             data = core.read_bytes(ws.at(f["place"], f["path"]), 1 << 30)
             out |= {"%s in %s" % (w.decode(), f["id"]) for w in words if w in data}
-            out |= {"%s in %s" % (t.decode("latin-1")[:120], f["id"]) for t in set(re.findall(rb"/[^\s\"'\x00-\x1f]{3,200}", data)) if t in text}
+            out |= {"%s in %s" % (t.decode("latin-1")[:120], f["id"]) for t in set(re.findall(rb"[A-Za-z]:\\\\[^\"\x00-\x1f]{3,200}" if core.OS == "windows" else rb"/[^\s\"'\x00-\x1f]{3,200}", data)) if t.replace(b"\\\\", b"\\") in text or t in text}
     return sorted(out)
 
 
@@ -241,7 +243,8 @@ def cmd_diff(ws, args, ids) -> None:
         raise core.Refused("--source names where the change comes from: tool-manual, annex, or host-error-text:VIEW-ID; from the host's text only the name of an option is taken")
     release.check_files()
     files = fixes.two_files(ws, args.n)
-    run = runner_change(release.data[kit.RUNNER_FILE], files[kit.RUNNER_FILE])
+    name = fixes.files()[0]
+    run = runner_change(release.data[name], files[name])
     tab, table = table_change(release.data["templates.tsv"], files["templates.tsv"])
     if not run["regions"] and not tab["cells"] and not tab["rows"]:
         raise core.Refused("nothing was changed")
@@ -252,10 +255,10 @@ def cmd_diff(ws, args, ids) -> None:
     if table != files["templates.tsv"]:                       # the guarded values of an added row are written, whatever stood there
         core.write_file(ws.at("kitfix", str(args.n), "kit", "templates.tsv"), table)
         files["templates.tsv"] = table
-    text = files[kit.RUNNER_FILE].decode("latin-1")
+    text = files[name].decode("latin-1")
     with open(os.path.join(core.ASSETS, "catalogues", "screen.tsv"), encoding="utf-8") as fh:
         must = [r["form"].split("<")[0].strip() for r in csv.DictReader((ln for ln in fh if not ln.startswith("#")), delimiter="\t", quoting=csv.QUOTE_NONE)]
-    was = release.data[kit.RUNNER_FILE].decode("latin-1")
+    was = release.data[name].decode("latin-1")
     gone = [m for m in must if m and m in was and m not in text]
     if gone:
         raise core.Refused("the runner no longer holds a line that the step card tells the operator to look for: %s" % core.escape(gone[0]))
@@ -264,7 +267,7 @@ def cmd_diff(ws, args, ids) -> None:
     if found:
         raise core.Refused("the kit check has %d finding(s), first %s %s: %s" % (len(found), found[0].rule, core.escape(found[0].place), core.escape(found[0].text)))
     diff = "".join("".join(difflib.unified_diff(release.data[n].decode("latin-1").splitlines(True), files[n].decode("latin-1").splitlines(True), "release/" + n, "fix-%s/%s" % (args.n, n)))
-                   for n in fixes.FILES)
+                   for n in fixes.files())
     old_words = {w for ln in was.split("\n") for w in words_of(ln)}
     tokens = collections.Counter(w for ln in run["added"] for w in set(words_of(ln)) if w and w not in SHELL_WORDS)
     cell_words = {w for _i, _c, _o, v in tab["cells"] for w in words_of(v)} | {w for r in tab["rows"] for w in words_of(r["pattern"])}
@@ -282,7 +285,7 @@ def cmd_diff(ws, args, ids) -> None:
         lines += ["  %s %s:" % (ident, cell), "    - " + was_cell, "    + " + now_cell]
     for r in tab["rows"]:
         lines += ["  + %s" % r["id"]] + ["    %s: %s" % (c, v) for c, v in r.items() if v not in ("-", "")]
-    lines += ["  " + say("fx.program", name=x) for x in tab["programs"]] + ["", say("fx.failure")] + ["  %s: %s" % x for x in tab["failure"]] + [say("fx.effects"), ""]
+    lines += ["  " + say("fx.program", name=x) for x in tab["programs"]] + ["", say("fx.failure")] + ["  %s: %s" % x for x in tab["failure"] + run.get("quiet", [])] + [say("fx.effects"), ""]
     rows, count = lint_kit.sizes(made)
     lines += ["@seen", say("fx.lint", rows=rows, lines=count), say("fx.hash", hash=made.hash), "", say("fx.diff")] + diff.split("\n")
     core.write_file(ws.at("kitfix", str(args.n), "SHA256SUMS"), made.data[kit.LIST_FILE], read_only=True)

@@ -21,7 +21,7 @@ except ImportError:              # no advisory locks here; save() still notices 
 
 import view                      # the escaping routine and the two exceptions live there
 
-SKILL_VERSION = "1.0.0"
+SKILL_VERSION = "1.1.0"
 AUDIT_FORMAT = "lha-audit/1"
 SCRIPTS = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
 SKILL_ROOT = os.path.dirname(SCRIPTS)

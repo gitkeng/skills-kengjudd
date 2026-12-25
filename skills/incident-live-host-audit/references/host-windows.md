@@ -48,7 +48,8 @@ the script or cuts the host off: stop, report it, switch nothing off.
 ## What differs from the Linux kit
 
 - The collector packs by itself. `--withhold`, `--pack-later`, `--retrieve admin` and
-  `--retrieve stream` are refused, and there is no field fix.
+  `--retrieve stream` are refused.
+- A field fix changes only the inside of a step and the time limits (`packages.md`, Field fixes).
 - A named file or folder is read with the template `win-path`: times, owner, rights and hash,
   never the content. Give the path by reference:
   `[{"template": "win-path", "serves": "T-004", "refs": {"path": {"entry": "CH-01"}}}]`

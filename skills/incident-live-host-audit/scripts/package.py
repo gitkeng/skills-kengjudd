@@ -213,8 +213,6 @@ def refuse_state(ws, kind: str) -> None:
 
 def refuse_kit(release, fix=None) -> None:
     import lint_kit
-    if fix and core.OS == "windows":
-        raise core.Refused("a field fix is made for the Linux kit only")
     release.check_files(fix["kit_sha256"] if fix else "")
     lint_kit.require(release, bool(fix))
 
@@ -682,7 +680,7 @@ def build(ws, ident: str, block_text: str, release=None) -> dict:
         kept["packages"].append({"package": ident, "at": taken["taken_at"], "sheet_serial": taken["serial"]})
         kept["confirmed"] = kept["confirmed"] or {"at": taken["taken_at"], "package": ident}
         folder = core.make_dir(os.path.join(home, "kitfix"))
-        for name in fixes.FILES + (kit.LIST_FILE,):
+        for name in fixes.files() + (kit.LIST_FILE,):
             core.write_file(os.path.join(folder, name), release.data[name], read_only=True)
         core.write_file(os.path.join(folder, "fix.diff"), core.read_bytes(ws.at("kitfix", str(fix["n"]), "fix.diff")), read_only=True)
     ws.save()

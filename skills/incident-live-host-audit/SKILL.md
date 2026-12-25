@@ -14,7 +14,7 @@ compatibility: >-
   analyst machine: python3 3.9+; host: bash 3.2 or later, or Windows PowerShell 4.0 or
   later, run by a person; the agent runs nothing on a host
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   updated: "2026-12-25"
 ---
 
@@ -205,7 +205,7 @@ The workflow table names the file of each step. Beside them:
 
 - This release collects from Linux and Windows hosts. For another OS say so,
   build nothing and write no command by hand. The Windows kit reads less (no open
-  files, no loaded modules, no file signatures) and has no field fix.
+  files, no loaded modules, no file signatures), and a field fix changes less there.
 - An intruder with root can make every command answer falsely.
 - Scripts cannot prove that the user wrote an answer: they record what you pass
   on. A person still logs on and starts every run on the host. Without the deny rules, the fenced

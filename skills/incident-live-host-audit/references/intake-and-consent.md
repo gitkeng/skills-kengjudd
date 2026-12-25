@@ -100,8 +100,8 @@ the points in rules 3, 4 and 7 of SKILL.md are conventions that you keep.
 1. Deny the file tools reading `00_brief/`, `10_bundles/`, `11_restricted/`, `20_facts/`,
    `21_views/` and `30_offhost/` of the workspace.
 2. Deny writes in the directories of this skill and of `incident-brief`.
-3. Deny writes in the workspace except `kitfix/*/kit/lha-collect.sh` and
-   `kitfix/*/kit/templates.tsv`.
+3. Deny writes in the workspace except `kitfix/*/kit/lha-collect.sh`,
+   `kitfix/*/kit/lha-collect.ps1` and `kitfix/*/kit/templates.tsv`.
 
 One more, stronger: let the agent tool ask for approval on every `package.py build`.
 
