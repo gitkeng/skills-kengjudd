@@ -1,0 +1,24 @@
+# Kinds of artefact and the kinds of item each may become. An artefact is a typed key, never a
+# secret value. brief.py add refuses any other pair. match: the indicator types of
+# indicators.json whose value names this artefact (derive links them).
+# fold: the identifier is compared without case on Windows hosts (yes) or never (no).
+kind	item_kinds	match	fold	what_the_identifier_is
+account	account	account	yes	the account name: name, DOMAIN\name or name@domain
+credential	credential		yes	whose it is, a slash, what it is: svc-deploy/password - never the value
+ssh-key	persistence,account	string	no	the fingerprint of the public key: SHA256:...
+file	malware,persistence,misconfiguration,secret-leftover	file_path,file_name	yes	the full path
+package	vulnerability,malware		no	the package name
+vulnerability	vulnerability		no	the CVE id or the vendor's advisory id
+unit	persistence,malware,misconfiguration,exposure	service	yes	the service, unit or timer name
+job	persistence	task	yes	the scheduled job or task name, or the file that defines it
+autorun	persistence	registry_key	yes	the start-up entry: key, file or item name
+listener	exposure,malware	port	no	protocol/port: tcp/8443
+setting	misconfiguration,exposure,logging,trust		no	where it is and its name: sshd_config:PasswordAuthentication
+firewall-rule	exposure		no	the rule name or the rule itself in words
+module	persistence,malware		yes	the kernel, web-server or authentication module
+process	malware,exposure	process	yes	the program path of the process
+container	malware,vulnerability,misconfiguration		no	the container or image name
+host-trust	trust		no	who trusts whom: web-03>db-01
+backup	backup		no	the backup job or copy
+log-source	logging		no	the log or channel
+destination	exposure	ip,domain,url	yes	the outside address, domain or URL the host talked to

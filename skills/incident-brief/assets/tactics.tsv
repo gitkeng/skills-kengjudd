@@ -1,0 +1,24 @@
+# The tactics a brief works with. brief.py derive reads this table; nobody types an item.
+# kept=yes: leaves something on a server, so every host gets a sweep for it (and a fix item for a
+# known step, or a question where the tactic is not established). kept=no: listed as not covered.
+# Names follow MITRE ATT&CK as shown on 2026-12-22 (content v20.1), where TA0005 is Stealth and
+# TA0112 is Defense Impairment; the brief keeps the two as one row:
+# https://attack.mitre.org/tactics/enterprise/
+# into_host=yes: a known step of this tactic is a way into the host (the mark access_path); to: only on
+# the host the step leads to. item_kind is the kind of the sweep and the question (JUDGEMENT).
+# sweep_*, question_*: the text of the item. reason_*: why a tactic is not kept.
+tactic	kept	into_host	item_kind	name_en	name_th	sweep_en	question_en	sweep_th	question_th	reason_en	reason_th
+initial-access	yes	yes	exposure	initial access	การเข้าถึงครั้งแรก (initial access)	No other way of breaking into this host is left.	How did the intruder first get into this host?	ไม่เหลือช่องทางอื่นที่ใช้เจาะเข้าเครื่องนี้ได้	ผู้บุกรุกเข้าเครื่องนี้ครั้งแรกทางไหน		
+execution	yes	no	misconfiguration	execution	การรันคำสั่งหรือโปรแกรม (execution)	No other program or script of the intruder is left on this host.	Which commands or programs did the intruder run?	ไม่เหลือโปรแกรมหรือสคริปต์อื่นของผู้บุกรุกบนเครื่องนี้	ผู้บุกรุกรันคำสั่งหรือโปรแกรมอะไรบ้าง		
+persistence	yes	yes	persistence	persistence	การฝังตัวเพื่อกลับเข้ามาอีก (persistence)	Nothing else that was planted to come back in is left.	Did the intruder plant something to come back in, and what?	ไม่เหลือสิ่งอื่นที่ฝังไว้เพื่อกลับเข้ามาอีก	ผู้บุกรุกฝังอะไรไว้เพื่อกลับเข้ามาอีกหรือไม่		
+privilege-escalation	yes	no	misconfiguration	privilege escalation	การยกระดับสิทธิ์ (privilege escalation)	No other way to gain administrator rights is left.	Did the intruder gain administrator rights, and how?	ไม่เหลือช่องทางอื่นให้ยกระดับเป็นผู้ดูแลระบบ	ผู้บุกรุกได้สิทธิ์ผู้ดูแลระบบหรือไม่ และได้มาอย่างไร		
+defence-impairment-and-stealth	yes	no	logging	defence impairment and stealth	การปิดระบบป้องกันและการซ่อนร่องรอย (defence impairment and stealth)	No other protection or log is still switched off or altered, and nothing else is hidden.	Did the intruder switch off protection, delete logs or hide something?	ไม่มีระบบป้องกันหรือ log อื่นที่ยังถูกปิดหรือถูกแก้ และไม่มีสิ่งอื่นซ่อนอยู่	ผู้บุกรุกปิดระบบป้องกัน ลบ log หรือซ่อนอะไรไว้หรือไม่		
+credential-access	yes	no	secret-leftover	credential access	การขโมยรหัสผ่านหรือกุญแจ (credential access)	No file or tool used to steal passwords or keys is left.	Which passwords or keys did the intruder obtain?	ไม่เหลือไฟล์หรือเครื่องมือที่ใช้ขโมยรหัสผ่านหรือกุญแจ	รหัสผ่านหรือกุญแจใดที่ผู้บุกรุกได้ไป		
+lateral-movement	yes	to	trust	lateral movement	การลามไปเครื่องอื่น (lateral movement)	No other path between this host and other hosts is open to the intruder.	Did the intruder move to or from other hosts, and how?	ไม่เหลือช่องทางอื่นให้ผู้บุกรุกใช้เข้าออกระหว่างเครื่องนี้กับเครื่องอื่น	ผู้บุกรุกไปหรือมาจากเครื่องอื่นด้วยวิธีใด		
+collection	yes	no	secret-leftover	collection	การรวบรวมข้อมูลเพื่อนำออก (collection)	No other data gathered by the intruder is waiting on this host.	What data did the intruder gather?	ไม่เหลือข้อมูลที่ผู้บุกรุกรวบรวมไว้รอนำออก	ผู้บุกรุกรวบรวมข้อมูลอะไรไว้บ้าง		
+command-and-control	yes	yes	exposure	command and control	ช่องทางสั่งการจากภายนอก (command and control)	This host has no other channel back to the intruder.	Which outside address of the intruder did this host talk to?	ไม่เหลือช่องทางอื่นที่เครื่องนี้ติดต่อกลับไปหาผู้บุกรุก	เครื่องนี้ติดต่อกับปลายทางใดของผู้บุกรุก		
+exfiltration	yes	no	exposure	exfiltration	การนำข้อมูลออก (exfiltration)	No other channel that carries data out to the intruder is left.	What data was taken out, how much, to where, and does it hold personal data?	ไม่เหลือช่องทางอื่นที่ส่งข้อมูลออกไปหาผู้บุกรุก	ข้อมูลอะไรถูกนำออกไป มากเท่าไร ไปที่ใด และมีข้อมูลส่วนบุคคลหรือไม่		
+impact	yes	no	misconfiguration	impact	ความเสียหายที่ทำไว้ (impact)	No other damage is unaccounted for, such as data deleted, altered or encrypted.	What did the intruder delete, alter or make unusable?	ไม่เหลือความเสียหายอื่นที่ยังไม่ได้ระบุ เช่น ข้อมูลถูกลบ ถูกแก้ หรือถูกเข้ารหัส	ผู้บุกรุกลบ แก้ หรือทำให้อะไรใช้ไม่ได้บ้าง		
+reconnaissance	no	no		reconnaissance	การสำรวจเป้าหมาย (reconnaissance)					happens outside the server; a host audit cannot verify it	เกิดนอกเครื่อง การตรวจจากเครื่องยืนยันไม่ได้
+resource-development	no	no		resource development	การเตรียมเครื่องมือก่อนโจมตี (resource development)					happens outside the server; a host audit cannot verify it	เกิดนอกเครื่อง การตรวจจากเครื่องยืนยันไม่ได้
+discovery	no	no		discovery	การสำรวจภายใน (discovery)					leaves nothing on a server that a host audit can verify	ไม่ทิ้งร่องรอยบนเครื่องที่ตรวจยืนยันได้
