@@ -4,7 +4,8 @@ title: init-project keeps Claude Code as an import-adapter after native AGENTS.m
 description: >-
   Claude Code 2.1.277 (published 2026-09-18) reads AGENTS.md natively, but
   only when no CLAUDE.md or CLAUDE.local.md exists from the working
-  directory up, and only in sessions that fetch feature flags. On
+  directory up, and until 2.1.281 only in sessions that fetch feature
+  flags. On
   2026-09-23 the maintainer decided that init-project keeps generating a
   CLAUDE.md containing @AGENTS.md for Claude Code, with the facts and the
   rationale behind it rewritten, and that the matrix's Fallback rule
@@ -19,18 +20,18 @@ tags:
   - decision
 sources:
   - resource: https://code.claude.com/docs/en/memory
-    title: "Claude Code docs — AGENTS.md section: when Claude reads it, Project instructions values, when support is unavailable, removing earlier workarounds, sharing one file (verified 2026-09-23)"
+    title: "Claude Code docs — AGENTS.md section: when Claude reads it, Project instructions values, when support is unavailable, removing earlier workarounds, sharing one file (verified 2026-09-23 and 2026-12-30)"
   - resource: https://code.claude.com/docs/en/env-vars
-    title: "Claude Code docs — Features that need feature-flag fetching (AGENTS.md reading, /import); first session after an install or upgrade (verified 2026-09-23)"
+    title: "Claude Code docs — Features that need feature-flag fetching (AGENTS.md reading, /import); first session after an install or upgrade (as read on 2026-09-23; by 2026-12-30 the page no longer names AGENTS.md)"
   - resource: https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md
-    title: "Claude Code changelog — 2.1.277 \"Added AGENTS.md support\" (verified 2026-09-23)"
+    title: "Claude Code changelog — 2.1.277 \"Added AGENTS.md support\" (verified 2026-09-23), 2.1.281 all providers and telemetry off (verified 2026-12-30)"
   - resource: https://registry.npmjs.org/@anthropic-ai/claude-code
     title: "npm registry — 2.1.277 published 2026-09-18T16:22:26Z"
   - resource: ../../skills/init-project/references/agent-context-matrix.md
     title: The matrix the decision changes (Claude Code section, Fallback rule)
 generated:
-  by: claude-code/claude-opus-5-5
-  at: "2026-09-23T06:51:10Z"
+  by: claude-code/claude-opus-5-6
+  at: "2026-12-30T04:44:16Z"
 status: stable
 ---
 
@@ -116,9 +117,32 @@ maintainer's own sessions without instructions.
   because that restatement is exactly the kind of duplicate that went stale
   here.
 
+## Update 2026-12-30: the first revisit condition is met
+
+Condition 2 of the context above no longer holds. Claude Code 2.1.281
+(published 2026-09-23, the day of this decision) made native reading work "on
+Amazon Bedrock, Google Vertex AI, Microsoft Foundry, LLM gateways, and
+sessions with telemetry disabled". Repeating the local test on this machine
+(2.1.358, the same `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC` setting), a
+`claude -p` session with only an `AGENTS.md` returned the codeword.
+
+Conditions 1 and 3 still hold: a project `CLAUDE.md` or a personal
+`CLAUDE.local.md` switches native reading off, and a repository cannot change
+that setting for its users. The sentence quoted in the context ("Keeping the
+import never makes Claude read `AGENTS.md` twice…") is gone from the docs;
+they now say an `AGENTS.md` a `CLAUDE.md` imports "isn't read twice", and that
+a `CLAUDE.md` holding only the import can be removed unless some sessions
+can't load `AGENTS.md` directly.
+
+The re-verification **did not change the decision**: the adapter stays until
+the maintainer decides again. The choice is now between one extra small file
+that is immune to a `CLAUDE.local.md`, and no file at all for users on
+2.1.281 or later.
+
 ## Revisit when
 
-- Claude Code reads `AGENTS.md` without feature-flag gating, or lets a
-  project setting choose `claude-md-and-agents-md` — then `native` would be
-  as robust as the import and would save a file.
+- **(met 2026-12-30, awaiting the maintainer)** Claude Code reads `AGENTS.md`
+  without feature-flag gating, or lets a project setting choose
+  `claude-md-and-agents-md` — then `native` would be as robust as the import
+  and would save a file.
 - The docs stop describing the import as never double-reading.
