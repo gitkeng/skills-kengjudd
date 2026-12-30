@@ -1,11 +1,15 @@
 ---
-okf_version: "0.2"
+okf_version: "0.3"
+title: skills-kengjudd knowledge base
+description: >-
+  Specs, per-agent facts, skill-authoring lessons and decisions behind the
+  skills in this repository. Use it before creating or changing a skill here.
 ---
 
 # skills-kengjudd Knowledge Base
 
 Project knowledge bundle in OKF format. Canonical spec:
-[open-knowledge-format](https://github.com/GoogleCloudPlatform/open-knowledge-format).
+[open-knowledge-format](https://github.com/open-knowledge-format/open-knowledge-format).
 
 # Specs
 
@@ -28,10 +32,10 @@ Project knowledge bundle in OKF format. Canonical spec:
 * [Skill prefixes](skill-authoring/skill-prefixes.md) - where an invocation prefix comes from (the plugin name, never the skill name), and the reuse-or-ask flow when creating skills
 * [Self-checks inside imported skills](skill-authoring/imported-self-checks.md) - when an imported skill's own validation gate rejects this repo's mandated provenance, over-reaches past the artifact it guards, or encodes one fixture's shape
 * [Validating generated artifacts](skill-authoring/validating-generated-artifacts.md) - why a hand-written checker drifts from "will the consumer accept this", how to calibrate it against the real parser, and how progressive disclosure starves cross-cutting rules
-* [init-project lessons](skill-authoring/init-project-lessons.md) - building an orchestrator-sized skill: canonical file plus adapters, bounding every loop, what e2e runs catch that inspection cannot, what a review panel catches that runs cannot, marker idempotency, and what a verified second review adds (seams, question types, run state, checks as scripts)
+* [init-project lessons](skill-authoring/init-project-lessons.md) - building an orchestrator-sized skill: canonical file plus adapters, bounding every loop, what e2e runs catch that inspection cannot, what a review panel catches that runs cannot, marker idempotency, what a verified second review adds (seams, question types, run state, checks as scripts), and why a version check against a frozen source stays green
 * [Context budgets](skill-authoring/context-budgets.md) - what each agent loads from a skill and when: description caps (Claude Code 1,536, ZCode 250, Kimi 240), listing budgets, the 5,000-token post-compaction re-attach, and the authoring rules that follow
 * [Parallel phase skills](skill-authoring/parallel-phase-skills.md) - letting a phase-based skill's phases run as concurrent subagents without breaking stable aliases: canonical keys + {{alias:…}} placeholders + one deterministic resolver at synthesis
-* [init-project scenarios](skill-authoring/init-project-scenarios.md) - the five end-to-end scenarios (empty dir, existing codebase, re-run, 1.0.0 output, headless) and the `validate_output.py --self` gate a release must pass
+* [init-project scenarios](skill-authoring/init-project-scenarios.md) - the six end-to-end scenarios (empty dir, existing codebase, re-run, 1.0.0 output, headless, OKF upgrade) and the `validate_output.py --self` gate a release must pass
 * [Destructive-step gates](skill-authoring/destructive-step-gates.md) - a skill whose last step destroys its input (vmdk-forensic-collector): the gate as a script, a fixed confirmation block the user types, acknowledgements only when asked, review bound by hashes, what three review rounds kept finding, stdlib-only parsers and what they do not read
 * [Kernel-made filesystem fixtures](skill-authoring/kernel-made-filesystem-fixtures.md) - testing a filesystem reader on images a real Linux kernel made in privileged Docker, with expected values from stat/sha256sum/xfs_logprint (the XFS reader of vmdk-forensic-collector 1.1.0)
 * [Records an agent keeps](skill-authoring/records-an-agent-keeps.md) - a skill whose product is a record others act on (incident-brief): one writer, a derived list the user accepts, a fenced reader for third-party text, an erase for secrets, and what two reviewers and the evals found

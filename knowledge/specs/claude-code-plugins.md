@@ -35,7 +35,7 @@ sources:
   - resource: https://github.com/obra/superpowers
     title: obra/superpowers — reference implementation of a short plugin name (skills invoke as superpowers:<skill>); verified 2026-08-30
   - resource: https://raw.githubusercontent.com/obra/superpowers/main/.claude-plugin/plugin.json
-    title: Live plugin.json on main (superpowers) — "name": "superpowers"
+    title: "Live plugin.json on main (superpowers) — \"name\": \"superpowers\""
 generated:
   by: claude-code/claude-fable-5
   at: 2026-08-29T10:45:09Z

@@ -19,7 +19,7 @@ sources:
   - resource: https://code.claude.com/docs/en/plugin-evals
     title: Claude Code docs — Plugin evals (case layout prompt.md + graders, with/without arms, grader types, report.html; requires v2.1.269+)
   - resource: https://code.claude.com/docs/en/skills
-    title: Claude Code docs — Skills (a tool_used: Skill grader measures description hit rate)
+    title: "Claude Code docs — Skills (a tool_used: Skill grader measures description hit rate)"
   - resource: https://agentskills.io/skill-creation/evaluating-skills
     title: Agent Skills — Evaluating skills (with/without comparison, token and duration deltas)
   - resource: https://github.com/anthropics/skills/blob/main/skills/skill-creator/SKILL.md

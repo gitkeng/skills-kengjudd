@@ -1,5 +1,25 @@
 # Knowledge Base Log
 
+## 2026-12-30
+
+- **Migrated the bundle to OKF 0.3** (repo v0.23.0), from the spec's new home
+  `open-knowledge-format/open-knowledge-format`. `check-spec-versions.sh` had read
+  the repository deprecated on 2026-11-18 and so never reported the drift; it now
+  detects that case. `specs/okf-spec.md` rewritten; root index gains `title` and
+  `description`; unquoted `: ` in the source titles of six documents and one
+  malformed `generated` fixed; no path field needed a change.
+  `decisions/2026-08-29-repo-design.md` was amended (new repository, `type:` is a
+  repo rule since 0.3), so its human review of 2026-08-29 no longer counts until
+  the owner confirms the new text.
+- **`init-project` 1.5.0**: OKF 0.3, moved-source guard, upgrade-only re-run, stricter
+  validator with tests. Lessons in section 12 of
+  [init-project lessons](skill-authoring/init-project-lessons.md); new scenario F in
+  [init-project scenarios](skill-authoring/init-project-scenarios.md).
+- Scenario F, Claude Code (a subagent with the user's answers given in advance): validator
+  exit 0, every expected artifact present; its 14 remarks on unclear wording led to further
+  edits, after which the scenario was not repeated. Scenarios A, C and E: *not run* (they need an
+  interactive session or a paid headless one). The agent matrix was not re-verified; it stands at 2026-09-23.
+
 ## 2026-12-25
 
 - **`incident-live-host-audit` 1.1.0** (repo v0.22.0): field fix for the Windows kit. How a script in a rich shell

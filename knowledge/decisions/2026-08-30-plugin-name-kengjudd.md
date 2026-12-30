@@ -20,9 +20,9 @@ sources:
   - resource: https://github.com/obra/superpowers
     title: obra/superpowers — reference implementation of a short plugin name (skills invoke as superpowers:<skill>), verified 2026-08-30
   - resource: https://raw.githubusercontent.com/obra/superpowers/main/.claude-plugin/plugin.json
-    title: Live plugin.json on main (superpowers) — "name": "superpowers"
+    title: "Live plugin.json on main (superpowers) — \"name\": \"superpowers\""
   - resource: file:///Users/keng/Coding/gitkeng/skills-kengjudd/.claude-plugin/plugin.json
-    title: This repo's plugin manifest (name: kengjudd, verified by local inspection)
+    title: "This repo's plugin manifest (name: kengjudd, verified by local inspection)"
   - resource: file:///Users/keng/Coding/gitkeng/skills-kengjudd/.claude-plugin/marketplace.json
     title: This repo's marketplace manifest (marketplace name kengjudd, plugins[0].name kengjudd)
 generated:

@@ -8,7 +8,8 @@ description: >-
   the cost/re-run/harness classes only a review panel finds, marker
   idempotency, verbatim-vs-language conflicts, trigger wording against a
   built-in command, and how fast agent facts expire (native support that is
-  conditional, renamed products, adapters other agents also read).
+  conditional, renamed products, adapters other agents also read), and how a
+  version check against a frozen source stays green forever.
 tags:
   - skills
   - authoring
@@ -18,7 +19,7 @@ tags:
   - playbook
 sources:
   - resource: ../../skills/init-project/SKILL.md
-    title: The skill this playbook is about (init-project 1.2.0, repo v0.14.0)
+    title: The skill this playbook is about (init-project 1.5.0, repo v0.23.0)
   - resource: ../../skills/init-project/references/agent-context-matrix.md
     title: The per-agent matrix re-verified on 2026-09-23 (section 11 below)
   - resource: ../../docs/init-project-expert-review-2026-09-06.md
@@ -27,9 +28,11 @@ sources:
     title: Adaptive review protocol as shipped (roster cap, convergence, adjudication)
   - resource: ../../skills/init-project/references/context-file-guidelines.md
     title: Content budget, cut order, merge semantics, standing-rules pointer
+  - resource: https://github.com/GoogleCloudPlatform/open-knowledge-format/commit/8a8ff87bfd3847c34c9ddd4fbfd9296be2aee4a3
+    title: The commit that deprecated the spec repository the check was reading (section 12 below)
 generated:
-  by: claude-code/claude-opus-5
-  at: "2026-08-31T06:30:08Z"
+  by: claude-code/claude-opus-5-6
+  at: "2026-12-30T04:40:00Z"
 status: stable
 ---
 
@@ -379,6 +382,52 @@ before writing it down — about ten researcher claims were reworded or
 dropped at that step because the cited page did not say them. The concept that mirrors the matrix now carries
 `stale_after`.
 
+## 12. A check against a frozen source never fails (1.5.0)
+
+OKF moved to its own GitHub organisation on 2026-11-18 and published 0.3
+there. This repo's freshness script, the skill, and every project the skill
+had generated went on reading the old repository, which stays at 0.2, and
+reported "up to date" for six weeks. The owner noticed, not the check.
+
+- **Compare the source, not only the version.** A version check has a third
+  answer besides *same* and *newer*: *this source proves nothing*. The signals
+  are a deprecation notice above the version line, a version older than the
+  one already known, or a 404. The script and the skill now read down to the
+  version line instead of grepping for it; the old grep skipped the notice.
+- **A URL shipped into other projects cannot be recalled.** Projects made by
+  1.4.0 or earlier will never discover 0.3 alone. The one repair is a re-run
+  of the updated skill, so a re-run needed a cheap *upgrade only* path:
+  without it, an upgrade meant a fresh interview and up to ten technologies
+  re-researched.
+- **"Nothing to convert" is still a migration.** For bundles this skill wrote,
+  0.2 to 0.3 changes no concept, and an agent that concludes "nothing to do"
+  leaves the old version in place for good. The guide says so explicitly.
+- **Declaring a version can change the meaning of old text.** Under 0.3 a
+  `verified` entry older than `generated.at` stops counting. The skill had
+  always stamped research time before write time, so every technology concept
+  it wrote reads as unverified. Both now share one timestamp.
+- **A tolerant validator hides what it cannot read.** The hand-written
+  frontmatter reader skipped anything unfamiliar with exit 0, `tags: [a, b]`
+  included, and accepted `title: Vitest: getting started`, which no YAML
+  parser does. Six documents in this very bundle had that defect. "Could not
+  read" is now a failure for files the run wrote.
+- **A stricter validator can lock users out.** The first version of the fix
+  classed a record with one bad line as *foreign*, which means "stop": the
+  projects most in need of the upgrade could not start it. After tightening a
+  parser, run it over what the old release accepted.
+- **Two review tiers earn their cost when the second may say no.** Three
+  reviewers produced 42 findings. The senior pass rejected or changed more
+  than half, one of them a migration step that would have turned
+  `../README.md` into `/../README.md`, and found the re-run path broken in
+  seven places nobody had traced. Its last pass then found the lock-out above
+  in the finished fix.
+
+Left for a later release, with the reviewers' reasons: the standing rule that
+says "edit outside the markers" while `## Commands` sits inside them; moving an
+existing `CLAUDE.md`'s content into `AGENTS.md` instead of merging it; asking
+one confirmation list when the manifests already answer the checklist; a
+smaller review roster for small runs; splitting the preset file; eval cases.
+
 ## Checklist for the next orchestrator-sized skill
 
 1. For every consumer of a generated artifact, record *how* it reads the file,
@@ -406,6 +455,8 @@ dropped at that step because the cited page did not say them. The concept that m
 11. Date every third-party fact and re-verify the set before each release;
     treat "supports X" as a list of conditions, check product identity as
     well as fields, and ask which *other* consumers read each file you emit.
+12. For every upstream you check, decide how the check notices that the
+    upstream itself has moved, and how output already in the field recovers.
 
 ## Related
 

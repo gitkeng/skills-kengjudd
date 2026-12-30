@@ -15,7 +15,7 @@ tags:
 sources:
   - resource: "file:///Users/keng/Coding/gitkeng/skills-kengjudd/docs/superpowers/specs/2026-08-29-skills-kengjudd-design.md"
     title: "Approved design document (2026-08-29)"
-  - resource: "https://github.com/GoogleCloudPlatform/open-knowledge-format"
+  - resource: "https://github.com/open-knowledge-format/open-knowledge-format"
     title: "OKF canonical spec repository (SPEC.md — version declared in-file)"
   - resource: "https://agentskills.io/specification"
     title: "Agent Skills specification (six-field frontmatter rule)"
@@ -62,8 +62,8 @@ sources:
   - resource: "file:///Users/keng/.agents/skills"
     title: "Inventory source: user-global agentskills.io skills"
 generated:
-  by: "claude-code/claude-fable-5"
-  at: "2026-08-29T10:45:06Z"
+  by: "claude-code/claude-opus-5-6"
+  at: "2026-12-30T04:00:00Z"
 verified:
   - by: "human:kengjudd"
     at: "2026-08-29T10:45:06Z"
@@ -107,8 +107,10 @@ so a future session can act without re-scanning the source projects.
 
 ### `skills/` vs `knowledge/`: the spec conflict forces disjoint subtrees
 
-OKF requires every non-reserved `.md` in a bundle to carry YAML
-frontmatter with a non-empty `type:` key (/specs/okf-spec.md — that document's
+An OKF concept must carry YAML frontmatter with a non-empty `type:` key; in
+OKF 0.1–0.2 every non-reserved `.md` had to be one, since 0.3 a file without
+`type:` is skipped instead, and this repo keeps the stricter rule
+(/specs/okf-spec.md — that document's
 `spec_version`, mirrored by `okf_version` in the bundle index, is the only
 place the version this repo targets is recorded). The Agent
 Skills spec allows exactly six SKILL.md frontmatter fields (`name`,
@@ -134,8 +136,10 @@ never verified, and the adapter pattern makes the question moot here.
 ### OKF canonical repo correction
 
 The copy at `GoogleCloudPlatform/knowledge-catalog/okf/` is a **frozen
-snapshot** — never cite it as current. The canonical home is
-`github.com/GoogleCloudPlatform/open-knowledge-format` (SPEC.md at repo root,
+snapshot** — never cite it as current. *(Amended 2026-12-30: the home named
+here at first, `GoogleCloudPlatform/open-knowledge-format`, was itself
+deprecated on 2026-11-18; see /specs/okf-spec.md.)* The canonical home is
+`github.com/open-knowledge-format/open-knowledge-format` (SPEC.md at repo root,
 which declares its version on a `**Version X.Y**` line; the repo has no
 tags/releases, so that line is the only version source).
 `scripts/check-spec-versions.sh` compares it against the `spec_version`

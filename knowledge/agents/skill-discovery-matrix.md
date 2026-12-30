@@ -35,7 +35,7 @@ sources:
   - resource: https://opencode.ai/docs/skills/
     title: opencode Skills docs
   - resource: https://geminicli.com/docs/cli/creating-skills/
-    title: Gemini CLI — Creating skills (updated 2026-04-30; banner: Antigravity CLI replaces Gemini CLI for unpaid and Google One tiers from 2026-06-18)
+    title: "Gemini CLI — Creating skills (updated 2026-04-30; banner: Antigravity CLI replaces Gemini CLI for unpaid and Google One tiers from 2026-06-18)"
   - resource: https://ampcode.com/news/agent-skills
     title: "Amp: Agent Skills announcement"
   - resource: https://ampcode.com/docs/customize/skills

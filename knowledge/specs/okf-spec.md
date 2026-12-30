@@ -2,11 +2,11 @@
 type: Spec Summary
 title: OKF (Open Knowledge Format) specification
 description: >
-  Summary of the OKF 0.2 spec that governs this repo's knowledge/ bundle:
-  structure, frontmatter fields, trust and lifecycle model, linking,
-  conformance rules, v0.1->v0.2 changes, and the exact procedure for
-  detecting spec updates.
-spec_version: "0.2"
+  Summary of the OKF 0.3 spec that governs this repo's knowledge/ bundle:
+  where the canonical spec lives now, structure, frontmatter fields, trust
+  and lifecycle model, path resolution, conformance rules, the 0.2 -> 0.3
+  changes, and the procedure for detecting spec updates and relocations.
+spec_version: "0.3"
 tags:
   - okf
   - knowledge-format
@@ -14,206 +14,213 @@ tags:
   - frontmatter
   - conformance
 sources:
-  - resource: https://github.com/GoogleCloudPlatform/open-knowledge-format
+  - id: spec
+    resource: https://raw.githubusercontent.com/open-knowledge-format/open-knowledge-format/main/SPEC.md
+    title: OKF SPEC.md (canonical, raw; read in full 2026-12-30 at commit 527e81aff559)
+  - id: repo
+    resource: https://github.com/open-knowledge-format/open-knowledge-format
     title: Canonical OKF repository
-  - resource: https://raw.githubusercontent.com/GoogleCloudPlatform/open-knowledge-format/main/SPEC.md
-    title: OKF SPEC.md (canonical, raw)
-  - resource: https://raw.githubusercontent.com/GoogleCloudPlatform/knowledge-catalog/main/okf/SPEC.md
-    title: OKF SPEC.md (frozen snapshot, raw)
-  - resource: https://raw.githubusercontent.com/GoogleCloudPlatform/knowledge-catalog/main/okf/README.md
-    title: okf/README.md (deprecation notice + OKF overview)
-  - resource: https://api.github.com/repos/GoogleCloudPlatform/open-knowledge-format/commits?path=SPEC.md
+  - id: moved
+    resource: https://github.com/GoogleCloudPlatform/open-knowledge-format/commit/8a8ff87bfd3847c34c9ddd4fbfd9296be2aee4a3
+    title: "Google's deprecation commit of the former canonical repository (2026-11-18)"
+  - id: commits
+    resource: https://api.github.com/repos/open-knowledge-format/open-knowledge-format/commits?path=SPEC.md
     title: SPEC.md commit history API (update checking)
-  - resource: https://raw.githubusercontent.com/GoogleCloudPlatform/knowledge-catalog/main/okf/bundles/acme_retail/index.md
-    title: Example acme_retail bundle index.md
-  - resource: https://raw.githubusercontent.com/GoogleCloudPlatform/knowledge-catalog/main/okf/bundles/acme_retail/tables/orders.md
-    title: Example acme_retail table concept
-  - resource: https://raw.githubusercontent.com/GoogleCloudPlatform/knowledge-catalog/main/okf/bundles/acme_retail/computations/revenue-ytd.md
-    title: Example acme_retail Attested Computation
+  - id: migration
+    resource: https://github.com/open-knowledge-format/open-knowledge-format/blob/main/skills/okf-generate/references/migration.md
+    title: "Official migration steps to v0.3 (okf-generate skill)"
+  - id: okf-md
+    resource: https://okf.md/about/
+    title: "okf.md, About (independent reference site; defers to the official repository)"
+  - id: snapshot
+    resource: https://raw.githubusercontent.com/GoogleCloudPlatform/knowledge-catalog/main/okf/README.md
+    title: Notice on the first frozen snapshot
 generated:
-  by: claude-code/claude-fable-5
-  at: 2026-08-29T10:44:59Z
+  by: claude-code/claude-opus-5-6
+  at: "2026-12-30T03:50:00Z"
 status: stable
 ---
 
 # OKF (Open Knowledge Format) specification
 
-OKF is a Google Cloud Platform spec for representing knowledge as a directory
-of markdown files with YAML frontmatter — no schema registry, no central
-authority, no required tooling. This repo's `knowledge/` directory is an OKF
-bundle and must conform to the rules below.
+OKF represents knowledge as a directory of Markdown files with YAML
+frontmatter: no schema registry, no central authority, no required tooling.
+This repo's `knowledge/` directory is an OKF bundle and must conform to the
+rules below. Section numbers refer to SPEC.md v0.3.[^spec]
 
 ## Canonical location and version
 
-- **Canonical repo:** `github.com/GoogleCloudPlatform/open-knowledge-format`,
-  with `SPEC.md` at the repo root on default branch `main`.
-- **Deprecated snapshot:** the copy under
-  `GoogleCloudPlatform/knowledge-catalog/okf/` is a **frozen, unmaintained
-  snapshot** (its README says to stop using it). It was byte-identical to the
-  canonical SPEC.md as of 2026-08-29, but never cite it as current.
-- **Current version: 0.2**, declared as `**Version 0.2**` on line 3 of
-  SPEC.md. §12 also states "This document specifies OKF version 0.2" and
-  defines a `<major>.<minor>` scheme: minor = backward-compatible additions,
-  major = breaking. The repo has **no git tags and no GitHub releases** — the
-  SPEC.md version line is the only version source. SPEC.md last changed
-  2026-08-21 (commit `0b87c52c6e`).
+- **Canonical repo:** `github.com/open-knowledge-format/open-knowledge-format`,
+  `SPEC.md` at the root of `main`.[^repo]
+- **Current version: 0.3**, declared as `**Version 0.3**` near the top of
+  SPEC.md. The v0.3 text landed 2026-10-23; SPEC.md last changed 2026-11-18
+  (commit `527e81aff559`).[^commits] There are no git tags or releases; the
+  version line is the only version source.
+- **Frozen copies: never cite as current.** The spec has moved twice:
+  1. `GoogleCloudPlatform/knowledge-catalog/okf/`, a snapshot whose notice
+     still points at the second home;[^snapshot]
+  2. `GoogleCloudPlatform/open-knowledge-format`, deprecated 2026-11-18 and
+     stuck at 0.2; its notice names the current home.[^moved]
+- **`okf.md` is not the spec.** It is an independent reference site which says
+  that when it and the official repository disagree, the repository
+  wins.[^okf-md] It is a useful news source for new versions.
 
-## Bundle structure
+## Bundle structure (§3)
 
-- Unit of distribution is a **Knowledge Bundle**: an arbitrary directory tree
-  of `.md` files. OKF prescribes **no folder names**; producers organize
-  freely (`references/` for mirrored external material / executor skills /
-  attester code is a naming convention, not a requirement).
-- Exactly two filenames are **reserved at any level**:
-  - `index.md` — directory listing;
-  - `log.md` — update history.
-- **Every other `.md` file is a concept document.** A concept's ID is its
-  bundle path minus `.md` (e.g. this file's ID is `specs/okf-spec`).
+- A bundle is a directory tree of `.md` files; no folder names are prescribed.
+- **Reserved at any level:** `index.md` (listing) and `log.md` (history).
+- **A concept** is a non-reserved `.md` file with frontmatter and a non-empty
+  `type`. A `.md` file without them is *not a concept*: consumers skip it,
+  validators should warn, and the bundle stays conformant. This repo is
+  stricter: every non-reserved file under `knowledge/` must be a concept.
+- Non-`.md` files are assets; names starting with `.` are outside the bundle.
 
-### index.md
+### index.md (§8)
 
-- Optional at any directory level.
-- Contains **no frontmatter**, except the bundle-root `index.md`, which MAY
-  carry `okf_version: "0.2"` (this repo's root index does; the spec's own
-  sample bundles do not, so consumers cannot rely on its presence).
-- Body format: `# Section Heading` followed by
-  `* [Title](path) - description` bullets.
+- Body: `# Section` headings followed by `* [Title](path) - description`.
+- Below the root it has no frontmatter. The **bundle-root** index MAY carry
+  `okf_version` (quoted), `title`, `description` (scope, and when to use the
+  bundle), `license`, and extension keys. A producer that regenerates the
+  index MUST keep that frontmatter.
 
-### log.md
+### log.md (§9)
 
-- Optional at any level; `## YYYY-MM-DD` (ISO 8601) date headings, **newest
-  first**. Leading bold verbs (`**Update**`, `**Creation**`,
-  `**Deprecation**`) are convention, not requirement.
-- The spec is silent on log.md frontmatter (one sample bundle adds
-  `type: Log`); treat that as a tolerated producer extension.
+- `## YYYY-MM-DD` headings, newest first; entries are prose; **no
+  frontmatter** (v0.2 was silent on this).
 
-## Frontmatter fields
+## Frontmatter
 
-### Required
+- YAML 1.2 mapping between two lines that are exactly `---`; no duplicate
+  keys; quote values that look like numbers or booleans; do not re-serialize
+  values you did not change; keep keys you do not know (§4).
+- **A plain scalar must not contain `: `**: quote such a title. Six
+  documents in this bundle broke this rule unnoticed until 2026-12-30.
+- **Required:** `type` only. **Optional:** `title`, `description`,
+  `resource`, `tags` (a list; a scalar is one tag, never split at commas).
+- **Extension keys** are allowed at any level. Future OKF versions will never
+  define a key that starts with `x-`, so producers SHOULD name their own keys
+  `x-<producer>-<name>` (§4.1).
 
-- `type` — the **only always-required field**. Any non-empty string;
-  uncontrolled vocabulary (spec examples: "BigQuery Table", "Metric",
-  "Playbook", "Attested Computation"). A concept with just `type` is fully
-  conformant. This repo restricts itself to `Spec Summary`, `Reference`,
-  `Playbook`, `Decision` (see `/index.md` and CLAUDE.md).
+### Timestamps (§5)
 
-### Recommended
+`generated.at`, `verified[].at`, `stale_after`, `sources[].last_modified` and
+`usage_window` take one of two RFC 3339 forms: a date-time **with offset**, or
+a date only (start of that day, UTC). Use the date-time form for
+`generated.at` and `verified[].at`, because consumers compare them.
 
-- `title`, `description`, `resource` (canonical URI of the underlying asset),
-  `tags` (YAML list).
+### Provenance: `sources` (§5.1)
 
-### Provenance: `sources`
+Each entry requires `resource`: a URL, a path in the bundle, or a scope
+descriptor that is not a path. Optional: `id`, `title`, `author` (an actor),
+`usage_count`, `last_modified`. A footnote whose label is a `sources[].id`
+attributes one claim.
 
-- List of entries; per-entry `resource` is **required**; optional `id`,
-  `title`, plus credibility signals `author`, `usage_count`, `last_modified`.
-- Sibling key `usage_window: { from, to }` frames usage counts.
-- Body text may attribute individual claims via markdown footnotes whose
-  label matches a `sources[].id` (e.g. `[^ga4-schema]`).
+### Trust: `generated` and `verified` (§5.2, §5.3)
 
-### Trust: `generated` and `verified`
+- `generated: { by, at }`; `at` is the last **meaningful** change to the
+  content, not a format or link repair.
+- `verified`: a list of `{ by, at }`, both required in each event.
+- An event is **current** only when its `at` >= `generated.at`. Tiers come
+  from current events only: none = *unverified*, non-human only =
+  *machine-confirmed*, any `human:<id>` = *human-reviewed*. Rewriting a
+  concept therefore drops an earlier human review until a human confirms it
+  again.
 
-- `generated: { by, at }` — `by` is required within the mapping; `at` is an
-  ISO 8601 datetime.
-- `verified` — a list of `{ by, at }` entries; consumers MUST treat a bare
-  mapping as a one-element list.
-- **Trust tiers derived from `verified`:**
-  - absent → *unverified*;
-  - only non-human actors → *machine-confirmed*;
-  - any `human:<id>` actor → *human-reviewed*.
+### Lifecycle (§5.4, §5.5)
 
-### Actor conventions (§7)
+- `status`: `draft | stable | deprecated`; absent means `stable`; an unknown
+  value is not stable.
+- `superseded_by`: path to the replacement, meaningful only with
+  `status: deprecated`. Retire or move a concept by leaving a short
+  deprecated file at the old path.
+- `stale_after`: stale means "check again", not "false". Omit it when no
+  review date is known.
 
-- Agents/tools: `<producer>/<version>` (e.g. `reference_agent/gemini-2.5-pro`;
-  this repo uses `claude-code/claude-fable-5`).
-- Humans: `human:<id>` (this repo: `human:kengjudd`).
-- Automated processes: `process:<id>`.
+### Actors (§7)
 
-### Lifecycle
+`<producer>/<version>` for agents and tools; `<scheme>:<id>` otherwise, with
+`human:`, `team:` and `process:` defined. Only `human:` gives the
+human-reviewed tier.
 
-- `status`: `draft` | `stable` | `deprecated`; absent means `stable`.
-- `stale_after`: **absolute** ISO 8601 datetime; the document is stale when
-  now >= `stale_after`.
-- All timestamp-valued keys are ISO 8601 datetimes with explicit UTC offset
-  (e.g. `2026-06-30T14:00:00Z`).
+## Links and paths (§6)
 
-### Attested Computation extras
+One rule for links and path fields: a URI scheme means a URL; a leading `/`
+resolves from the bundle root; anything else resolves from the directory of
+the file that carries it. Both in-bundle forms are equally valid (v0.2
+recommended `/`). A value that resolves **outside the bundle root** is
+external: consumers must not read it from the local file system. Paths are
+case-sensitive and percent-encoded. Broken links are allowed.
 
-Concepts of type "Attested Computation" additionally carry:
+## Attested computations (§10)
 
-- `runtime` (**required**; e.g. bigquery, postgres, dbt, python, Looker);
-- `parameters`: list of `{ name, type, required }`;
-- `computation` (optional file path);
-- `executor: { resource, receipt }`;
-- `attester: { resource }`.
-
-Example: `bundles/acme_retail/computations/revenue-ytd.md` — `runtime:
-bigquery`, `parameters: [{name: year, type: integer, required: true}]`,
-`executor: {resource: skills/run-on-bq.md, receipt: [job_id, executed_sql,
-result]}`, `attester: {resource: attesters/sql_equality.py}`.
-
-## Body and linking
-
-- **No required body sections.** Conventional headings: `# Schema`,
-  `# Examples`, `# Computation`.
-- Linking uses standard markdown links. Bundle-relative form starting with
-  `/` is **recommended** (e.g. `/specs/agent-skills-spec.md`); relative form
-  (`./other.md`) is also allowed. Links are untyped edges — semantics come
-  from surrounding prose. Consumers MUST tolerate broken links.
+`type: Attested Computation` carries `runtime` (required), `parameters`,
+`computation`, `executor` and `attester`. This bundle has none.
 
 ## Conformance (§11)
 
-A bundle conforms iff:
+1. Every frontmatter block in a `.md` file parses as a YAML mapping.
+2. `index.md` and `log.md` follow §8 and §9 when present.
 
-1. every non-reserved `.md` has parseable YAML frontmatter;
-2. every frontmatter has a non-empty `type`;
-3. reserved filenames (`index.md`, `log.md`) follow §8/§9.
+Consumers must not reject a bundle for missing optional fields, unknown
+types or keys, broken links, or a missing index.
 
-Consumers **MUST NOT** reject a bundle for: missing optional fields, unknown
-`type` values, unknown extra frontmatter keys, broken links, or a missing
-`index.md`.
+## v0.2 to v0.3
 
-## v0.1 → v0.2 breaking changes
+Breaking, both in how a consumer reads a value (§13.1):
 
-- `timestamp` was replaced by `generated: { by, at }`.
-- The body-level `# Citations` list was replaced by frontmatter `sources`.
-- Consumers MAY fall back to the legacy forms when reading v0.1 documents.
+- a path field without a leading `/` resolves from its own file, not from the
+  bundle root (fallback allowed for bundles declaring 0.2 or earlier);
+- only current verification events count for the trust tier.
 
-## Checking for spec updates (programmatic)
+Added: `superseded_by`, root-index `title` / `description` / `license`, the
+`x-` extension prefix. Clarified: files without `type`, date-only timestamps,
+no frontmatter in `log.md`.
 
-There are **no git tags or GitHub releases** — do not look for them. The only
-version signals are:
+Before 1.0 a **minor version may be breaking** (§12); under v0.2 only a major
+could be. Read §13 on every bump.
 
-1. **Version line:** fetch
-   `https://raw.githubusercontent.com/GoogleCloudPlatform/open-knowledge-format/main/SPEC.md`
-   and parse the `**Version X.Y**` line near the top (line 3), e.g.
-   `curl -fsSL <url> | grep -m1 -o 'Version [0-9]\+\.[0-9]\+'`.
-2. **Change detection:** the GitHub commits API filtered to the spec file —
-   `https://api.github.com/repos/GoogleCloudPlatform/open-knowledge-format/commits?path=SPEC.md`.
+Migration steps[^migration]: declare the new `okf_version`; add `title` and
+`description` to the root index; put `/` on path fields that were written
+from the root; strip `log.md` frontmatter; turn scalar `tags` into lists; add
+`superseded_by` where a replacement exists; add offsets to date-times; then
+list the concepts whose verifications are older than `generated.at`.
 
-This repo automates check 1 via `scripts/check-spec-versions.sh`, which
-compares the canonical `**Version X.Y**` line against the `spec_version:`
-key in this file's frontmatter (grepped as `^spec_version:`). Exit codes:
-0 = up to date, 1 = drift, 2 = error. The deprecated knowledge-catalog raw
-URL still resolves but must not be used for checks.
+v0.1 documents: `timestamp` became `generated.at`, and the `# Citations` body
+list became `sources` (Appendix B).
 
-### When drift is detected
+## Checking for spec updates
 
-Before any further work on `knowledge/` (CLAUDE.md rule 5):
+`scripts/check-spec-versions.sh` compares the canonical `**Version X.Y**`
+line with this file's `spec_version:` key: 0 = current, 1 = drift, 2 = error.
 
-1. Read the new canonical SPEC.md.
-2. Update this document — content **and** the `spec_version:` frontmatter
-   key — and migrate the whole `knowledge/` bundle to the new rules
-   (including `okf_version` in the root `/index.md`).
-3. Record the migration in `/log.md` (and repo `CHANGELOG.md` per repo
-   versioning rules).
+**A version check against a frozen copy always passes.** From 2026-11-18 to
+2026-12-30 the script read the deprecated repository, saw 0.2, and reported
+"OK", so 0.3 went unnoticed. The script now also exits 1 when a deprecation
+notice stands above the version line. A move without a notice would still be
+missed; when a new version is reported elsewhere, check the URL first.
+
+On drift, before other work on `knowledge/` (CLAUDE.md rule 5): read the new
+SPEC.md, update this file (content and `spec_version`), migrate the bundle
+including `okf_version` in the root index, and log it in `/log.md` and
+`CHANGELOG.md`.
 
 ## How this repo applies OKF
 
-- Bundle root: `knowledge/`; root `/index.md` carries `okf_version: "0.2"`;
-  history in `/log.md`.
-- Every concept carries `type`, `title`, `description`, `tags`, `sources`
-  (external facts require resolvable URLs), `generated`, `status`.
-- Related spec docs: `/specs/agent-skills-spec.md` (skills side of the
-  skills/knowledge split), `/specs/agents-md-standard.md`,
-  `/specs/claude-code-plugins.md`; founding rationale in
-  `/decisions/2026-08-29-repo-design.md`.
+- Bundle root `knowledge/`, history in [the log](/log.md). Every concept
+  carries `type`, `title`, `description`, `tags`, `sources`, `generated` and
+  `status`; types are limited to four values (CLAUDE.md).
+- The keys `spec_version`, `spec_source_path` and `spec_source_commit` are
+  extension keys without the `x-` prefix. They stay: the prefix is a SHOULD,
+  and the freshness script greps them by name.
+- Related: [Agent Skills](/specs/agent-skills-spec.md),
+  [AGENTS.md](/specs/agents-md-standard.md),
+  [Claude Code plugins](/specs/claude-code-plugins.md),
+  [founding rationale](/decisions/2026-08-29-repo-design.md).
+
+[^spec]: OKF SPEC.md v0.3
+[^repo]: Canonical OKF repository
+[^commits]: SPEC.md commit history
+[^snapshot]: Notice on the first frozen snapshot
+[^moved]: Google's deprecation commit
+[^okf-md]: okf.md, About
+[^migration]: Official migration steps
