@@ -25,7 +25,9 @@ sources:
     title: Linux kernel XFS on-disk format headers (xfs_format.h, xfs_da_format.h, xfs_log_format.h), the layout the reader follows
   - resource: https://git.kernel.org/pub/scm/fs/xfs/xfsprogs-dev.git
     title: xfsprogs (mkfs.xfs, xfs_info, xfs_logprint), the tools that made the images and gave the expected log state
-generated: 2026-12-21
+generated:
+  by: claude-code/claude-opus-5-5
+  at: "2026-12-21T01:52:27Z"
 status: draft
 ---
 

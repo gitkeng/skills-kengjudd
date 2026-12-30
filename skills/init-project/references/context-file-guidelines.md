@@ -244,7 +244,9 @@ is confirmed, the block diff is the only remaining question for it.
 
 **Skill-owned files** (`<kb>/init-project-run.md`, and every file whose
 frontmatter carries `init_project_asset`): listed on the plan as `update`
-and regenerated without the batched amend ask. A file at one of those
+and regenerated without the batched amend ask, keeping the frontmatter keys
+and `verified` entries `okf-kb-guide.md` `## Skill-owned concepts` says to
+carry over. A file at one of those
 paths **without** the key is not the skill's: it goes through the batched
 amend list like any other existing concept. A skill-owned file the user
 edited is shown as a differing row on the plan for information and still
@@ -282,7 +284,7 @@ migrate or rewrite the old folder's content — `okf-kb-guide.md`
 
 **Existing OKF knowledge base** (an `index.md`/`log.md` bundle, any
 `okf_version`): update in place, never overwrite an existing `index.md` or
-`log.md` with the skeleton. If its `okf_version` is older than the version
-found by the current run's version check, follow `okf-kb-guide.md`
+`log.md` with the skeleton. If its `okf_version` is older than the run's
+target version, follow `okf-kb-guide.md`
 `## Migration` — propose the concrete changes and get the user's approval
 before touching anything, then log the migration in `log.md`.

@@ -7,6 +7,37 @@ Per-skill versions live in each skill's `SKILL.md` under `metadata.version`.
 When a skill changes, bump both the skill's `metadata.version` and this repo's `VERSION`,
 and record the change here under the skill's name.
 
+## [0.23.0] - 2026-12-30
+
+### init-project (1.5.0)
+
+- **To upgrade a project set up by 1.4.0 or earlier, update this skill and re-run it there, answering
+  "upgrade only".** Such a project cannot find out by itself: the spec URL stored in it points at a
+  repository that is frozen at OKF 0.2 and always answers "up to date".
+- **OKF 0.3**, read from its new home `open-knowledge-format/open-knowledge-format`: new bundles declare
+  0.3 with a title and description, and a 0.2 → 0.3 migration recipe covers existing ones.
+- The version check recognises a source that has moved, is deprecated, or is older than the version
+  already known, and says so instead of reporting no drift.
+- **Upgrade only** on a re-run: migration, skill-owned files and fixed blocks, without an interview or
+  research. Stale research is refreshed only when asked for.
+- A concept's verification now counts under OKF 0.3 (it was stamped earlier than the text it verified),
+  and changed text no longer keeps an earlier human review.
+- Regenerating a skill-owned file keeps the keys and verifications the user added.
+- **Validator**: reads flow lists and mappings; reports invalid YAML, a missing knowledge base, missing planned
+  files and concepts in subfolders, which used to pass; leaves the user's own comments, code samples,
+  skipped files and non-concept files alone; `--phase kb` for the mid-run check. New test suite.
+- Fewer questions: a technology's role is asked only when the user brought it up unprompted.
+
+### Knowledge
+
+- The knowledge base moves to OKF 0.3. Six documents had frontmatter that is not valid YAML and one a
+  malformed `generated`; all fixed. `CLAUDE.md` names the new canonical repository and the frozen ones.
+
+### Tooling
+
+- `check-spec-versions.sh` reads the new repository and fails on a deprecation notice (`MOVED`) or an
+  unreachable spec.
+
 ## [0.22.0] - 2026-12-25
 
 ### incident-live-host-audit (1.1.0)

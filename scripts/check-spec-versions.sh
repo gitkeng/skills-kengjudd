@@ -6,21 +6,24 @@
 #      vs the last commit touching docs/specification.mdx in agentskills/agentskills
 #      (the spec publishes no version number; the commit is the only marker).
 #
-# Canonical OKF spec: https://github.com/GoogleCloudPlatform/open-knowledge-format
-# (the copy under GoogleCloudPlatform/knowledge-catalog/okf/ is a frozen,
-# unmaintained snapshot — do not use it).
+# Canonical OKF spec: https://github.com/open-knowledge-format/open-knowledge-format
+# Two older homes are frozen — do not use them: GoogleCloudPlatform/open-knowledge-format
+# (deprecated 2026-11-18, stuck at 0.2) and GoogleCloudPlatform/knowledge-catalog/okf/.
+# The spec has moved twice, and a frozen copy always reports "no drift", so this
+# script also treats a deprecation notice above the version line as drift.
+# OKF_SPEC_URL overrides the URL (used to test that guard).
 #
 # The spec declares its version in a '**Version X.Y**' line near the top of
 # SPEC.md; the repo has no git tags or releases, so that line is the only
 # version source.
 #
 # Exit codes: 0 = up to date, 1 = drift detected (KB needs updating), 2 = error.
-# Both checks always run; the exit code is the worst of the two.
+# When the OKF check ends in an error the second check does not run.
 set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 KB_FILE="$REPO_ROOT/knowledge/specs/okf-spec.md"
-SPEC_URL="https://raw.githubusercontent.com/GoogleCloudPlatform/open-knowledge-format/main/SPEC.md"
+SPEC_URL="${OKF_SPEC_URL:-https://raw.githubusercontent.com/open-knowledge-format/open-knowledge-format/main/SPEC.md}"
 
 if [[ ! -f "$KB_FILE" ]]; then
   echo "Error: $KB_FILE not found." >&2
@@ -35,7 +38,10 @@ fi
 
 # Buffer the whole file first: piping curl straight into 'grep -m1' closes the
 # pipe early and trips pipefail with curl exit 56.
-spec_content="$(curl -fsSL "$SPEC_URL")"
+if ! spec_content="$(curl -fsSL "$SPEC_URL")"; then
+  echo "Error: cannot fetch $SPEC_URL — offline, or the spec has moved." >&2
+  exit 2
+fi
 # Anchor to the '**Version X.Y**' declaration line. A loose match anywhere in
 # the document could pick up a "Changes since Version 0.2" reference and report
 # a stale version as current — a silent false negative on the exact event this
@@ -50,8 +56,19 @@ fi
 echo "Recorded OKF version (knowledge/specs/okf-spec.md): $recorded"
 echo "Latest OKF version (canonical SPEC.md):             $latest"
 
+# Everything above the '**Version X.Y**' line: a title, or a "moved" notice.
+preamble="$(printf '%s\n' "$spec_content" | sed '/^\*\*Version /,$d')"
+
 status=0
-if [[ "$recorded" == "$latest" ]]; then
+if printf '%s\n' "$preamble" | grep -qiE 'deprecated|moved to|no longer (updated|maintained)'; then
+  echo ""
+  echo "MOVED: $SPEC_URL carries a deprecation notice, so its version proves nothing:"
+  printf '%s\n' "$preamble" | grep '^>' || true
+  echo "  1. Confirm the new home from the notice and the new repository itself."
+  echo "  2. Update SPEC_URL here and every file that cites the old URL"
+  echo "     (git grep the old owner/repo), then run this script again."
+  status=1
+elif [[ "$recorded" == "$latest" ]]; then
   echo "OK: knowledge base matches the latest OKF spec."
 else
   echo ""

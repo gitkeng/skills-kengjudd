@@ -24,7 +24,7 @@ sources:
   - resource: file:///Users/keng/Coding/gitkeng/skills-kengjudd/skills/codebase-analysis/references/evidence-and-identity.md
     title: The sequential alias rule the resolver reproduces
   - resource: https://code.claude.com/docs/en/skills
-    title: Claude Code docs — Skills (context: fork is Claude-Code-only, so the portable form is prose plus a script)
+    title: "Claude Code docs — Skills (context: fork is Claude-Code-only, so the portable form is prose plus a script)"
 generated:
   by: claude-code/claude-fable-5-1
   at: "2026-11-08T07:18:00Z"

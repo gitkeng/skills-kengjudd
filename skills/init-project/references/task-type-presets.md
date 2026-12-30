@@ -323,7 +323,7 @@ interview questions already spent (the Phase 1 topics), the number the
 selected task types add — preset items plus the expansion items already
 known, stated as "at least N" when expansions are not yet known — and how
 many remain under the ceiling. When an expansion later adds an item, say so
-in one line ("+1 from Next.js: role") instead of restating the preview.
+in one line ("+1 from Kafka: role") instead of restating the preview.
 Then offer three ways forward:
 
 1. answer them one at a time;
@@ -337,7 +337,7 @@ Then offer three ways forward:
 interview questions only: the Phase 1 topics, checklist items, expansion
 items, re-asks, the commands confirmation, the legacy-folders question, the
 type-vocabulary question, the research-scope question, and Phase 0's
-what-changed, re-research and open-gaps questions on a re-run. Every other
+`rerun/changes` and open-gaps questions on a re-run. Every other
 question a rule of this skill requires — a research dead end, an agent
 research cannot resolve, a technology that cannot be researched, a pinned
 version, a folder-name collision, the skip-`AGENTS.md` consequence — is an
@@ -379,18 +379,14 @@ record marks this way unless the user brings it up.
 An answer that names a technology can add an item to the checklist, but only
 within both of these limits:
 
-- **Only project decisions expand.** A technology expands when the user
-  chose it *as a project decision* — their answer to the framework,
-  component-library, styling, state-management, design-source, tracker, or
-  CI question, or a technology they volunteered in free text. **This holds
-  regardless of who first proposed it:** an enumerated question's answer
-  expands whether the user named the technology unprompted or accepted the
-  agent's recommendation for that same question — both count as the user's
-  project decision once confirmed. A technology
-  that merely came along with a recommendation the user accepted — the
+- **Only a volunteered technology expands** — one the user named in free
+  text that no checklist question asked for. The answer to a checklist
+  question (framework, component library, styling, state management, design
+  source, tracker, CI) already states the technology's role, so asking for
+  it again wastes a question. A technology that merely came along with a recommendation the user accepted — the
   ecosystem's default bundler, a transitive dependency, a peer library the
-  framework ships with — does **not** expand. It still gets a knowledge-base
-  concept: expansion scope is narrow, concept scope is broad (see
+  framework ships with — does **not** expand either. All of them still get a
+  knowledge-base concept: expansion scope is narrow, concept scope is broad (see
   `okf-kb-guide.md` `## Researched-technology template`).
 - **Expansion is one level deep, and expansion items are terminal.** The
   items an expansion adds never expand again. A second-order technology

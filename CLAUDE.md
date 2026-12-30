@@ -16,10 +16,10 @@ reads); `GEMINI.md` does the same for Gemini CLI.
    with `sources:` in the knowledge base. If research cannot settle a question,
    ask the user before deciding. Never invent.
 2. **`skills/` and `knowledge/` are disjoint and must stay that way.**
-   OKF requires a `type:` frontmatter key on every non-reserved knowledge
-   document (the reserved `index.md` and `log.md` are exempt — see the OKF
-   rules below); the Agent Skills spec forbids unknown frontmatter keys in
-   SKILL.md. Never place SKILL.md files under `knowledge/` or OKF concepts
+   An OKF concept needs a `type:` frontmatter key; the Agent Skills spec
+   forbids unknown frontmatter keys in SKILL.md, so one file cannot be both.
+   (Since OKF 0.3 a `.md` without `type:` is merely "not a concept"; this
+   repo is stricter — see the OKF rules below.) Never place SKILL.md files under `knowledge/` or OKF concepts
    under `skills/`.
 3. **Every skill carries its own update command.** Each SKILL.md must contain a
    `## Updating` section plus `metadata.version` (SemVer) and
@@ -43,10 +43,12 @@ reads); `GEMINI.md` does the same for Gemini CLI.
    drifted summary (content + its version/commit key), for OKF also
    `okf_version` in `knowledge/index.md`, bring the bundle (and, for Agent
    Skills, `skills/`) to the new rules, and log it in `knowledge/log.md`. The canonical
-   OKF spec lives at
-   `github.com/GoogleCloudPlatform/open-knowledge-format` — the copy under
-   `GoogleCloudPlatform/knowledge-catalog/okf/` is a frozen snapshot; never
-   cite it as current.
+   OKF spec lives at `github.com/open-knowledge-format/open-knowledge-format`.
+   Never cite as current: `GoogleCloudPlatform/open-knowledge-format`
+   (deprecated 2026-11-18, frozen at 0.2) or
+   `GoogleCloudPlatform/knowledge-catalog/okf/` (older snapshot). A frozen
+   copy always reports "no drift", so the script also fails on a deprecation
+   notice; when it prints `MOVED`, update the URL first.
 6. **Portability first.** Skills use only the six agentskills.io frontmatter
    fields (`name`, `description`, `license`, `compatibility`, `metadata`,
    `allowed-tools`). Claude-Code-only fields are forbidden in portable skills.
@@ -117,13 +119,19 @@ README.md                human docs
   exactly two machine-readable places — `knowledge/index.md` (`okf_version`) and
   `knowledge/specs/okf-spec.md` (`spec_version`, which `check-spec-versions.sh`
   reads). Do not hardcode the version anywhere else. Current rules:
-  - every non-reserved `.md` has YAML frontmatter with non-empty `type:`;
-  - reserved names: `index.md` (listing; frontmatter only at bundle root),
-    `log.md` (history, `## YYYY-MM-DD` headings, newest first);
+  - every non-reserved `.md` has YAML frontmatter with non-empty `type:`
+    (repo rule; OKF 0.3 itself would only skip such a file);
+  - the frontmatter must parse as YAML: quote any value containing `: `
+    or ` #` (a source title is the usual case);
+  - reserved names: `index.md` (listing; frontmatter only at bundle root,
+    where existing keys are always kept), `log.md` (history, `## YYYY-MM-DD`
+    headings, newest first, no frontmatter);
   - recommended fields: `title`, `description`, `tags`; provenance via
     `sources:` (each entry has `resource:`), `generated: {by, at}`,
-    `verified:` list; lifecycle via `status:` (draft|stable|deprecated) and
-    `stale_after:`.
+    `verified:` list; lifecycle via `status:` (draft|stable|deprecated),
+    `superseded_by:` (on a deprecated concept) and `stale_after:`;
+  - a meaningful content change updates `generated.at`; a `verified` entry
+    older than `generated.at` no longer counts.
 - `type` vocabulary used in this repo: `Spec Summary`, `Reference`, `Playbook`,
   `Decision`. Extend only with user approval.
 - **Where a new concept goes:** knowledge gained while building or changing a

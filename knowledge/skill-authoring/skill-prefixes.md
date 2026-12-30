@@ -26,7 +26,7 @@ sources:
   - resource: https://code.claude.com/docs/en/skills
     title: Claude Code docs — Extend Claude with skills (directly-installed skills invoke by bare name)
   - resource: file:///Users/keng/Coding/gitkeng/skills-kengjudd/.claude-plugin/plugin.json
-    title: This repo's plugin manifest (name: kengjudd — the prefix source; verified by local inspection)
+    title: "This repo's plugin manifest (name: kengjudd — the prefix source; verified by local inspection)"
 generated:
   by: claude-code/glm-5.3
   at: 2026-08-30T04:58:13Z

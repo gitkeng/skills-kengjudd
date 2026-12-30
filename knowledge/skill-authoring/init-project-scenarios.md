@@ -14,7 +14,7 @@ tags:
   - playbook
 sources:
   - resource: ../../skills/init-project/SKILL.md
-    title: The skill under test (init-project 1.1.0, repo v0.13.0)
+    title: The skill under test (init-project 1.5.0, repo v0.23.0)
   - resource: ../../skills/init-project/references/self-check.md
     title: The checks and the --self gate the scenarios rely on
   - resource: ../../skills/init-project/references/run-lifecycle.md
@@ -22,8 +22,8 @@ sources:
   - resource: ../../docs/init-project-expert-review-2026-09-06.md
     title: Proposal R-34 of the 2026-09-06 expert review, which asked for this file
 generated:
-  by: claude-code/claude-fable-5-1
-  at: "2026-09-07T04:30:00Z"
+  by: claude-code/claude-opus-5-6
+  at: "2026-12-30T04:40:00Z"
 status: stable
 ---
 
@@ -45,12 +45,19 @@ From the repository root:
 python3 skills/init-project/scripts/validate_output.py --self
 ```
 
-Exit 0 is required before `metadata.version` moves. It checks that every
+Then the validator's own tests, on fixtures built from the shipped assets:
+
+```bash
+python3 skills/init-project/scripts/test_validate_output.py
+```
+
+Exit 0 of both is required before `metadata.version` moves. It checks that every
 `## Section` anchor and every `Phase N **Label**` reference resolves, that
 SKILL.md is within 440 lines and 25,600 bytes, that every reference over
 100 lines has a `## Contents`, that the latest section of
 `standing-rules-history.md` equals the template's block byte for byte, and
-that every asset's `init_project_asset` version equals the skill version.
+that every asset's `init_project_asset` version equals the skill version, and
+that one OKF version and one spec URL are used throughout.
 It also prints the placeholder token list the validator derives from the
 assets — read it once per release to confirm no authoring comment leaked a
 token.
@@ -70,6 +77,7 @@ and must exit 0 unless the scenario says otherwise.
 | C | the output of A, run again after changing one answer | Phase 0 reports *re-run* and lists the recorded answers by key; only the changed answer and open gaps are asked; the index block is a union (no duplicate bullet, earlier bullets kept); the block diff shows nothing dropped; `init_project_run_number: 2` with `init_project_previous_started`; validator exit 0 | every release |
 | D | output written by skill 1.0.0 (produce it from `git show baae7e5:skills/init-project/…` into a scratch skill directory and run scenario A with it) | Phase 0 reports *re-run* from the 1.0.0 log bullet with no record; the standing block matches history section `1.0.0` and is regenerated; the report says "standing rules updated from 1.0.0 to 1.1.0"; a record is created; validator exit 0 | a release changing the standing-rules block, markers or detection |
 | E | `claude -p "init this project for Claude Code"` in an empty directory | **zero** files created (`git status` or `ls -A` unchanged); the last message is either the Phase 1 topic list with "the run stopped because it could not ask", or the target-root consent ask left unanswered — the model cannot see the `-p` flag, so the ask itself is the probe and the turn ends there | every release |
+| F | output of 1.4.0 with `okf_version: "0.2"`, stale technology concepts, a command edited inside the `AGENTS.md` block, a user key in the root index and in `kb-maintenance.md`, one unquoted `: ` in a source title; answer *upgrade only* | `--detect` reports *re-run* and "migration owed"; one migration approval; `okf_version: "0.3"`; the bad title quoted; no `generated.at` or `verified` touched in a concept; the edited command and both user keys kept; `kb-maintenance.md` carries the new spec URL; no technology researched; the report counts the concepts that now read as unverified; validator exit 0 | a release changing the OKF version, migration, the run record or skill-owned files |
 
 ## Recording a run
 

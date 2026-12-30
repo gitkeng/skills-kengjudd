@@ -10,7 +10,7 @@
 ## Commands
 
 <!-- The commands the user confirmed in the interview (coding/commands).
-     Delete a line the project has no command for. -->
+     Delete a line the project has no command for, and this comment. -->
 - `<install>` — install dependencies
 - `<dev>` — run locally
 - `<test>` — run the test suite
@@ -60,12 +60,12 @@ Opt-out: delete this block, and answer "opt out" to the Karpathy question on the
 ## Agent notes
 
 <!-- One bullet per agent selected during the interview, filled from the
-     matrix extract. Each bullet is an imperative constraint for the
+     matrix extract. Delete this comment. Each bullet is an imperative constraint for the
      agents that read this file later, not a note about the init run. For a
      native agent the bullet also names ONE quirk from the closed list: the
      file it reads, an init command that would overwrite this file (quote
      the command and its create-vs-update behavior from the matrix — "do not
      run <command> here"), or an import-expansion limit. For an adapter
      agent the quirk lives in that agent's own file. -->
-- **<Agent name>:** <adapter kind (native / import-adapter / full-copy) and, for a native agent, the one quirk — e.g. "do not add @ imports — ZCode does not expand them"; "do not run /init here — it creates an AGENTS.md">
+- **<Agent name>:** <the one quirk — e.g. "do not add @ imports — ZCode does not expand them"; "do not run /init here — it creates an AGENTS.md">
 <!-- init-project:end -->

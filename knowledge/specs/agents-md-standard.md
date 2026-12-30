@@ -30,9 +30,9 @@ sources:
   - resource: https://registry.npmjs.org/@anthropic-ai/claude-code
     title: "npm registry — @anthropic-ai/claude-code publish times (2.1.277 published 2026-09-18)"
   - resource: https://github.com/anthropics/claude-code/issues/6235
-    title: anthropics/claude-code issue #6235 — Support AGENTS.md (closed "completed" 2026-08-17; native reading shipped in 2.1.277)
+    title: "anthropics/claude-code issue #6235 — Support AGENTS.md (closed \"completed\" 2026-08-17; native reading shipped in 2.1.277)"
   - resource: https://github.com/anthropics/claude-code/issues/34235
-    title: anthropics/claude-code issue #34235 — support AGENTS.md as native context file alongside CLAUDE.md (open, verified 2026-09-23)
+    title: "anthropics/claude-code issue #34235 — support AGENTS.md as native context file alongside CLAUDE.md (open, verified 2026-09-23)"
   - resource: https://learn.chatgpt.com/docs/agent-configuration/agents-md
     title: OpenAI Codex docs — AGENTS.md configuration (locations, precedence, size limits)
   - resource: https://google-gemini.github.io/gemini-cli/docs/cli/gemini-md.html
@@ -40,7 +40,7 @@ sources:
   - resource: https://github.com/google-gemini/gemini-cli/blob/main/docs/cli/gemini-md.md
     title: "gemini-cli repo docs — Context files (nested `context.fileName`, GEMINI.md hierarchy, @file.md imports; verified 2026-08-31)"
   - resource: https://github.com/google-gemini/gemini-cli/issues/12345
-    title: google-gemini/gemini-cli issue #12345 — AGENTS.md by default (closed, not planned)
+    title: "google-gemini/gemini-cli issue #12345 — AGENTS.md by default (closed, not planned)"
   - resource: https://opencode.ai/docs/rules/
     title: opencode docs — Rules (AGENTS.md, CLAUDE.md fallback, instructions config)
   - resource: https://zcode.z.ai/en/docs/agents

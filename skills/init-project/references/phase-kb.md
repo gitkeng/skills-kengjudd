@@ -17,7 +17,10 @@ references refer to.
 If `<kb>/` exists and is an OKF bundle, go through
 [okf-kb-guide.md](okf-kb-guide.md) `## Migration`
 (size, file-by-file changes, one approval) and its `## Type vocabulary`
-question when the bundle has its own vocabulary. Legacy folders come
+question when the bundle has its own vocabulary. An older `okf_version` is
+always a migration, even when no file has to change. Here the migration is
+only **proposed**: its files join the write plan as `update` rows and are
+converted after that plan is answered, before anything else is written. Legacy folders come
 from the interview, never from encountering a folder here.
 
 ## 2 Write plan
@@ -42,7 +45,8 @@ with every answer and the confirmed plan
 (`## Run record`; shape in the OKF guide's `## Skill-owned concepts`);
 and flush the running gap list as `gap:` bullets under today's heading
 using that section's **Log bullet grammar**. Replace every `<...>`
-token in every file you instantiate; the `init-project:*` markers are not
+token in every file you instantiate (in the two verbatim assets, those in
+the frontmatter only); the `init-project:*` markers are not
 placeholders.
 
 ## 4 Concepts
@@ -59,5 +63,7 @@ and only the four `type:` values of `## Type vocabulary`.
 
 Add one bullet per concept inside the index's marker
 block per `## Creating the bundle` step 5 (on a re-run, the **union**),
-write the seeding bullet, then run `scripts/validate_output.py` checks
-C2, C4, C5 and C9 ([self-check.md](self-check.md)).
+write the seeding bullet, then run `scripts/validate_output.py <root> --kb
+<kb> --plan <kb>/init-project-run.md --phase kb`: it leaves the context
+files alone, which Phase 4 has not written yet
+([self-check.md](self-check.md)).

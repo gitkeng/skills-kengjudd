@@ -3,9 +3,9 @@
 Procedures for creating, checking, and migrating an OKF (Open Knowledge
 Format) knowledge bundle in the **target project** — not this skill's own
 repository. `<kb>` below stands for the KB folder name chosen during the
-interview (default `knowledge-base`). This guide is written against **OKF
-0.2**; treat every rule below as scoped to that version unless the Version
-check step finds a newer one. This file travels with the skill (including a
+interview (default `knowledge-base`). This guide is written against
+**OKF 0.3** — "the guide's version" below; treat every rule as scoped to it
+unless the Version check step finds a newer one. This file travels with the skill (including a
 bare symlink install); it makes no this-repo `knowledge/` references.
 
 ## Contents
@@ -29,51 +29,60 @@ check** — before any research, so that its outcome is also the run's single
 verdict on web access.
 
 1. Fetch the canonical spec —
-   `https://raw.githubusercontent.com/GoogleCloudPlatform/open-knowledge-format/main/SPEC.md`
+   `https://raw.githubusercontent.com/open-knowledge-format/open-knowledge-format/main/SPEC.md`
    — trying the routes **in this order** and stopping at the first that
    succeeds:
-   1. a shell, because it returns one line, not the document. Buffer the
-      whole body before grepping (piping `curl` straight into `grep -m1`
-      closes the pipe early and trips `pipefail`), and anchor the match
-      (a loose match can pick up "Changes since Version 0.2"):
+   1. a shell, because it returns a few lines, not the document. Buffer the
+      whole body before cutting it (piping `curl` into a command that exits
+      early trips `pipefail`):
       ```bash
-      spec="$(curl -fsSL https://raw.githubusercontent.com/GoogleCloudPlatform/open-knowledge-format/main/SPEC.md)" \
-        && printf '%s\n' "$spec" | grep -m1 -oE '^\*\*Version [0-9]+\.[0-9]+(\.[0-9]+)?\*\*'
+      spec="$(curl -fsSL https://raw.githubusercontent.com/open-knowledge-format/open-knowledge-format/main/SPEC.md)" \
+        && printf '%s\n' "$spec" | sed -n '1,/^\*\*Version /p' | head -30
       ```
+      This prints everything from the title down to the `**Version X.Y**`
+      line — the notice, if there is one, stands between them.
    2. the harness's web-fetch tool, when there is no shell or the shell
       route failed — it returns the whole document, so pay that once and do
-      not read past the `**Version X.Y**` line (line 3) unless step 2
+      not read past the `**Version X.Y**` line unless an outcome below
       requires it.
 
    A shell error is **not** evidence of being offline; the offline branch
-   applies only when both routes have failed. There are no git tags or
-   GitHub releases for OKF — do not look for them. The `**Version X.Y**`
-   line is the only version signal. Record the outcome in the chat ledger
-   and later in the run record as `init_project_web` (`shell`, `fetch-tool`
-   or `offline`).
-2. **Fetch succeeded, version equals 0.2:** this guide is current — proceed
-   as written and do **not** read the spec body. **Version is newer than
-   0.2:** read the fetched spec's breaking-changes section first, then
-   whatever else differs, and apply its rules for this run; **write the
-   fetched version into the root `index.md`'s `okf_version`**, not
-   `"0.2"` — the bundle must record the spec it was actually built against,
-   or every future run will propose the same migration again. Add a
-   `log.md` bullet saying the bundle was created against `<X.Y>` using a
-   guide written for 0.2, and put the drift in the report
-   (`report-format.md` section 8). Never silently apply a newer spec
-   without flagging it.
-3. **Both routes failed (offline, network error, non-2xx):** do not block
-   the run. Generate the bundle per 0.2, write `okf_version: "0.2"`, and
-   record the skipped check as a gap in two places: the report, and a
-   `gap:` bullet in the KB's `log.md` (`## Skill-owned concepts`
-   **Log bullet grammar**). The same verdict drives SKILL.md Phase 2
-   **No web access**.
+   applies only when both routes have failed. OKF has no git tags or GitHub
+   releases; that line is the only version signal. Record the route in the
+   chat ledger and later in the run record as `init_project_web` (`shell`,
+   `fetch-tool` or `offline`).
+2. Act on the outcome:
+   - **Stale source** — a notice above the version line says the document is
+     deprecated, moved or no longer updated, **or** the fetched version is
+     older than the guide's. The spec has moved before, and a frozen copy
+     answers "no drift" forever, so its version proves nothing. Do not apply
+     it: work from the guide's version, record a `gap:` bullet, and report
+     the notice (`report-format.md` section 8). Never follow the notice's
+     link on your own; the user confirms a new home.
+   - **Same version as the guide's** — the guide is current; do **not** read
+     the spec body.
+   - **Newer** — read the fetched spec's changes section first (before 1.0 a
+     minor version may be breaking), then whatever else differs, and apply
+     its rules for this run. Write the fetched version into the root
+     `index.md`'s `okf_version`, add a `log.md` bullet saying the bundle was
+     built against `<X.Y>` with a guide written for the older one, and
+     report the drift. Never apply a newer spec without flagging it.
+   - **Not found (404) while the network works** — not offline: record "spec
+     URL not found, possibly moved" and treat it as a stale source.
+   - **Both routes failed otherwise** — do not block the run: work from the
+     guide's version and record the skipped check in the report and as a
+     `gap:` bullet (`## Skill-owned concepts` **Log bullet grammar**). The
+     same verdict drives SKILL.md Phase 2 **No web access**.
+
+   The **target version** of this run is the fetched version when it is
+   newer than the guide's, otherwise the guide's — offline included.
 
 ## Creating the bundle
 
 An OKF bundle has exactly two reserved filenames (`index.md`, `log.md`,
-at any directory level) and treats every other `.md` file as a concept
-document. Start from the skeleton the skill ships: `assets/` is a sibling of
+at any directory level). Every other `.md` file with a non-empty `type:` is
+a concept; one without is simply not a concept (§3.2) — leave a user's
+`README.md` in the folder alone, never add frontmatter to it. Start from the skeleton the skill ships: `assets/` is a sibling of
 the `references/` directory this file lives in, so the skeleton is
 `assets/kb-skeleton/` — the same path SKILL.md names. Resolve it against the
 skill directory, not against the target project.
@@ -81,10 +90,13 @@ skill directory, not against the target project.
 1. Create the `<kb>/` directory if it does not exist.
 2. Copy `assets/kb-skeleton/index.md` to `<kb>/index.md` **only if that file
    does not already exist** — an existing index is never overwritten, only
-   added to. This is the **bundle root** index — the one place allowed to
-   carry frontmatter, and only one key: `okf_version: "0.2"` (already
-   present in the skeleton; write the fetched version instead when
-   `## Version check` found a newer one). Replace the `<Project name>`,
+   added to. This is the **bundle root** index — the only index allowed to
+   carry frontmatter. On a new bundle write the skeleton's three keys:
+   `okf_version` (quoted; the target version of `## Version check`), `title`
+   and `description` (what the bundle covers and when to use it — an agent
+   choosing between bundles reads this line). In an existing index **keep
+   every key that is already there** (§8.1) and never write `license`: that
+   is the owner's choice. Replace the `<Project name>`,
    `<Title>`, `<path>`, `<description>` placeholder tokens with real
    values. Body format: one or more section headings, each followed by
    `* [Title](path) - description` bullets, one bullet per concept — the
@@ -95,30 +107,38 @@ skill directory, not against the target project.
    all**.
 3. Copy `assets/kb-skeleton/log.md` to `<kb>/log.md` **only if that file
    does not already exist**; where one is there, add a new dated heading at
-   the top instead. Replace `<YYYY-MM-DD>` with today's date and the
+   the top instead. `log.md` never carries frontmatter (§9). Replace `<YYYY-MM-DD>` with today's date and the
    seeding bullet's tokens per **Log bullet grammar**. New entries always go
    at the top (newest first); one date heading is shared by every bullet of
    that day.
 4. For every concept you write (see `## Concept kinds` for the closed list)
-   create one `<kb>/<slug>.md` file with frontmatter:
+   create one `<kb>/<slug>.md` file with frontmatter. It must be real YAML:
+   **double-quote every value that contains `: ` or ` #`, starts with a
+   symbol, or is a timestamp or version** — a source title such as
+   `"Next.js: App Router"` is the usual case — and never repeat a key.
+   When you edit an existing file, leave the values and unknown keys you
+   are not changing exactly as they are (§4).
    - `type:` — non-empty, one of the four values in `## Type vocabulary`.
      This is the only field OKF requires; everything below is what this
      skill additionally always writes.
    - `title:`, `description:` — short and factual.
    - `tags:` — at least one tag from `## Concept kinds` (`init-project` on
      every file this skill writes) plus any free tags.
-   - `sources:` — a list; every entry has a `resource:`. Per OKF 0.2 §6.2 a
-     path-valued `resource:` takes exactly one of three forms: an absolute
-     URL, a bundle-relative path beginning with `/` (resolved from `<kb>/`),
-     or a relative path (resolved from the concept file that carries it).
-     §5.1 additionally allows a scope descriptor, which is not a path. Use a
+   - `sources:` — a list; every entry has a `resource:`. Per OKF 0.3
+     §5.1 and §6 a `resource:` is an absolute URL, a path beginning with `/`
+     (resolved from `<kb>/`), a relative path (resolved from the concept file
+     that carries it), or a scope descriptor, which is not a path.
+     Percent-encode a space in a path (`my%20doc.md`). Use a
      URL for external facts. For a fact taken from the target project's own
      files (its README, design docs, meeting notes, an existing docs
      folder), use a path that actually resolves **from the concept file**:
      project material sitting beside `<kb>/` is `../README.md`, not a bare
      `README.md` — that would resolve to `<kb>/README.md`, which does not
      exist. A bundle-relative `/` path is interpreted from `<kb>/`, so it is
-     the wrong tool for material outside the bundle; use `../` for that.
+     the wrong tool for material outside the bundle; use `../` for that. OKF
+     calls such a value *external* (§6): valid, but a consumer that was handed
+     only the bundle will not open it, so give the entry a `title:` that says
+     what the file is.
      Reach for a **scope descriptor** only when no single artifact backs the
      claim — a fact drawn from a whole working tree or a set of files, or a
      file that is deliberately not committed such as a local `.env` — and
@@ -137,7 +157,12 @@ skill directory, not against the target project.
    - `generated: { by: "<agent>/<model>", at: "<ISO 8601 UTC>" }` — `by`
      names *whatever agent and model is running this skill right now*
      (e.g. `claude-code/claude-sonnet-5`), never a fixed value copied from
-     an example. `at` is the current UTC timestamp.
+     an example. `at` is the current UTC timestamp, a quoted date-time with
+     offset. **Update both whenever the content changes in meaning**, in any
+     later phase or run; a format fix, link repair or `status` flip does not
+     count (§5.2). Readers count a `verified` entry only when its `at` is not
+     older than `generated.at` (§5.3), so an edit without this update leaves
+     new text wearing an old review.
    - `status: draft` on every concept Phase 3 writes; Phase 5 **Stabilize**
      changes it to `stable` after the review (the run record flips at Phase
      6 instead). `deprecated` is never written by this skill.
@@ -145,6 +170,8 @@ skill directory, not against the target project.
      technology concepts, see `## Researched-technology template` item 4),
      `verified:` (a list of `{ by, at }`; add a `human:<id>` entry only once
      a human actually confirmed the content — do not add it speculatively).
+     A technology concept's first `verified` entry uses the **same
+     timestamp** as its `generated.at`, taken once when the file is written.
 5. Add a `* [Title](path) - description` bullet for every new concept to
    the nearest `index.md` above it (normally the bundle root). **Every
    bullet this skill generates goes inside the provenance markers.** The
@@ -217,6 +244,16 @@ Two are assets instantiated verbatim — `kb-maintenance.md` (every run) and
 `init_project_asset: "<asset path>@<skill version>"` and the four `<...>`
 frontmatter tokens to replace. The third is the **run record**.
 
+Regenerating is not erasing: when the file on disk already carries the
+current `init_project_asset` value, leave it untouched. Neither asset has a
+`status`, and `<...>` text in their bodies is example text, not a token. Otherwise carry over
+every frontmatter key the new version does not define (OKF §4.1 requires it)
+and any existing `verified` entries, which stay as history.
+
+The `init_project_*` keys predate OKF 0.3's advice to prefix a producer's own
+keys with `x-` (§4.1, a SHOULD). They keep their names: every earlier run's
+record is recognised by them.
+
 **Run record shape** — `<kb>/init-project-run.md`, `type: Decision`, whose
 lifecycle is in `run-lifecycle.md` `## Run record`. Standard keys: `title`,
 `description`, `tags` (`init-project`, `decision`), `sources` (the
@@ -238,7 +275,7 @@ each a scalar, a flat list, or a one-level mapping, nothing deeper
 | `init_project_agents`, `init_project_task_types` | flat lists |
 | `init_project_kb`, `init_project_language` | scalars |
 | `init_project_karpathy` | `included` \| `excluded` \| `not-asked` |
-| `init_project_type_vocabulary` | one-level mapping, only when a bundle's own vocabulary was adopted |
+| `init_project_type_vocabulary` | one-level mapping `<this skill's type>: "<the bundle's type>"` (for example `Spec Summary: "API Spec"`), only when a bundle's own vocabulary was adopted |
 | `init_project_legacy_folders`, `init_project_concepts` | flat lists of quoted strings |
 | `init_project_write_plan` | list of `"<path> | new\|merge\|replace\|update\|skip | <baseline> | <rollback>"` |
 | `init_project_answers` | list of `"<key> | <value> | <recommendation> | <reason or empty>"` — the reason records a reaffirmed decision, a re-ask count, or "declined" |
@@ -259,6 +296,7 @@ are a convention of this skill, not an OKF rule. Tokens and keys stay
 verbatim, the trailing text follows the generated-files language:
 
 - seeding: `- init-project: run <n>, skill <version>, seeded <slug>[, <slug>...]`
+  (`seeded none` when the run created no concept)
 - gap: `- gap: <key> | open|closed|declined | <one line>` — `<key>` is the
   item key from `task-type-presets.md`; the last field takes everything
   after the second ` | `. A gap is closed or declined by a **new** bullet
@@ -294,35 +332,60 @@ say so in the report rather than writing an empty file.
 Run this before writing anything new if `<kb>/index.md` already exists
 and looks like an OKF bundle.
 
-1. Read `<kb>/index.md`'s frontmatter for `okf_version`. If absent, look
-   for version signals inside existing concepts: `timestamp:` frontmatter
-   (replaced by `generated: { by, at }` in 0.2) or a body-level
-   `# Citations` section (replaced by frontmatter `sources:` in 0.2) both
-   indicate a v0.1 bundle. If you find neither an `okf_version` key nor
-   any v0.1 signal, treat the bundle as already 0.2-shaped (the spec's own
-   sample bundles omit `okf_version` from index.md, so its absence alone
-   is not evidence of an old version).
-2. Compare that version against the one found in `## Version check`.
-3. **Versions match:** nothing to migrate: proceed to `## Creating the
-   bundle` for any new concepts.
-4. **Bundle version is older:** diff the fetched spec's rules against the
-   bundle's version (for 0.1 → 0.2: `timestamp` → `generated: { by, at }`;
-   body `# Citations` → frontmatter `sources:`). Before the ask, state the
-   **size** of what you are proposing: how many concept files change, and
-   the change class per file (frontmatter rewrite, body section moved,
-   untouched). Then write out the concrete, file-by-file changes, with
-   each file's rollback (`run-lifecycle.md` `## Rollback`), and **ask the
-   user to approve them** before touching anything — never migrate
-   silently. This approval is one of the run's fixed consent asks.
-5. On approval, in this order: back up **every** file the migration will
-   convert before converting the first one; write the `<kb>/log.md` entry
-   **first**, marked in progress ("migration 0.1 → 0.2 started, N files");
-   apply the file changes; then set `okf_version` in the root `index.md` to
-   the new version **only after the last file has converted**, and close
-   the log entry with what changed. A migration interrupted halfway is then
-   resumable: the log says it started, and `okf_version` still names the
-   old version, so a later run re-proposes only the files that did not
-   convert.
+1. Read `<kb>/index.md`'s frontmatter for `okf_version`
+   (`validate_output.py --detect` prints it). If absent, look for v0.1
+   signals inside existing concepts: `timestamp:` frontmatter or a body-level
+   `# Citations` section. With a signal treat the bundle as 0.1, without one
+   as 0.2 (§12.1): it owes the same migration as a bundle that says so.
+2. Compare that version with the run's **target version**
+   (`## Version check`), which exists offline too.
+3. **Versions match:** nothing to migrate; go on to `## Creating the
+   bundle`. **Bundle is newer than the target:** never downgrade and never
+   rewrite `okf_version`; stop, and tell the user to update the skill first.
+4. **Bundle is older:** work out the changes from the recipes below (and, for
+   a target newer than the guide's, the fetched spec's changes section).
+   State the **size** — how many files change and how — then the concrete
+   file-by-file changes with each rollback (`run-lifecycle.md`
+   `## Rollback`), and **ask the user to approve them**; this is one of the
+   run's fixed consent asks. The approved files join the Phase 3 **Write
+   plan** as `update` rows, `<kb>/index.md` always among them, and nothing is
+   converted before that plan is answered.
+5. After the plan's answer, in this order: back up **every** file the
+   migration will convert; write the `<kb>/log.md` entry **first**, marked in
+   progress ("migration 0.2 → 0.3 started, N files"); apply the file changes;
+   set `okf_version` in the root `index.md` **only after the last file has
+   converted**; complete that same log bullet with what changed. A migration
+   interrupted halfway is then resumable: `okf_version` still names the old
+   version, so a later run re-proposes only what did not convert.
+
+   **0.2 → 0.3.** Mechanical edits only: they are not changes of meaning, so
+   never touch `generated.at`, never add or edit `verified`, never
+   re-serialize a file.
+   - A path field (`resource`, `sources[].resource`, `superseded_by`,
+     `computation`, `executor.resource`, `attester.resource`) gets a leading
+     `/` **only if** it has none, does not resolve from its own file's
+     directory, **and** does resolve from the bundle root. Leave every other
+     value alone — `../README.md` included, which is correct as it stands.
+   - Remove frontmatter from any `log.md` and from any `index.md` below the
+     root, moving a fact it held into the day's log entry.
+   - A scalar `tags:` becomes a list; a date-time without an offset gets one
+     (ask when the zone is unknown). A date-only value is valid: leave it.
+   - A `deprecated` concept with a known replacement gets `superseded_by`.
+   - Offer `title` and `description` for the root index; add, never replace.
+   - Fix frontmatter that is not valid YAML, usually an unquoted `: `.
+   - A user's own concept (no `init-project` tag) gets these edits and
+     nothing more: no `generated` block, no change of `type`.
+   - Report, and do not repair, the concepts whose `verified` entries are all
+     older than `generated.at` (the validator warns about every one): 0.3 readers see them as unverified until someone re-checks.
+
+   **Zero files to convert is the normal result** for a bundle this skill
+   wrote. The migration still happens: one approval, the log entry, and the
+   `okf_version` bump. Skipping it because "nothing changes" leaves the
+   bundle at the old version for good.
+
+   **0.1 → 0.2, first when the bundle is that old:** `timestamp` becomes
+   `generated: { by, at }` when the producer is known (otherwise keep it);
+   the body's `# Citations` list becomes frontmatter `sources:`.
 6. **Non-OKF knowledge folders never get migrated.** A docs/notes/wiki
    folder that is not an OKF bundle (no per-file `type:` frontmatter, no
    `index.md`/`log.md` convention) is left exactly as it is and indexed
@@ -375,7 +438,7 @@ technology concepts per run; the user trims or merges the list before any
 fetch, and anything beyond the cap is deferred as a `gap:` bullet.
 
 Do not confuse this scope with the interview's expansion rule. **Expanding
-the interview is narrow**: only a technology chosen as a project decision
+the interview is narrow**: only a technology the user volunteered in free text
 adds a follow-up question (`task-type-presets.md` `## Gap rules`).
 **Getting a concept is broad**: every settled technology gets one, including
 the ecosystem defaults the user accepted rather than named — the language
@@ -397,11 +460,12 @@ containing:
    points with the other agents/technologies selected in the interview.
    Skip generic facts the user did not ask about; every fact here should
    be something this project's context files or KB will actually use.
-4. **Verification date** — always as a `verified:` entry
-   (`{ by: "<agent>/<model>", at: "<ISO 8601>" }`), plus
-   `stale_after:` = that timestamp + 30 days. Phase 0 re-researches a
-   concept only when `stale_after` has passed or the user says the version
-   changed. The date may additionally be stated in the body.
+4. **Verification** — always a `verified:` entry
+   (`{ by: "<agent>/<model>", at: "<ISO 8601>" }`) whose `at` equals the
+   concept's `generated.at` (`## Creating the bundle` step 4), plus
+   `stale_after:` = the extract's research date + 30 days. Stale means
+   "check again", not "wrong": a re-run offers to re-research a stale
+   concept, it does not do so unasked.
 5. **Does this technology's CLI write agent context files?** Some
    scaffolders create their own `AGENTS.md` or `CLAUDE.md` and overwrite
    what this skill generated. Check the technology's own CLI documentation;
@@ -456,21 +520,20 @@ or a separate repo) or an LLMWiki-style wiki. Do not fold these into
 
 ## Sources
 
-Every OKF rule stated in this guide comes from the canonical spec, read at
-the raw URL below and verified on the date given. Section numbers are cited
+Every OKF rule stated in this guide comes from the canonical spec, read in
+full at the raw URL below on the date given. Section numbers are cited
 inline where a rule depends on them.
 
 - OKF SPEC.md (canonical, `main`):
-  https://raw.githubusercontent.com/GoogleCloudPlatform/open-knowledge-format/main/SPEC.md
-  — verified 2026-08-31, `**Version 0.2**`; re-checked 2026-09-07 with
-  `check-spec-versions.sh` (still 0.2).
-  - §4.2 / §5.1 — per-claim attribution and the `sources:` entry shape,
-    including the scope descriptor that is not a path.
-  - §6.1 / §6.2 — path-valued fields: absolute URL, bundle-relative path
-    beginning with `/`, or a relative path resolved from the file carrying
-    it.
-  - Lifecycle — `status` enum and absent-means-stable; `stale_after` as an
-    absolute datetime; §11 — unknown extra frontmatter keys are permitted,
-    which is what the `init_project_*` keys rely on.
-- The copy under `GoogleCloudPlatform/knowledge-catalog/okf/` is a frozen
-  snapshot — never cite it as the current spec.
+  https://raw.githubusercontent.com/open-knowledge-format/open-knowledge-format/main/SPEC.md
+  — read 2026-12-30, `**Version 0.3**`. §3.2 what a concept is; §4 / §4.1
+  frontmatter syntax and extension keys; §5 timestamps, sources, trust,
+  lifecycle; §6 path resolution; §8.1 root-index keys; §9 log; §11
+  conformance; §12.1 and §13 what changed since 0.2.
+- Migration steps: the official `okf-generate` skill,
+  https://github.com/open-knowledge-format/open-knowledge-format/blob/main/skills/okf-generate/references/migration.md
+  — read 2026-12-30.
+- Not the spec: the two earlier homes under the `GoogleCloudPlatform`
+  organisation (`knowledge-catalog/okf/`, and `open-knowledge-format`,
+  deprecated 2026-11-18 and frozen at 0.2), and `okf.md`, an independent
+  reference site that itself defers to the official repository.
