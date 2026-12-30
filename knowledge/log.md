@@ -10,10 +10,10 @@
   the Local one. ZCode documents `/init`. Antigravity's Workflows were not retired on 2026-11-01.
   `agents/agent-init-conventions.md` and `specs/agents-md-standard.md` updated; the latter's tool
   list from agents.md was not re-checked.
-- **Open for the owner:** Claude Code 2.1.281 removed the feature-flag limit on native `AGENTS.md`
-  reading, a *revisit when* condition of
-  [the import-adapter decision](decisions/2026-09-23-claude-code-keeps-import-adapter.md). The
-  adapter stays until the owner decides.
+- **Decided by the owner (2026-12-30):** Claude Code 2.1.281 removed the feature-flag limit on native
+  `AGENTS.md` reading, the main reason of 2026-09-23 for the adapter. The adapter stays, because a
+  personal `CLAUDE.local.md` still switches native reading off
+  ([decision](decisions/2026-09-23-claude-code-keeps-import-adapter.md)).
 - Not covered here: `agents/skill-discovery-matrix.md` and `scripts/install.sh` still say Cursor; Grok Build's
   skill folders need their own check.
 - `check-spec-versions.sh` exit 0 before the KB edits. Changelogs were searched by keyword; only

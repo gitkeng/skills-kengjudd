@@ -31,7 +31,7 @@ sources:
     title: The matrix the decision changes (Claude Code section, Fallback rule)
 generated:
   by: claude-code/claude-opus-5-6
-  at: "2026-12-30T04:44:16Z"
+  at: "2026-12-30T06:31:51Z"
 status: stable
 ---
 
@@ -134,15 +134,17 @@ they now say an `AGENTS.md` a `CLAUDE.md` imports "isn't read twice", and that
 a `CLAUDE.md` holding only the import can be removed unless some sessions
 can't load `AGENTS.md` directly.
 
-The re-verification **did not change the decision**: the adapter stays until
-the maintainer decides again. The choice is now between one extra small file
-that is immune to a `CLAUDE.local.md`, and no file at all for users on
-2.1.281 or later.
+The choice was now between one extra small file that is immune to a
+`CLAUDE.local.md`, and no file at all for users on 2.1.281 or later.
+**Kongsak decided again on 2026-12-30: keep `import-adapter`.** The file costs
+almost nothing, and without it one personal `CLAUDE.local.md` silently stops
+Claude Code from reading `AGENTS.md`.
 
 ## Revisit when
 
-- **(met 2026-12-30, awaiting the maintainer)** Claude Code reads `AGENTS.md`
-  without feature-flag gating, or lets a project setting choose
-  `claude-md-and-agents-md` — then `native` would be as robust as the import
-  and would save a file.
+- Native reading of `AGENTS.md` survives a `CLAUDE.md` or `CLAUDE.local.md`
+  by default, or a project setting can choose `claude-md-and-agents-md` —
+  then `native` would be as robust as the import and would save a file. (The
+  earlier trigger, the end of feature-flag gating, was met and decided on
+  2026-12-30.)
 - The docs stop describing the import as never double-reading.

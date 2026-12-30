@@ -21,7 +21,8 @@ and record the change here under the skill's name.
   one, and VS Code's `/init` that updates it exists only in the deprecated Local harness.
 - New limits recorded: Antigravity cuts a file at 24,000 bytes and ignores subfolders; Grok Build's
   terminal skips gitignored files; Gemini CLI and Kiro load no project file in an untrusted folder.
-- Claude Code reads `AGENTS.md` by itself on every provider since 2.1.281. The adapter is kept for now.
+- Claude Code reads `AGENTS.md` by itself on every provider since 2.1.281. The adapter stays by the
+  owner's decision: a `CLAUDE.local.md` still switches that reading off.
 
 ### Knowledge
 

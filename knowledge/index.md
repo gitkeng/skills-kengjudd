@@ -44,6 +44,6 @@ Project knowledge bundle in OKF format. Canonical spec:
 # Decisions
 
 * [2026-11-08 Eval suite layout](decisions/2026-11-08-eval-suite-layout.md) - evals/ at the plugin root for `claude plugin eval`, synthetic fixtures only, a trigger and an anti-trigger case per skill; manual fresh-session tests stay only as the fallback
-* [2026-09-23 Claude Code keeps the import adapter](decisions/2026-09-23-claude-code-keeps-import-adapter.md) - native AGENTS.md reading in Claude Code is conditional, so init-project still writes CLAUDE.md with @AGENTS.md; a revisit condition was met on 2026-12-30
+* [2026-09-23 Claude Code keeps the import adapter](decisions/2026-09-23-claude-code-keeps-import-adapter.md) - native AGENTS.md reading in Claude Code is conditional, so init-project still writes CLAUDE.md with @AGENTS.md; reconfirmed by the owner on 2026-12-30
 * [2026-08-30 plugin name kengjudd](decisions/2026-08-30-plugin-name-kengjudd.md) - plugin renamed skills-kengjudd → kengjudd so skills invoke as kengjudd:<skill>; mechanism, unchanged parts, migration
 * [2026-08-29 repository design](decisions/2026-08-29-repo-design.md) - founding decisions, spec-conflict rationale, deferred imports inventory
