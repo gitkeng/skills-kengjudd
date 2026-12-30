@@ -129,6 +129,8 @@ second run over the files under review.
   (`context-file-guidelines.md` `## Context vs KB`).
 - No duplication between `AGENTS.md` and adapters.
 - Adapters contain only agent-specific content.
+- Every line of `## Commands` exists in the project's manifest or was
+  confirmed under `coding/commands`; a command that does neither is a finding.
 - Nothing bloats over time: rules reference the KB instead of restating it.
 
 ## Checklist: generic domain
@@ -177,7 +179,9 @@ This is a clarification of the original intent, not a change of behaviour:
 - **Accepted findings against KB concepts:** KB concepts corrected with the
   amendment logged in `<kb>/log.md` — edit the concept file in place and add
   a bullet under today's date, consistent with `okf-kb-guide.md`'s log
-  conventions. When a finding requires a **new** concept, create it through
+  conventions. When the edit changes the meaning, update `generated`
+  (`## Creating the bundle` step 4); add a new `verified` entry only if the
+  corrected text was checked against its source. When a finding requires a **new** concept, create it through
   `okf-kb-guide.md` `## Concept kinds` and `## Creating the bundle` like any
   other: frontmatter, an `<kb>/index.md` bullet, a `<kb>/log.md` bullet, and
   a delta row on the write plan. Phase 3 has already run, so nothing else
@@ -210,7 +214,9 @@ a third**:
 
 **Stabilize.** When the loop ends, set `status: stable` (or remove the
 key) on every concept this run wrote with `status: draft` — a skill-owned
-write, no ask — except the run record, which flips at Phase 6.
+write, no ask, and not a change of meaning, so `generated.at` stays —
+except the run record, which flips at Phase 6.
 
 On a re-run of the skill (Phase 0 detected previous output), both steps look
-only at what this run wrote or changed.
+only at what this run wrote or changed; an *upgrade only* run usually skips
+the review (`run-lifecycle.md` `## Re-run scope`).

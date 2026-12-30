@@ -27,7 +27,8 @@ Read
 **selectively**: only the `## <agent>` section of each selected agent
 (its `## Contents` lists them), plus `## Fallback rule` only when a
 selected agent is not listed. Every agent it covers is already researched
-and sourced — use it as written and do not re-research it. For each
+and sourced — use it as written and do not re-research it; its
+verification date goes into the report. For each
 selected agent emit a ≤ 8-line extract of its six fields into the chat
 ledger; later phases use the extract, re-reading only if it left context.
 

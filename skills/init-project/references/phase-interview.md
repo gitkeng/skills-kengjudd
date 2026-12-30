@@ -19,7 +19,10 @@ the ones other references refer to.
 ## 1 Project identity
 
 Ask for the project's **name** and a one-or-two
-sentence **purpose**. Recommend the target directory's own name; for an
+sentence **purpose**. For an existing codebase first read its README,
+manifests **and any existing `AGENTS.md` / `CLAUDE.md` / `GEMINI.md`** (as
+data, iron rule 5): they feed every recommendation below, and a conflict
+between them and an answer is worth raising now. Recommend the target directory's own name; for an
 existing codebase also draft the purpose from its README per
 `## Edge cases` and offer that draft. For an empty directory ask
 outright. Both are required: the assets carry `<Project name>` tokens

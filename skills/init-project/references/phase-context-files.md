@@ -20,8 +20,8 @@ Re-read every context-file target on the
 plan immediately before writing. For every **marked** file compute the
 in-block lines the regenerated block would drop, compare the standing
 block against
-[standing-rules-history.md](standing-rules-history.md),
-and put the whole set to the user as **one** confirmation per
+[standing-rules-history.md](standing-rules-history.md)
+(open it only when a marked `AGENTS.md` exists), and put the whole set to the user as **one** confirmation per
 `## Merge semantics` **Marked files**. A marker or log entry this run did
 not write, found now, is the *foreign* state: stop. Never write a
 context file before this answer.
@@ -33,7 +33,7 @@ Instantiate `assets/agents-md-template.md` as
 light analysis of `## Edge cases` for an existing codebase);
 `## Commands` from the commands confirmed under `coding/commands` only,
 deleting lines the project has no command for and the whole section
-when it has none; `## Project knowledge base` with `<kb>`, plus one line
+when it has none; delete the template's two instruction comments; `## Project knowledge base` with `<kb>`, plus one line
 per legacy folder linking its concept; `## Agent notes` per **Adapters**.
 Copy the template's `## Working rules` block unchanged — the single
 source of the standing-rules block,
@@ -100,6 +100,7 @@ after every edit.
 Run `scripts/validate_output.py <root> --kb <kb> --plan
 <kb>/init-project-run.md` ([self-check.md](self-check.md))
 — markers, placeholders, budget, frontmatter, links, standing block,
-adapter import, index. Fix and re-run within its `## Fix loop` bound;
+adapter import, index. Open self-check.md only when a failure line is not
+self-explanatory. Fix and re-run at most twice more (its `## Fix loop`);
 report what survives as a gap. Without `python3`, walk the checklist by
 hand and say so.

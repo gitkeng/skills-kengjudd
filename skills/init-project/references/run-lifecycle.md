@@ -3,7 +3,7 @@
 How one run of `init-project` finds out what is already there, records its
 own state, plans its writes, and can be resumed or rolled back. Phase 0
 (Detect a previous run) reads `## Target root`, `## Detection signals`,
-`## Marker forms` and `## Phase 0 states`; Phase 3 (Create the KB) reads
+`## Marker forms`, `## Phase 0 states` and, on a re-run, `## Re-run scope`; Phase 3 (Create the KB) reads
 `## Write plan` and `## Run record`; Phase 4 reads `## Rollback`; every
 phase may consult `## Resume`, `## Headless gate` and `## Chat ledger`. The
 **shape** of the run record (its frontmatter keys) lives in
@@ -19,6 +19,7 @@ it makes no this-repo `knowledge/` references.
 - [Detection signals](#detection-signals)
 - [Marker forms](#marker-forms)
 - [Phase 0 states](#phase-0-states)
+- [Re-run scope](#re-run-scope)
 - [Run record](#run-record)
 - [Write plan](#write-plan)
 - [Resume](#resume)
@@ -59,7 +60,8 @@ list; nothing else counts as evidence of a previous run:
   or `GEMINI.md` at the root, or in any adapter path the matrix names for
   an agent the run record or `AGENTS.md` `## Agent notes` lists;
 - **(b)** a directory whose `index.md` has frontmatter carrying
-  `okf_version:` **and** a body carrying a well-formed marker pair;
+  `okf_version:` **and** a body carrying a well-formed marker pair — note
+  that version: older than the guide's means a migration is owed;
 - **(c)** in that same directory, a `log.md` bullet beginning
   `- Initialized by the init-project skill:` (the 1.0.0 form) or
   `- init-project: run` (the current form, `okf-kb-guide.md`
@@ -94,7 +96,7 @@ fence; a `karpathy:start` / `karpathy:end` pair, if present, sits inside
 that pair and appears once. A file with no marker at all is **unmarked**.
 Anything else — a single marker, `end` before `start`, more than one pair,
 a Karpathy pair outside the block or on its own, a marker inside a fence —
-is **malformed**. Consequences: well-formed → the block is this skill's own
+is **malformed**. A marker quoted in a code span is text, not a marker. Consequences: well-formed → the block is this skill's own
 output (`context-file-guidelines.md` `## Merge semantics` **Marked
 files**); unmarked → merge / skip / replace on the write plan; malformed →
 Phase 0 state *foreign*, unless the write plan already says `replace` for
@@ -111,15 +113,53 @@ signals. The table is closed: a run is always in exactly one state.
 | State | Condition | Action |
 | --- | --- | --- |
 | fresh | no record, no signal (a), no signal (b) with markers | Phase 1 as written |
-| re-run | record with `init_project_status: complete`; or no record but well-formed markers plus a 1.0.0 log bullet (output of skill 1.0.0) | show `init_project_answers` (or what the artifacts let you recover), ask only what changed plus every open gap |
+| newer output | record whose `init_project_version` is newer than this skill's `metadata.version`, or a bundle whose `okf_version` is newer than the guide's when the version check cannot confirm that version | stop; tell the user to update the skill first |
+| re-run | record with `init_project_status: complete`; or no record but well-formed markers plus a 1.0.0 log bullet (output of skill 1.0.0) | show `init_project_answers` (or what the artifacts let you recover), then `## Re-run scope` |
 | half-finished | record with `init_project_status: in-progress` | `## Resume` |
-| newer output | record whose `init_project_version` is newer than this skill's `metadata.version` | stop; tell the user to update the skill first |
 | partial | signal (a) without any KB signal, or KB signals without (a), and no record | say which part was found; offer *treat as re-run* (the write plan recreates the missing part) or *stop* |
 | dangling index bullet | an index bullet inside the block whose target file no longer exists | asked at the index union (`okf-kb-guide.md` `## Creating the bundle` step 5), never dropped silently |
 | foreign | a malformed marker, a log bullet in neither form, or a marker or entry found during the re-read before a write that this run did not make | stop; write nothing; report the file and line |
 
+A record whose frontmatter does not parse is **not** foreign: take
+`init_project_status` and `init_project_version` from their lines, treat the
+state accordingly, and put the repair of the record on the write plan (quote
+the offending value; lose nothing).
+
 The concurrent-run edge case (a marker or log entry appearing between the
 write plan and the write) is the *foreign* state detected late.
+
+## Re-run scope
+
+One interview question, key `rerun/changes`, opens every re-run after the
+recorded answers are shown: "What should this run do?"
+
+1. **Upgrade only** — nothing about the project changed. Recommend it when
+   `--detect` reports a migration owed or the record's skill version is
+   older. Ask no checklist item and research no technology:
+   - from Phase 2 run only **Fetch probe and version check** and **Agent
+     matrix**;
+   - Phase 3: the migration if one is owed, the skill-owned files (an
+     opted-in one that is missing is a `new` row), index and log;
+   - Phase 4: regenerate the fixed blocks (standing rules, Karpathy); every
+     other line of a marked block, `## Agent notes` included, stays as the
+     file has it now. A file that comes out unchanged needs no confirmation;
+   - Phase 5 runs only if the *meaning* of a concept or of a
+     project-specific line changed. Migration edits and skill-owned files do
+     not count; say in the report that it was skipped;
+   - the record keeps every earlier value (answers, commands, checklists,
+     legacy folders, deferred keys); only version, run number, timestamps,
+     phase, status, web route and plan are new. Where the record and the
+     files disagree (a command edited since), change neither and report it.
+2. **Change answers** — the user names the keys; ask those, plus every
+   `open` gap in `<kb>/log.md`.
+3. **Refresh stale research** — list the technology concepts whose
+   `stale_after` has passed and let the user pick; only those are
+   re-researched.
+
+Options combine. A stale concept the user leaves out is reported, never
+refreshed unasked and never re-dated. Upgrading by a re-run is the only route
+for a project written by 1.4.0 or earlier: its own files point their
+spec-version check at a frozen copy that will always say "up to date".
 
 ## Run record
 
@@ -141,8 +181,9 @@ lifecycle:
    amendment that asks — it is skill-owned (`## Merge semantics`
    **Skill-owned files**).
 3. **On a re-run** the record is rewritten in place (`update` on the plan);
-   the previous run's answers are replaced, and the run's log bullet
-   summarizes what changed.
+   an answer given again replaces the old one, every other answer is carried
+   over, frontmatter keys this skill does
+   not define are kept, and the run's log bullet summarizes what changed.
 
 The record is indexed inside the index's marker block like any concept, has
 no `stale_after`, and its `status` flips at Phase 6 (an exception to the
