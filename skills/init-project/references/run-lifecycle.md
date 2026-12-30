@@ -149,7 +149,8 @@ recorded answers are shown: "What should this run do?"
    - the record keeps every earlier value (answers, commands, checklists,
      legacy folders, deferred keys); only version, run number, timestamps,
      phase, status, web route and plan are new. Where the record and the
-     files disagree (a command edited since), change neither and report it.
+     files disagree (a command edited since), change neither and report it. An
+     agent recorded under a former product name keeps it; report the rename.
 2. **Change answers** — the user names the keys; ask those, plus every
    `open` gap in `<kb>/log.md`.
 3. **Refresh stale research** — list the technology concepts whose

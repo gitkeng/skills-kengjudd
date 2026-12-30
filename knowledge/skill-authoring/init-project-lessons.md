@@ -8,8 +8,9 @@ description: >-
   the cost/re-run/harness classes only a review panel finds, marker
   idempotency, verbatim-vs-language conflicts, trigger wording against a
   built-in command, and how fast agent facts expire (native support that is
-  conditional, renamed products, adapters other agents also read), and how a
-  version check against a frozen source stays green forever.
+  conditional, renamed products, adapters other agents also read), how a
+  version check against a frozen source stays green forever, and what a second
+  re-verification of the agent facts found.
 tags:
   - skills
   - authoring
@@ -19,9 +20,9 @@ tags:
   - playbook
 sources:
   - resource: ../../skills/init-project/SKILL.md
-    title: The skill this playbook is about (init-project 1.5.0, repo v0.23.0)
+    title: The skill this playbook is about (init-project 1.5.1, repo v0.23.1)
   - resource: ../../skills/init-project/references/agent-context-matrix.md
-    title: The per-agent matrix re-verified on 2026-09-23 (section 11 below)
+    title: The per-agent matrix, re-verified on 2026-09-23 and 2026-12-30 (sections 11 and 13 below)
   - resource: ../../docs/init-project-expert-review-2026-09-06.md
     title: The six-expert review whose 56 proposals produced 1.1.0 (section 10 below)
   - resource: ../../skills/init-project/references/expert-review-protocol.md
@@ -32,7 +33,7 @@ sources:
     title: The commit that deprecated the spec repository the check was reading (section 12 below)
 generated:
   by: claude-code/claude-opus-5-6
-  at: "2026-12-30T04:40:00Z"
+  at: "2026-12-30T04:44:16Z"
 status: stable
 ---
 
@@ -428,6 +429,31 @@ existing `CLAUDE.md`'s content into `AGENTS.md` instead of merging it; asking
 one confirmation list when the manifests already answer the checklist; a
 smaller review roster for small runs; splitting the preset file; eval cases.
 
+## 13. The second re-verification: thirteen of fourteen sections moved (1.5.1)
+
+Three months after section 11 the matrix was checked again the same way. Only
+Zed had no changed fact (it gained one note). No adapter rule changed, which is the design holding:
+the canonical file plus two adapters survived everything below.
+
+- **A reason can expire while the rule stands.** The feature-flag limit that
+  justified the Claude Code adapter was removed in a release published the
+  day the decision was written. A decision needs its *revisit when* list, and
+  a re-verification must read it: that is how this was noticed.
+- **Repeat the local test, not only the reading.** The same two-directory
+  `claude -p` test, on the same machine, gave the opposite answer.
+- **"Yes" facts decay too.** Plain `@path` stopped inlining in Antigravity and
+  in Cursor's rules, and Amp dropped absolute paths. Each had been recorded
+  from a real quote that has since left the page.
+- **An announced date is not an event.** Antigravity's workflows were recorded
+  as retired on 2026-11-01; the date passed, and they still work.
+- **A renamed product keeps its old name in users' heads.** Cursor became Grok
+  Build. The section, the interview and the contents list carry both names, so
+  an answer or an old run record that says "Cursor" still lands.
+- **Check quotes with a script.** Fetching every URL in the file and searching
+  each section's sources for each quoted sentence takes about a minute, and
+  it also catches redirects. A quote that is not on the page is either stale
+  or was never there.
+
 ## Checklist for the next orchestrator-sized skill
 
 1. For every consumer of a generated artifact, record *how* it reads the file,
@@ -454,7 +480,9 @@ smaller review roster for small runs; splitting the preset file; eval cases.
     generated output can still reach after the skill is gone.
 11. Date every third-party fact and re-verify the set before each release;
     treat "supports X" as a list of conditions, check product identity as
-    well as fields, and ask which *other* consumers read each file you emit.
+    well as fields, ask which
+    *other* consumers read each file you emit, and re-read the *revisit when*
+    list of every decision that rests on those facts.
 12. For every upstream you check, decide how the check notices that the
     upstream itself has moved, and how output already in the field recovers.
 

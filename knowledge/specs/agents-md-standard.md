@@ -4,8 +4,8 @@ title: AGENTS.md standard and CLAUDE.md interop
 description: >
   What the AGENTS.md open standard is (and is not), which agents read it
   natively, how per-tool precedence semantics differ, when Claude Code reads
-  it (natively since v2.1.277, but only without a CLAUDE.md and only in
-  sessions that fetch feature flags), the official interop options, and why
+  it (natively since v2.1.277, but only without a CLAUDE.md or
+  CLAUDE.local.md), the official interop options, and why
   this repository inverts the usual pattern (CLAUDE.md canonical, AGENTS.md
   as thin adapter).
 tags:
@@ -20,13 +20,13 @@ sources:
   - resource: https://github.com/agentsmd/agents.md
     title: agentsmd/agents.md spec repository (GitHub; moved from openai/agents.md, verified 2026-09-23)
   - resource: https://code.claude.com/docs/en/memory
-    title: "Claude Code docs — How Claude remembers your project (AGENTS.md section: when it loads, Project instructions values, when unavailable, earlier workarounds, sharing one file; @imports, symlink, /import, /init; verified 2026-09-23)"
+    title: "Claude Code docs — How Claude remembers your project (AGENTS.md section: when it loads, Project instructions values, when unavailable, earlier workarounds, sharing one file; @imports, symlink, /import, /init; verified 2026-12-30)"
   - resource: https://code.claude.com/docs/en/env-vars
-    title: "Claude Code docs — Environment variables (features that need feature-flag fetching, incl. AGENTS.md reading; first session after an install or upgrade; verified 2026-09-23)"
+    title: "Claude Code docs — Environment variables (features that need feature-flag fetching: /import, no longer AGENTS.md; verified 2026-12-30)"
   - resource: https://code.claude.com/docs/en/commands
     title: "Claude Code docs — Commands (/init, /import; verified 2026-09-23)"
   - resource: https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md
-    title: "Claude Code changelog — 2.1.277 \"Added AGENTS.md support\" (verified 2026-09-23)"
+    title: "Claude Code changelog — 2.1.277 \"Added AGENTS.md support\", 2.1.281 all providers and telemetry off (verified 2026-12-30)"
   - resource: https://registry.npmjs.org/@anthropic-ai/claude-code
     title: "npm registry — @anthropic-ai/claude-code publish times (2.1.277 published 2026-09-18)"
   - resource: https://github.com/anthropics/claude-code/issues/6235
@@ -41,22 +41,24 @@ sources:
     title: "gemini-cli repo docs — Context files (nested `context.fileName`, GEMINI.md hierarchy, @file.md imports; verified 2026-08-31)"
   - resource: https://github.com/google-gemini/gemini-cli/issues/12345
     title: "google-gemini/gemini-cli issue #12345 — AGENTS.md by default (closed, not planned)"
-  - resource: https://opencode.ai/docs/rules/
-    title: opencode docs — Rules (AGENTS.md, CLAUDE.md fallback, instructions config)
+  - resource: https://opencode.ai/docs/instructions/
+    title: opencode V2 docs — Instructions (AGENTS.md, per-directory CLAUDE.md fallback, instructions config)
   - resource: https://zcode.z.ai/en/docs/agents
     title: ZCode docs — AGENTS.md (user + workspace resolution; CLAUDE.md only a one-time onboarding migration source)
   - resource: https://zed.dev/docs/ai/instructions
     title: Zed docs — Instructions (compatibility instruction files, first-match-wins)
   - resource: https://raw.githubusercontent.com/zed-industries/zed/main/docs/src/ai/rules.md
     title: Zed repo — rules.md ("Rules have been replaced by Skills and Instructions")
-  - resource: https://cursor.com/docs/rules
-    title: Cursor docs — Rules (AGENTS.md root and nested support)
-  - resource: https://cursor.com/help/customization/rules
-    title: "Cursor help — Rules (CLAUDE.md read the same way as AGENTS.md; verified 2026-09-23)"
+  - resource: https://docs.grok.com/build/agents-window/rules
+    title: Grok Build docs — Rules in the Agents Window (formerly Cursor; AGENTS.md root and nested support)
+  - resource: https://docs.grok.com/build/features/project-rules
+    title: Grok Build docs — AGENTS.md in the Terminal UI
+  - resource: https://docs.grok.com/build/agents-window/help/customization/rules
+    title: "Grok Build help — Rules (CLAUDE.md read the same way as AGENTS.md; verified 2026-12-30)"
   - resource: https://github.com/openai/codex/pull/39837
     title: "openai/codex PR #39837 — Ignore project instructions for untrusted projects (merged 2026-08-21)"
   - resource: https://github.com/google-gemini/gemini-cli/issues/28227
-    title: "google-gemini/gemini-cli issue #28227 — AGENTS.md not in the default context.fileName (open, 2026-09-23)"
+    title: "google-gemini/gemini-cli issue #28227 — AGENTS.md not in the default context.fileName (closed not planned 2026-11-06)"
   - resource: https://github.com/google-gemini/gemini-cli/blob/main/packages/core/src/tools/memoryTool.ts
     title: "gemini-cli source — memoryTool.ts (context.fileName adds names to GEMINI.md)"
   - resource: https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-custom-instructions
@@ -70,8 +72,8 @@ sources:
   - resource: https://github.com/MoonshotAI/kimi-cli
     title: MoonshotAI/kimi-cli — archived Python Kimi CLI (AGENTS.md via /init)
 generated:
-  by: claude-code/claude-fable-5
-  at: 2026-08-29T10:44:54Z
+  by: claude-code/claude-opus-5-6
+  at: "2026-12-30T04:44:16Z"
 verified:
   - by: claude-code/claude-opus-5-5
     at: "2026-09-23T07:11:13Z"
@@ -113,7 +115,8 @@ Factory, Aider, goose, opencode, Zed, Warp, VS Code, Devin, Autopilot & Coded
 Agents (UiPath), Junie, Amp, Cursor, RooCode, Gemini CLI, Kilo Code, Phoenix,
 Semgrep, GitHub Copilot coding agent, Ona, Windsurf, Augment Code. The site
 does not list Claude Code. Windsurf itself has since become Devin Desktop
-(2026-06-02). Kimi Code CLI (Moonshot; successor of the archived Kimi CLI)
+(2026-06-02), and Cursor has become Grok Build (2026-11-30). Kimi Code CLI (Moonshot;
+successor of the archived Kimi CLI)
 also reads AGENTS.md and generates it with `/init`.
 
 Notable per-tool behavior (per-agent detail and sources:
@@ -121,15 +124,15 @@ Notable per-tool behavior (per-agent detail and sources:
 
 | Tool | Behavior |
 | --- | --- |
-| **Codex** | Reads `~/.codex/AGENTS.override.md` or `~/.codex/AGENTS.md` globally, then per-directory `AGENTS.override.md`/`AGENTS.md` from the project root down to cwd, concatenated root-down (closer files later, overriding). Capped at `project_doc_max_bytes` (32 KiB default); fallback filenames configurable via `project_doc_fallback_filenames` in `~/.codex/config.toml`. An untrusted project loads no project AGENTS.md (source, 2026-08-21). No import syntax. |
-| **Cursor** | Reads AGENTS.md at project root and in subdirectories; nested files combined, nearest wins. Also reads a root CLAUDE.md "the same way it reads AGENTS.md". `.cursor/rules/*.mdc` remains for glob-scoped/manually-invoked rules. |
-| **opencode** | Reads project AGENTS.md (falls back to CLAUDE.md for Claude Code compatibility) plus global `~/.config/opencode/AGENTS.md`. Explicitly "doesn't automatically parse file references in AGENTS.md" — extra files come via the `instructions` array in `opencode.json` (globs and URLs supported). |
+| **Codex** | Reads `~/.codex/AGENTS.override.md` or `~/.codex/AGENTS.md` globally, then per-directory `AGENTS.override.md`/`AGENTS.md` from the project root down to cwd, concatenated root-down (closer files later, overriding). Capped at `project_doc_max_bytes` (32 KiB default); fallback filenames configurable via `project_doc_fallback_filenames` in `~/.codex/config.toml`. A project marked untrusted loads no project AGENTS.md (source). No import syntax. |
+| **Grok Build** (formerly Cursor) | Agents Window: AGENTS.md at project root and in subdirectories, combined, more specific wins; also a root CLAUDE.md "the same way it reads AGENTS.md"; `.cursor/rules/*.mdc` remains for glob-scoped/manually-invoked rules. Terminal UI: both files in every directory from the repository root to the working directory, gitignored files skipped. |
+| **opencode** | V2 reads every AGENTS.md from the workspace toward the home directory plus global `~/.config/opencode/AGENTS.md`; CLAUDE.md is a fallback per directory. No import syntax — extra files come via the `instructions` array in `opencode.json` (globs and URLs supported). |
 | **Zed** | First-match-wins list: `.rules`, `.cursorrules`, `.windsurfrules`, `.clinerules`, `.github/copilot-instructions.md`, `AGENT.md`, `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`. A stray `.cursorrules` silently shadows AGENTS.md. |
-| **Gemini CLI** | Does **not** read AGENTS.md by default (default context file is GEMINI.md); requires opting in via the nested `context.fileName` setting, which takes a list, **adds** to `GEMINI.md` rather than replacing it, and can include `AGENTS.md` (documented example `["AGENTS.md", "CONTEXT.md", "GEMINI.md"]`). This entry recorded the flat `contextFileName` from the docs site on 2026-08-29, consistent with Gemini CLI's move to a nested `settings.json` structure — no official changelog entry names the rename, so neither removal of the old key nor a compatibility alias is confirmed. Issue google-gemini/gemini-cli#12345 (AGENTS.md by default) was closed as not planned; the later bug report #28227 asking the same is open (2026-09-23). Supports `@file.md` imports. |
-| **GitHub Copilot** | CLI, VS Code and the cloud agent all read AGENTS.md by default. The CLI merges AGENTS.md, CLAUDE.md and GEMINI.md with `.github/copilot-instructions.md` and expands `@path` in AGENTS.md and CLAUDE.md (not GEMINI.md); VS Code also reads CLAUDE.md by default; the cloud agent uses the nearest AGENTS.md. |
+| **Gemini CLI** | Does **not** read AGENTS.md by default (default context file is GEMINI.md); requires opting in via the nested `context.fileName` setting, which takes a list, **adds** to `GEMINI.md` rather than replacing it, and can include `AGENTS.md` (documented example `["AGENTS.md", "CONTEXT.md", "GEMINI.md"]`). This entry recorded the flat `contextFileName` from the docs site on 2026-08-29, consistent with Gemini CLI's move to a nested `settings.json` structure — no official changelog entry names the rename, so neither removal of the old key nor a compatibility alias is confirmed. Issue google-gemini/gemini-cli#12345 (AGENTS.md by default) was closed as not planned; the later bug report #28227 asking the same was closed not planned by the stale bot (2026-11-06). Supports `@file.md` imports. |
+| **GitHub Copilot** | CLI, VS Code and the cloud agent all read AGENTS.md by default. The CLI merges AGENTS.md, CLAUDE.md and GEMINI.md with `.github/copilot-instructions.md` and expands `@path` in AGENTS.md and CLAUDE.md (not GEMINI.md); VS Code's default Copilot harness finds AGENTS.md itself and refers to the CLI's page for other formats; the cloud agent uses the nearest AGENTS.md. |
 | **Devin** (formerly Windsurf) | Devin CLI and Devin Desktop's Devin Local read AGENTS.md automatically, and treat `AGENTS.local.md`, `AGENT.md`, `.windsurfrules` and CLAUDE.md "identically" as always-on rules. No import syntax is documented. |
 | **ZCode** (Z.ai) | Reads **AGENTS.md only** — the engine's candidate-filename list is the single entry `["AGENTS.md"]` (verified in `/Applications/ZCode.app/Contents/Resources/glm/zcode.cjs`, v3.9.2). User default `~/.zcode/AGENTS.md` is injected first, then the workspace `<repo>/AGENTS.md` is searched from cwd upward to the project root and overrides it; hidden alternates `<repo>/.zcode/AGENTS.md` and `<repo>/.agents/AGENTS.md` also resolve. **CLAUDE.md is never read at runtime** — the Z.ai docs use it only during onboarding as a one-time migration source. |
-| **Claude Code** | Reads AGENTS.md natively since **v2.1.277** (published 2026-09-18), but by default **only when no `CLAUDE.md`, `.claude/CLAUDE.md` or `CLAUDE.local.md` exists in the working directory or above it**, and only in sessions that fetch feature flags — see below. |
+| **Claude Code** | Reads AGENTS.md natively since **v2.1.277** (published 2026-09-18), but by default **only when no `CLAUDE.md`, `.claude/CLAUDE.md` or `CLAUDE.local.md` exists in the working directory or above it**, whatever the provider or telemetry setting since v2.1.281 — see below. |
 
 ### Precedence semantics are NOT standardized
 
@@ -140,10 +143,9 @@ Beyond "closest file wins," each tool implements its own merge model:
   the working directory up — the inverse of the opencode and Amp fallbacks
   (AGENTS.md first, CLAUDE.md only where AGENTS.md is missing).
 - **Codex** concatenates root-down, later (closer) files overriding.
-- **Zed** uses first-match-wins file *selection* (one file); **opencode**
-  picks one filename (AGENTS.md, else CLAUDE.md) and then loads every file of
-  that name from the working directory up to the worktree root.
-- **Cursor** merges nested files with nearest winning.
+- **Zed** uses first-match-wins file *selection* (one file); **opencode** V2
+  decides per directory (AGENTS.md, else CLAUDE.md) and combines the results.
+- **Grok Build** merges nested files with the more specific winning.
 - **GitHub Copilot CLI** merges everything it finds and "does not define a
   general precedence order"; **Devin** loads every rule file as always-on
   and documents no winner.
@@ -159,8 +161,8 @@ closed as "completed" on 2026-08-17; the feature itself shipped in
 **v2.1.277** (npm publish 2026-09-18), whose changelog reads: "Added
 AGENTS.md support: in a project with no CLAUDE.md, Claude Code reads
 AGENTS.md instead." Issue #34235 ("support AGENTS.md as a native context file
-alongside CLAUDE.md") is still open (verified 2026-09-23). What the memory
-docs now state (verified 2026-09-23):
+alongside CLAUDE.md") was still open on 2026-09-23. What the memory
+docs now state (verified 2026-12-30):
 
 - **When.** Under the default **Project instructions** value
   `claude-md-or-agents-md`, Claude reads AGENTS.md "only when you have no
@@ -171,23 +173,22 @@ docs now state (verified 2026-09-23):
   Claude from reading AGENTS.md for you".
 - **What.** Every `AGENTS.md` and `.claude/AGENTS.md` from the working
   directory upward at session start; a subdirectory's AGENTS.md on demand
-  when Claude reads a file there. `@path` imports inside it are expanded.
+  when Claude opens a file there with the Read tool. `@path` imports inside it are expanded.
   Never read: `AGENTS.local.md`, `AGENTS.override.md`, anything under
   `.agents/`.
 - **Setting.** `claude-md-and-agents-md` reads both (each directory's
   CLAUDE.md first; an AGENTS.md already loaded through an import or symlink
   is skipped), `claude-md` reads CLAUDE.md only, `managed-only` loads only
   the managed CLAUDE.md and auto memory at launch. Set in `/config` or under
-  `pluginConfigs` → `agents-md@builtin` in user, `--settings` or managed
+  `pluginConfigs` → `cc-plugin-agents-md@builtin` (before v2.1.285
+  `agents-md@builtin`) in user, `--settings` or managed
   settings — ignored in project and local settings, so **a repository cannot
   change the value for its users**.
 - **When unavailable** (CLAUDE.md only, and the setting is hidden): before
-  v2.1.277; in sessions that do not fetch feature flags — Amazon Bedrock,
-  Claude Platform on AWS, Google Cloud's Agent Platform, Microsoft Foundry, a
-  Claude apps gateway, or `DISABLE_TELEMETRY` / `DO_NOT_TRACK` /
-  `DISABLE_GROWTHBOOK` / `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC` set to a
-  value that turns fetching off (env-vars docs); in the first session after
-  an install or upgrade; with the built-in `agents-md` plugin disabled.
+  v2.1.277; in some cases in the first session after an upgrade from v2.1.276
+  or earlier; with the built-in plugin that reads AGENTS.md disabled. Until
+  v2.1.281 (published 2026-09-23) also on some providers and with telemetry
+  disabled; the changelog records that limit as removed.
 - **Differences from CLAUDE.md** when read through the setting:
   `InstructionsLoaded` hooks don't fire, `--add-dir` directories don't load
   their AGENTS.md, and an external `@path` import loads only if external
@@ -200,8 +201,8 @@ docs now state (verified 2026-09-23):
    Claude-specific instructions below the import. The docs prescribe it
    "when Claude isn't reading your AGENTS.md directly" — a project that also
    has a CLAUDE.md, the `claude-md` setting, or a session that can't load
-   AGENTS.md — and state that "Keeping the import never makes Claude read
-   AGENTS.md twice, whichever Project instructions value you use." `@file`
+   AGENTS.md. An AGENTS.md already loaded through the import "isn't read
+   twice". `@file`
    imports work anywhere in CLAUDE.md, take relative or absolute paths,
    recurse up to 4 hops, are skipped inside code spans/fenced blocks, and
    load at launch.
@@ -226,15 +227,14 @@ a symlink can stay; a `SessionStart` hook that prints AGENTS.md should go, as
 it would now add a second copy.
 
 **Consequence for multi-agent repos:** the canonical-AGENTS.md +
-thin-`@AGENTS.md`-CLAUDE.md pattern stays the robust one — native reading is
-feature-flagged and switched off by any project CLAUDE.md or
-CLAUDE.local.md, while the import works in every session and never
-double-reads. Local confirmation (2026-09-23, Claude Code 2.1.280 with
-`CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC` set in `~/.claude/settings.json`):
-with only an AGENTS.md, a `claude -p` session saw no project instructions;
-with a CLAUDE.md containing `@AGENTS.md` it saw them; `/import` reported it
-"isn't available in this environment". The init-project skill keeps Claude
-Code as an `import-adapter` for this reason
+thin-`@AGENTS.md`-CLAUDE.md pattern still works everywhere, but its margin
+over native reading has shrunk: what remains is that any project CLAUDE.md or
+CLAUDE.local.md switches native reading off. Local confirmation (2026-12-30,
+Claude Code 2.1.358 with `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC` set): a
+`claude -p` session with only an AGENTS.md now sees it; on 2026-09-23
+(2.1.280) it did not. The init-project skill still keeps Claude Code as an
+`import-adapter`; its decision record says why, and that a condition for
+revisiting it has been met
 (/decisions/2026-09-23-claude-code-keeps-import-adapter.md).
 
 ## Why THIS repo inverts the usual pattern
@@ -256,9 +256,9 @@ Rationale:
   reading the referenced file with their file tools. CLAUDE.md's
   "For non-Claude agents" section closes the loop by mapping Claude-specific
   tooling to agent-agnostic git + scripts workflows.
-- Tools that select a single rules file (Zed, opencode) find either file
-  anyway — both list CLAUDE.md in their lookup chains — and tools that read
-  only AGENTS.md get the pointer.
+- Zed and opencode know both names but prefer AGENTS.md in the same
+  directory, so they get the pointer, like the tools that read only
+  AGENTS.md.
 - Claude Code's native AGENTS.md reading (v2.1.277) changes nothing here:
   the root CLAUDE.md counts, so under the default setting Claude reads
   CLAUDE.md only and never the pointer; under `claude-md-and-agents-md` it

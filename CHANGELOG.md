@@ -7,6 +7,28 @@ Per-skill versions live in each skill's `SKILL.md` under `metadata.version`.
 When a skill changes, bump both the skill's `metadata.version` and this repo's `VERSION`,
 and record the change here under the skill's name.
 
+## [0.23.1] - 2026-12-30
+
+### init-project (1.5.1)
+
+- **All 14 agents re-verified** against their official documentation (previously 2026-09-23). No agent
+  changes how it gets `AGENTS.md`: Claude Code and Gemini CLI keep an adapter, the rest read it directly.
+- **Cursor is now Grok Build.** The interview offers it under both names, and an earlier run record that
+  says Cursor still matches.
+- **Import syntax corrected** for Antigravity (`@[label](path)`; a plain `@path` is only a pointer), Grok
+  Build rules (not inlined), Kimi Code (none) and Amp (no absolute paths).
+- **Commands that touch `AGENTS.md`**: ZCode's `/init` is now documented, Kiro's `/code summary` can write
+  one, and VS Code's `/init` that updates it exists only in the deprecated Local harness.
+- New limits recorded: Antigravity cuts a file at 24,000 bytes and ignores subfolders; Grok Build's
+  terminal skips gitignored files; Gemini CLI and Kiro load no project file in an untrusted folder.
+- Claude Code reads `AGENTS.md` by itself on every provider since 2.1.281. The adapter stays by the
+  owner's decision: a `CLAUDE.local.md` still switches that reading off.
+
+### Knowledge
+
+- Per-agent conventions, the AGENTS.md summary and the Claude Code adapter decision follow the new facts;
+  what official sources leave open is listed under Known gaps.
+
 ## [0.23.0] - 2026-12-30
 
 ### init-project (1.5.0)

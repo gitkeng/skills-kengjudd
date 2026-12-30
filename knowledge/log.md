@@ -2,6 +2,23 @@
 
 ## 2026-12-30
 
+- **Agent matrix re-verified** (`init-project` 1.5.1, repo v0.23.1): all 14 agents against official
+  sources, previous pass 2026-09-23. No adapter rule changed; only Zed had no changed fact.
+  Cursor is now Grok Build (2026-11-30). Plain `@path` no longer inlines in Antigravity or in Grok
+  Build rules; Kimi Code states it expands no imports; Amp dropped absolute paths. opencode V2 falls
+  back to `CLAUDE.md` per directory. Kiro CLI V3 is the default. VS Code's Copilot harness replaced
+  the Local one. ZCode documents `/init`. Antigravity's Workflows were not retired on 2026-11-01.
+  `agents/agent-init-conventions.md` and `specs/agents-md-standard.md` updated; the latter's tool
+  list from agents.md was not re-checked.
+- **Decided by the owner (2026-12-30):** Claude Code 2.1.281 removed the feature-flag limit on native
+  `AGENTS.md` reading, the main reason of 2026-09-23 for the adapter. The adapter stays, because a
+  personal `CLAUDE.local.md` still switches native reading off
+  ([decision](decisions/2026-09-23-claude-code-keeps-import-adapter.md)).
+- Not covered here: `agents/skill-discovery-matrix.md` and `scripts/install.sh` still say Cursor; Grok Build's
+  skill folders need their own check.
+- `check-spec-versions.sh` exit 0 before the KB edits. Changelogs were searched by keyword; only
+  Claude Code was tested by running it. Eval cases for `init-project`: none exist; the scenarios were
+  *not run* for 1.5.1.
 - **Migrated the bundle to OKF 0.3** (repo v0.23.0), from the spec's new home
   `open-knowledge-format/open-knowledge-format`. `check-spec-versions.sh` had read
   the repository deprecated on 2026-11-18 and so never reported the drift; it now
