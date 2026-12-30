@@ -11,7 +11,7 @@ description: >-
   deep codebase analysis.
 license: MIT
 metadata:
-  version: "1.5.0"
+  version: "1.5.1"
   updated: "2026-12-30"
 ---
 
@@ -139,7 +139,8 @@ End the phase by emitting the chat ledger
    once; its route outcome is the run's single verdict on web access.
 2. **Agent matrix.** Read only the `## <agent>` section of each selected
    agent in [references/agent-context-matrix.md](references/agent-context-matrix.md)
-   (plus `## Fallback rule` for an unlisted one); emit a ≤ 8-line extract per
+   (plus `## Fallback rule` for an unlisted one; its `## Contents` maps a
+   former product name, such as Cursor, to its section); emit a ≤ 8-line extract per
    agent into the chat ledger and never re-research a covered agent.
 3. **Uncovered agents.** Research live within the Fallback rule's four
    fetches, write the six fields in the matrix's format, decide the adapter

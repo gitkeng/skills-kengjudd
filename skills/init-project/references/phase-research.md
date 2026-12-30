@@ -25,7 +25,8 @@ verdict on web access; Phase 3 does not repeat it.
 Read
 [agent-context-matrix.md](agent-context-matrix.md)
 **selectively**: only the `## <agent>` section of each selected agent
-(its `## Contents` lists them), plus `## Fallback rule` only when a
+(its `## Contents` lists them; a former name shown there, such as Cursor
+or Windsurf in an earlier run record, means that section), plus `## Fallback rule` only when a
 selected agent is not listed. Every agent it covers is already researched
 and sourced — use it as written and do not re-research it; its
 verification date goes into the report. For each

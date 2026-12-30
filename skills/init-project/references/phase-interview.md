@@ -32,9 +32,10 @@ that must not survive.
 
 Multi-select from the fourteen agents covered in
 [agent-context-matrix.md](agent-context-matrix.md)
-— Claude Code, Codex, Cursor, opencode, Gemini CLI, Zed, Kiro, Kimi CLI,
-Amp, Goose, ZCode, Antigravity, GitHub Copilot, Devin (formerly
-Windsurf) — plus free text for any other agent.
+— Claude Code, Codex, Grok Build (formerly Cursor), opencode, Gemini CLI,
+Zed, Kiro, Kimi CLI, Amp, Goose, ZCode, Antigravity, GitHub Copilot, Devin
+(formerly Windsurf) — plus free text for any other agent. An answer or an
+earlier run record that uses a former name means the renamed agent.
 
 ## 3 Task types
 
